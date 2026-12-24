@@ -19,7 +19,6 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 - [x] **Home:** Dynamic hero section with high-quality video background, service overview, and featured projects.
 - [x] **Projects:** Comprehensive portfolio listing with dynamic category filtering and SSG support.
 - [x] **Project Details:** Dynamic, client-side rendered pages (`/projects/project-details/?id=...`) to ensure compatibility with static hosting (GitHub Pages) for newly added projects.
-- [x] **Clients:** Partner showcase with client testimonials and industry categorizations.
 - [x] **Services:** Detailed breakdown of engineering expertise (Embedded, Robotics, PCB, 3D, App/Web, IoT).
 - [x] **About:** Company mission and high-level statistics.
 - [x] **Contact:** Lead generation via a functional inquiry form integrated with `formsubmit.co`.
