@@ -150,7 +150,7 @@ function LoginContent() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center relative pt-28 pb-12 px-4 overflow-x-hidden">
       
-      <div className="poster-card w-full max-w-md p-8 rounded-[18px] relative z-10">
+      <div className="card w-full max-w-md p-8 rounded-[18px] relative z-10">
         <div className="flex flex-col items-center mb-8">
           <img 
               src="/robo-on-website/logo.png" 

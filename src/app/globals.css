@@ -18,11 +18,10 @@ html {
 @theme {
   --font-sans: var(--font-poppins), var(--font-hind), sans-serif;
   --font-head: var(--font-oswald), var(--font-anek), sans-serif;
-  --font-display: var(--font-anton), var(--font-anek), sans-serif;
   --font-bangla: var(--font-anek), sans-serif;
   --font-mono: ui-monospace, monospace;
 
-  /* Poster palette */
+  /* Brand palette, shared with the Robo On posters */
   --color-cream: #f8f4ec;
   --color-sand: #e4ddcf;
   --color-rule: #ded6c8;
@@ -83,9 +82,6 @@ html {
 @layer base {
   body {
     background-color: var(--background);
-    /* faint dot grid from the posters */
-    background-image: radial-gradient(#ebe4d5 1px, transparent 1.2px);
-    background-size: 24px 24px;
     color: var(--foreground);
     width: 100% !important;
     max-width: 100% !important;
@@ -156,11 +152,11 @@ html {
   }
 }
 
-/* Poster surfaces */
+/* Brand surfaces */
 @layer utilities {
-  .poster-card {
+  .card {
     background: #ffffff;
-    border: 2px solid var(--color-navy);
+    border: 1px solid var(--color-rule);
   }
 
   .accelerate-gpu {
@@ -181,23 +177,40 @@ html {
     animation: robot-wave 2.4s ease-in-out infinite;
   }
 
-  .gear-spin {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: gear-spin 24s linear infinite;
-  }
+  .robot-lamp, .robot-eye, .robot-smile, .robot-pulse { transition: fill 0.3s, stroke 0.3s, transform 0.3s; }
+  .robot-eyes { transition: transform 0.12s ease-out; }
+  .robot-eye { transform-box: fill-box; transform-origin: center; animation: robot-blink 5s infinite; }
 }
 
+/* Hero scene: data-on is flipped by the power switch */
+.hero-scene { background: var(--color-primary); transition: background 0.4s; }
+.hero-trace-base { stroke: #4488ea; transition: stroke 0.4s; }
+.hero-trace { stroke: var(--color-sun); stroke-dasharray: 26 230; animation: hero-current 3s linear infinite; }
+.hero-node { fill: #4488ea; transition: fill 0.4s; }
+.hero-photo { transition: filter 0.4s, transform 0.3s; }
+.hero-photo:hover { transform: translateY(-4px); }
+.hero-switch [data-label] { left: 16px; }
+.hero-knob { right: 6px; background: #3fae92; transition: right 0.25s, background 0.25s; }
+.hero-scene[data-on="false"] { background: var(--color-navy); }
+.hero-scene[data-on="false"] .hero-trace-base { stroke: #2a4170; }
+.hero-scene[data-on="false"] .hero-node { fill: #2a4170; }
+.hero-scene[data-on="false"] .hero-trace { opacity: 0; }
+.hero-scene[data-on="false"] .hero-photo { filter: grayscale(1) brightness(0.55); }
+.hero-scene[data-on="false"] .hero-knob { right: 60px; background: #c3c8d2; }
+.hero-scene[data-on="false"] .hero-switch [data-label] { left: auto; right: 12px; }
+.hero-scene[data-on="false"] .robot-lamp { fill: #c3c8d2; }
+.hero-scene[data-on="false"] .robot-eye { fill: #5d6f94; transform: scaleY(0.16); animation: none; }
+.hero-scene[data-on="false"] .robot-smile, .hero-scene[data-on="false"] .robot-pulse { stroke: transparent; }
+.hero-scene[data-on="false"] .robot-wave { animation: none; }
+
+@keyframes hero-current { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 512; } }
+@keyframes robot-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
 @keyframes robot-wave {
   0%, 60%, 100% { transform: rotate(0deg); }
   70%, 90% { transform: rotate(10deg); }
   80% { transform: rotate(-8deg); }
 }
 
-@keyframes gear-spin {
-  to { transform: rotate(360deg); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .robot-wave, .gear-spin { animation: none; }
+  .robot-wave, .robot-eye, .hero-trace { animation: none; }
 }

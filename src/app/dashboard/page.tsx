@@ -133,14 +133,14 @@ export default function Dashboard() {
                 </div>
 
                 {projects.length === 0 ? (
-                  <div className="poster-card p-12 rounded-[18px] text-center">
+                  <div className="card p-12 rounded-[18px] text-center">
                     <p className="text-grey mb-2">No active projects linked to your account yet.</p>
                     <p className="text-sm text-grey italic">Once you start a project with us, it will appear here for tracking.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {projects.map(p => (
-                      <div key={p.id} className="poster-card overflow-hidden rounded-[18px] group hover:border-primary/30 transition-all">
+                      <div key={p.id} className="card overflow-hidden rounded-[18px] group hover:border-primary/30 transition-all">
                         <div className="h-32 bg-sand relative">
                           <img src={p.images?.[0] || "https://www.transparenttextures.com/patterns/cubes.png"} className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" />
                           <div className="absolute top-4 left-4"><span className="px-2 py-0.5 bg-primary text-white text-xs font-black uppercase rounded-full">{p.status}</span></div>
@@ -159,7 +159,7 @@ export default function Dashboard() {
               </section>
 
               {/* Security Shortcut */}
-              <section className="poster-card p-8 rounded-[18px] bg-red-500/5">
+              <section className="card p-8 rounded-[18px] bg-red-500/5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="p-3 bg-red-500/10 rounded-2xl text-red-700"><KeyRound size={24}/></div>
@@ -180,7 +180,7 @@ export default function Dashboard() {
 
             {/* Right: Profile Info */}
             <div className="space-y-8">
-              <section className="poster-card p-8 rounded-[18px] bg-white relative overflow-hidden">
+              <section className="card p-8 rounded-[18px] bg-white relative overflow-hidden">
                 <div className="flex items-center justify-between mb-8">
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-blue-500/10 rounded-lg text-primary"><User size={20}/></div>

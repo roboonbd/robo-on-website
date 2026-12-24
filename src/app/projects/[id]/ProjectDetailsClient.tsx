@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cpu, ArrowLeft, ArrowRight, Maximize2, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Cpu, ArrowLeft, Maximize2, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { RobotTeam, SectionLabel, btnSun } from "@/components/ui/PosterArt";
+import { btnPrimary, btnQuiet, wrap } from "@/components/ui/Brand";
+import { contact } from "@/lib/content";
 
-const roundBtn = "flex h-12 w-12 items-center justify-center rounded-full border-2 border-navy bg-white text-navy transition-colors hover:bg-primary hover:text-white";
+const roundBtn = "flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy shadow-md transition-colors hover:bg-primary hover:text-white";
 
 export default function ProjectDetailsClient({ project }: { project: any }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -28,22 +29,15 @@ export default function ProjectDetailsClient({ project }: { project: any }) {
 
   return (
     <div className="w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-        <Link href="/projects" className="inline-flex items-center gap-2 py-2 font-semibold text-navy hover:text-primary">
-          <ArrowLeft size={20} /> All projects
+      <div className={`${wrap} py-10 lg:py-14`}>
+        <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 font-medium text-navy hover:text-primary">
+          <ArrowLeft size={18} /> All projects
         </Link>
-        <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-head text-lg font-semibold uppercase tracking-[0.14em]">
-          <span className="text-primary">{project.category}</span>
-          <span className="flex items-center gap-2 text-grey">
-            <span className={`h-3 w-3 rounded-full ${project.status === "Completed" ? "bg-green-600" : "bg-sun"}`} />
-            {project.status || "Active"}
-          </span>
-        </p>
-        <h1 className="mt-3 font-display uppercase tracking-normal leading-[1.08] text-navy text-4xl sm:text-6xl lg:text-7xl">{project.title}</h1>
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-navy text-balance sm:text-5xl lg:text-6xl">{project.title}</h1>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
-            <div className="relative overflow-hidden rounded-[18px] border-2 border-navy bg-sand">
+            <div className="relative overflow-hidden rounded-[24px] bg-sand">
               {hasImages ? (
                 <img src={project.images[activeImageIndex]} alt={project.title} className="h-[320px] sm:h-[480px] lg:h-[560px] w-full object-contain" fetchPriority="high" />
               ) : (
@@ -73,23 +67,27 @@ export default function ProjectDetailsClient({ project }: { project: any }) {
             )}
           </div>
 
-          <aside className="self-start rounded-[18px] bg-navy p-7 text-white">
-            <h2 className="text-3xl font-bold uppercase">Interested?</h2>
-            <p className="mt-3 text-[#c9d8f2]">We can help you build something similar or entirely custom for your business.</p>
-            <Link href="/contact" className={`${btnSun} mt-6 w-full`}>Request a Consultation <ArrowRight size={20} /></Link>
-            <div className="mt-8 rounded-xl bg-cream p-4"><RobotTeam className="mx-auto w-full max-w-[220px]" /></div>
+          <aside className="card self-start rounded-[24px] p-7">
+            <dl className="divide-y divide-rule">
+              <div className="flex justify-between gap-4 pb-4"><dt className="text-grey">Category</dt><dd className="font-semibold text-navy">{project.category}</dd></div>
+              <div className="flex justify-between gap-4 py-4"><dt className="text-grey">Status</dt><dd className="flex items-center gap-2 font-semibold text-navy"><span className={`h-2.5 w-2.5 rounded-full ${project.status === "Completed" ? "bg-green-600" : "bg-sun"}`} />{project.status || "Active"}</dd></div>
+            </dl>
+            <h2 className="mt-4 text-2xl font-semibold text-navy">Want something similar?</h2>
+            <p className="mt-2 text-grey">We can build a version of this, or something entirely custom.</p>
+            <Link href="/contact" className={`${btnPrimary} mt-5 w-full`}>Start a project</Link>
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={`${btnQuiet} mt-3 w-full`}>Ask on WhatsApp</a>
           </aside>
         </div>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-14 max-w-3xl space-y-12">
           <section>
-            <h2><SectionLabel className="text-navy">Project Overview</SectionLabel></h2>
-            <p className="mt-5 whitespace-pre-wrap text-lg leading-relaxed text-ink">{project.description}</p>
+            <h2 className="text-3xl font-semibold text-navy">Overview</h2>
+            <p className="mt-4 whitespace-pre-wrap text-lg leading-relaxed text-ink">{project.description}</p>
           </section>
           {project.technicalDescription && (
             <section>
-              <h2><SectionLabel className="text-navy">Technical Implementation</SectionLabel></h2>
-              <p className="mt-5 whitespace-pre-wrap break-words rounded-[18px] border-2 border-navy bg-white p-6 text-ink">{project.technicalDescription}</p>
+              <h2 className="text-3xl font-semibold text-navy">Technical details</h2>
+              <p className="mt-4 whitespace-pre-wrap break-words leading-relaxed text-ink">{project.technicalDescription}</p>
             </section>
           )}
         </div>

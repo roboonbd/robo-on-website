@@ -1,38 +1,30 @@
 import Link from "next/link";
 import { ArrowRight, Cpu } from "lucide-react";
 
-export default function ProjectCard({ project }: { project: any }) {
+export default function ProjectCard({ project, large = false }: { project: any; large?: boolean }) {
   const image = project.images?.[0] || project.image;
   const text = project.description || project.desc;
   const body = (
     <>
-      <div className="aspect-[4/3] overflow-hidden border-b-2 border-navy bg-sand">
+      <div className={`overflow-hidden rounded-[20px] bg-sand ${large ? "aspect-[4/3] lg:aspect-auto lg:h-[480px]" : "aspect-[4/3]"}`}>
         {image ? (
-          <img src={image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <img src={image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         ) : (
           <div className="flex h-full items-center justify-center text-navy/30"><Cpu size={64} /></div>
         )}
       </div>
-      <div className="flex flex-grow flex-col p-6">
-        <div className="flex items-center justify-between gap-3 font-head text-sm font-semibold uppercase tracking-[0.14em]">
-          <span className="text-primary">{project.category}</span>
-          {project.status && (
-            <span className="flex items-center gap-2 text-grey">
-              <span className={`h-2.5 w-2.5 rounded-full ${project.status === "Completed" ? "bg-green-600" : "bg-sun"}`} />
-              {project.status}
-            </span>
-          )}
-        </div>
-        <h3 className="mt-3 text-2xl font-bold uppercase leading-tight text-navy">{project.title}</h3>
-        {text && <p className="mt-3 text-grey line-clamp-3">{text}</p>}
+      <div className={large ? "pt-5 lg:flex lg:flex-col lg:justify-center lg:py-10" : "pt-5"}>
+        <p className="font-medium text-grey">{project.category}</p>
+        <h3 className={`mt-1 font-semibold leading-snug text-navy transition-colors group-hover:text-primary ${large ? "text-3xl lg:text-4xl" : "text-2xl"}`}>{project.title}</h3>
+        {text && <p className={`mt-2 text-grey ${large ? "text-lg line-clamp-4" : "line-clamp-2"}`}>{text}</p>}
         {project.id && (
-          <span className="mt-auto flex items-center gap-2 pt-5 font-semibold text-navy group-hover:text-primary">
-            View project <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          <span className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+            See the project <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </span>
         )}
       </div>
     </>
   );
-  const box = "poster-card group flex h-full flex-col overflow-hidden rounded-[18px]";
+  const box = `group block ${large ? "lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12" : ""}`;
   return project.id ? <Link href={`/projects/project-details/?id=${project.id}`} className={box}>{body}</Link> : <div className={box}>{body}</div>;
 }

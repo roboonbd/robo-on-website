@@ -75,7 +75,7 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.1 }}
-            className="poster-card p-6 rounded-2xl relative overflow-hidden group"
+            className="card p-6 rounded-2xl relative overflow-hidden group"
           >
             
             <div className="flex justify-between items-start mb-4 relative z-10">
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
         {/* Recent Activity */}
-        <div className="lg:col-span-2 poster-card rounded-2xl p-6 md:p-8">
+        <div className="lg:col-span-2 card rounded-2xl p-6 md:p-8">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-xl font-bold text-navy">Recent Projects</h2>
             <Link href="/admin/projects" className="text-sm text-primary hover:text-navy transition-colors">View All →</Link>
@@ -134,7 +134,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="poster-card rounded-2xl p-6 md:p-8 flex flex-col">
+        <div className="card rounded-2xl p-6 md:p-8 flex flex-col">
           <h2 className="text-xl font-bold text-navy mb-6">Quick Actions</h2>
           
           <div className="space-y-4 flex-1">

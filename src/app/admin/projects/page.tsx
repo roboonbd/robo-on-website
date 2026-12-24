@@ -266,7 +266,7 @@ export default function AdminProjects() {
 
       {/* Category Manager */}
       {isManagingCategories && (
-        <div className="mb-8 p-6 poster-card rounded-[18px] space-y-4">
+        <div className="mb-8 p-6 card rounded-[18px] space-y-4">
           <h3 className="text-xl font-bold text-navy">Manage Project Categories</h3>
           <div className="flex flex-col sm:flex-row gap-3">
             <input 
@@ -296,7 +296,7 @@ export default function AdminProjects() {
       )}
 
       {isAdding && (
-        <form onSubmit={handleAddProject} className="mb-8 p-8 poster-card rounded-[18px] space-y-8">
+        <form onSubmit={handleAddProject} className="mb-8 p-8 card rounded-[18px] space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-2">
               <label className="block text-xs font-bold text-grey uppercase mb-2">Project Title</label>
@@ -372,7 +372,7 @@ export default function AdminProjects() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p) => (
-            <div key={p.id} className="poster-card rounded-2xl relative group overflow-hidden flex flex-col hover:border-primary/30 transition-all">
+            <div key={p.id} className="card rounded-2xl relative group overflow-hidden flex flex-col hover:border-primary/30 transition-all">
               <div className="h-44 bg-sand relative">
                 <img src={p.images?.[0] || "https://www.transparenttextures.com/patterns/cubes.png"} className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute top-4 right-4 flex gap-2 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">

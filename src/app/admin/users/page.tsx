@@ -97,7 +97,7 @@ export default function AdminUsers() {
       ) : (
         <div className="grid grid-cols-1 gap-4">
           {filteredUsers.map((u) => (
-            <div key={u.id} className="poster-card p-6 rounded-2xl hover:border-primary transition-all group">
+            <div key={u.id} className="card p-6 rounded-2xl hover:border-primary transition-all group">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
                   <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20 font-bold text-lg">
