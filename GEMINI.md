@@ -35,6 +35,10 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
   - [x] Role-based access control (Admin, Moderator, Customer).
   - [x] Real-time role updates.
 
+- [x] **Project Finances (`/admin/finances`):**
+  - [x] Agreed price, payments, costs, due and profit per project, with overall totals and CSV export.
+  - [x] Stored in `financeProjects` and `financeEntries`, never in the public `projects` collection. Access is enforced by the rules in `firestore.finance.rules`, which must be published in the Firebase console.
+
 ### Authentication & Security
 - [x] **Firebase Auth:** Secure login for administrators and customers.
 - [x] **Role Protection:** Protected routes (`ProtectedRoute.tsx`) and logic based on email whitelisting (`ADMIN_EMAILS`) and Firestore-stored roles.

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, BookOpen, Wrench, Users, LogOut, Cpu, Menu, X } from "lucide-react";
+import { LayoutDashboard, BookOpen, Wrench, Users, LogOut, Cpu, Menu, Wallet, X } from "lucide-react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -13,12 +13,14 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const { userData, role } = useAuth();
-  const pathname = usePathname();
+  // The site exports with trailing slashes, so drop one before comparing with the menu links
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [isSidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = [
     { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
     { label: "Manage Projects", href: "/admin/projects", icon: Wrench },
+    ...(role === "admin" ? [{ label: "Finances", href: "/admin/finances", icon: Wallet }] : []),
     { label: "Users & Roles", href: "/admin/users", icon: Users },
   ];
 

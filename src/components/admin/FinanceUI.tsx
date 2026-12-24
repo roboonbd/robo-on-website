@@ -1,0 +1,57 @@
+import type { LucideIcon } from "lucide-react";
+import { taka, type AccountStatus } from "@/lib/finance";
+
+export const inputClass =
+  "w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none";
+export const primaryButton =
+  "bg-primary text-white font-bold px-6 py-2.5 rounded-full hover:bg-navy transition-colors flex items-center justify-center gap-2 disabled:opacity-60";
+export const secondaryButton =
+  "bg-white text-navy font-bold px-6 py-2.5 rounded-full hover:bg-primary/10 transition-colors flex items-center justify-center gap-2 border border-rule";
+
+export function Field({ label, className = "", children }: { label: string; className?: string; children: React.ReactNode }) {
+  return (
+    <label className={`block ${className}`}>
+      <span className="block text-xs font-bold text-grey uppercase mb-2">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+const statusColours: Record<AccountStatus, string> = {
+  Running: "bg-primary/10 text-primary",
+  Delivered: "bg-green-500/10 text-green-700",
+  Cancelled: "bg-navy/10 text-grey",
+};
+
+export function StatusTag({ status }: { status: AccountStatus }) {
+  return <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${statusColours[status]}`}>{status}</span>;
+}
+
+export const profitColour = (n: number) => (n < 0 ? "text-red-700" : "text-green-700");
+
+export function MoneyTile({ label, amount, hint, icon: Icon, colour = "text-navy" }: {
+  label: string; amount: number; hint: string; icon: LucideIcon; colour?: string;
+}) {
+  return (
+    <div className="card p-5 rounded-2xl min-w-0">
+      <div className="flex items-center gap-2 text-grey mb-3">
+        <Icon size={18} className="text-primary shrink-0" />
+        <span className="text-sm font-medium">{label}</span>
+      </div>
+      <p className={`text-2xl font-bold tabular-nums break-words ${colour}`}>{taka(amount)}</p>
+      <p className="text-xs text-grey mt-1">{hint}</p>
+    </div>
+  );
+}
+
+export function PaidBar({ received, value }: { received: number; value: number }) {
+  const percent = value > 0 ? Math.min(100, Math.floor((received / value) * 100)) : 0;
+  return (
+    <div className="flex items-center gap-2">
+      <div className="h-1.5 flex-1 rounded-full bg-sand overflow-hidden">
+        <div className="h-full bg-primary rounded-full" style={{ width: `${percent}%` }} />
+      </div>
+      <span className="text-xs text-grey tabular-nums">{percent}% paid</span>
+    </div>
+  );
+}
