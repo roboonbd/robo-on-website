@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { taka, type AccountStatus } from "@/lib/finance";
+import { taka, type Stage } from "@/lib/finance";
 
 export const inputClass =
   "w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none";
@@ -17,14 +17,27 @@ export function Field({ label, className = "", children }: { label: string; clas
   );
 }
 
-const statusColours: Record<AccountStatus, string> = {
-  Running: "bg-primary/10 text-primary",
+const stageColours: Partial<Record<Stage, string>> = {
   Delivered: "bg-green-500/10 text-green-700",
+  "On hold": "bg-sun/30 text-navy",
   Cancelled: "bg-navy/10 text-grey",
 };
 
-export function StatusTag({ status }: { status: AccountStatus }) {
-  return <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${statusColours[status]}`}>{status}</span>;
+export function StageTag({ stage }: { stage: Stage }) {
+  return <span className={`text-xs px-2 py-0.5 rounded-full font-bold whitespace-nowrap ${stageColours[stage] ?? "bg-primary/10 text-primary"}`}>{stage}</span>;
+}
+
+export function Chips<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button key={o.value} onClick={() => onChange(o.value)} aria-pressed={value === o.value}
+          className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${value === o.value ? "bg-navy text-white" : "text-grey hover:text-navy hover:bg-primary/10"}`}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export const profitColour = (n: number) => (n < 0 ? "text-red-700" : "text-green-700");

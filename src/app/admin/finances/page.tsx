@@ -1,101 +1,46 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { collection, onSnapshot, type FirestoreError } from "firebase/firestore";
-import { ChevronRight, Download, HandCoins, Hourglass, Loader2, Lock, Plus, Search, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
-import { db } from "@/lib/firebase";
-import { useAuth } from "@/lib/AuthContext";
-import { accountStatuses, addTotals, downloadCsv, FINANCE_ENTRIES, FINANCE_PROJECTS, projectTotals, taka, today, type FinanceEntry, type FinanceProject } from "@/lib/finance";
+import { useState } from "react";
+import { ChevronRight, Download, HandCoins, Hourglass, Plus, Search, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
+import { addTotals, BUSINESS, downloadCsv, isClosed, roundTaka, sumOf, taka, today, type Account, type FinanceEntry } from "@/lib/finance";
 import AccountForm from "@/components/admin/AccountForm";
-import ProjectLedger from "@/components/admin/ProjectLedger";
-import { inputClass, MoneyTile, PaidBar, primaryButton, profitColour, secondaryButton, StatusTag } from "@/components/admin/FinanceUI";
+import AccountsGate from "@/components/admin/AccountsGate";
+import BusinessCosts from "@/components/admin/BusinessCosts";
+import { Chips, inputClass, MoneyTile, PaidBar, primaryButton, profitColour, secondaryButton, StageTag } from "@/components/admin/FinanceUI";
 
-const filters = ["All", ...accountStatuses, "Has due"];
+const filters = ["All", "Running", "Delivered", "Cancelled", "Has due"].map((f) => ({ value: f, label: f }));
 const columns = "lg:grid lg:grid-cols-[minmax(0,2.2fr)_repeat(5,minmax(0,1fr))_20px] lg:gap-4 lg:items-center";
 
-function Notice({ title, children }: { title: string; children: React.ReactNode }) {
+export default function AdminFinances() {
   return (
-    <div className="card rounded-2xl p-8 max-w-xl mx-auto text-center">
-      <Lock size={28} className="mx-auto text-primary mb-4" />
-      <h1 className="text-xl font-bold text-navy mb-2">{title}</h1>
-      <p className="text-sm text-grey">{children}</p>
-    </div>
+    <AccountsGate backLabel="All project finances">
+      {(data) => <Finances {...data} />}
+    </AccountsGate>
   );
 }
 
-export default function AdminFinances() {
-  const { role } = useAuth();
-  const isAdmin = role === "admin";
-  const [projects, setProjects] = useState<FinanceProject[]>();
-  const [entries, setEntries] = useState<FinanceEntry[]>();
-  const [error, setError] = useState<FirestoreError>();
+function Finances({ accounts, entries, open }: { accounts: Account[]; entries: FinanceEntry[]; open: (id: string) => void }) {
   const [adding, setAdding] = useState(false);
-  const [openId, setOpenId] = useState<string>();
+  const [tab, setTab] = useState<"projects" | "business">("projects");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
 
-  useEffect(() => {
-    if (!isAdmin) return;
-    const fail = (err: FirestoreError) => {
-      console.error("Error loading finances:", err);
-      setError(err);
-    };
-    const stopProjects = onSnapshot(collection(db, FINANCE_PROJECTS), (snap) =>
-      setProjects(
-        snap.docs
-          .map((d) => ({ data: d.data({ serverTimestamps: "estimate" }), id: d.id }))
-          .sort((a, b) => (b.data.createdAt?.toMillis?.() ?? 0) - (a.data.createdAt?.toMillis?.() ?? 0))
-          .map(({ data, id }) => ({ ...data, id }) as FinanceProject)
-      ), fail);
-    const stopEntries = onSnapshot(collection(db, FINANCE_ENTRIES), (snap) =>
-      setEntries(
-        snap.docs
-          .map((d) => ({ ...d.data(), id: d.id }) as FinanceEntry)
-          .sort((a, b) => b.date.localeCompare(a.date))
-      ), fail);
-    return () => { stopProjects(); stopEntries(); };
-  }, [isAdmin]);
-
-  const accounts = useMemo(() => {
-    const byProject = new Map<string, FinanceEntry[]>();
-    for (const e of entries ?? []) {
-      const list = byProject.get(e.projectId);
-      if (list) list.push(e);
-      else byProject.set(e.projectId, [e]);
-    }
-    return (projects ?? []).map((project) => {
-      const own = byProject.get(project.id) ?? [];
-      return { project, entries: own, totals: projectTotals(project, own) };
-    });
-  }, [projects, entries]);
-
-  if (!isAdmin) return <Notice title="Admins only">Project accounts are private. Ask an admin if you need a figure from here.</Notice>;
-  if (error?.code === "permission-denied") {
-    return (
-      <Notice title="The database blocked this account">
-        Finance records open only for the owner emails in the Firestore rules, and that email must be verified. Check that the finance rules are published and that you are signed in with an owner email.
-      </Notice>
-    );
-  }
-  if (error) return <Notice title="Accounts could not load">Check your internet connection and reload the page.</Notice>;
-  if (!projects || !entries) {
-    return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin text-primary" size={32} /></div>;
-  }
-
-  const open = accounts.find((a) => a.project.id === openId);
-  if (open) return <ProjectLedger key={openId} project={open.project} entries={open.entries} onBack={() => setOpenId(undefined)} />;
-
+  const costs = entries.filter((e) => e.projectId === BUSINESS);
+  const businessCost = sumOf(costs, "expense");
   const total = addTotals(accounts.map((a) => a.totals));
+  const spent = roundTaka(total.spent + businessCost);
+  const profit = roundTaka(total.received - spent);
   const term = search.trim().toLowerCase();
   const visible = accounts.filter(({ project, totals }) =>
-    (filter === "All" || (filter === "Has due" ? totals.due > 0 : project.status === filter)) &&
+    (filter === "All" || (filter === "Has due" ? totals.due > 0 : filter === "Running" ? !isClosed(project.stage) : project.stage === filter)) &&
     `${project.name} ${project.client} ${project.phone}`.toLowerCase().includes(term));
 
   const exportCsv = () =>
     downloadCsv(`robo-on-accounts-${today()}.csv`, [
-      ["Project", "Client", "Phone", "Status", "Agreed price", "Received", "Due", "Spent", "Profit so far"],
-      ...accounts.map(({ project: p, totals: t }) => [p.name, p.client, p.phone, p.status, p.agreedAmount, t.received, t.due, t.spent, t.profit]),
-      ["Total", "", "", "", "", total.received, total.due, total.spent, total.profit],
+      ["Project", "Client", "Phone", "Stage", "Agreed price", "Received", "Due", "Spent", "Profit so far"],
+      ...accounts.map(({ project: p, totals: t }) => [p.name, p.client, p.phone, p.stage, p.agreedAmount, t.received, t.due, t.spent, t.profit]),
+      ["Business costs", "", "", "", "", "", "", businessCost, -businessCost],
+      ["Total", "", "", "", "", total.received, total.due, spent, profit],
     ]);
 
   return (
@@ -103,45 +48,44 @@ export default function AdminFinances() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div>
           <h1 className="text-3xl font-bold text-navy mb-2">Project finances</h1>
-          <p className="text-grey text-sm">What each project earned, what it cost and what clients still owe.</p>
+          <p className="text-grey text-sm">Money in, costs and dues for each project and the business.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          {accounts.length > 0 && <button onClick={exportCsv} className={secondaryButton}><Download size={18} /> Excel (CSV)</button>}
-          {!adding && <button onClick={() => setAdding(true)} className={primaryButton}><Plus size={18} /> New project account</button>}
+          {entries.length + accounts.length > 0 && <button onClick={exportCsv} className={secondaryButton}><Download size={18} /> Excel (CSV)</button>}
+          {!adding && <button onClick={() => setAdding(true)} className={primaryButton}><Plus size={18} /> New project</button>}
         </div>
       </div>
 
-      {adding && <AccountForm onDone={(id) => { setAdding(false); if (id) setOpenId(id); }} />}
+      {adding && <AccountForm onDone={(id) => { setAdding(false); if (id) open(id); }} />}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <MoneyTile label="Received" amount={total.received} hint={`of ${taka(total.value)} total value`} icon={HandCoins} />
         <MoneyTile label="Due" amount={total.due} hint={`Projects with due: ${accounts.filter((a) => a.totals.due > 0).length}`} icon={Hourglass} />
-        <MoneyTile label="Spent" amount={total.spent} hint="All project costs" icon={ShoppingCart} />
-        <MoneyTile label="Profit so far" amount={total.profit} hint={`${taka(total.expectedProfit)} once fully paid`} icon={TrendingUp} colour={profitColour(total.profit)} />
+        <MoneyTile label="Spent" amount={spent} hint={`Projects ${taka(total.spent)}, business ${taka(businessCost)}`} icon={ShoppingCart} />
+        <MoneyTile label="Profit so far" amount={profit} hint={`${taka(roundTaka(total.expectedProfit - businessCost))} once fully paid`} icon={TrendingUp} colour={profitColour(profit)} />
       </div>
 
-      {accounts.length === 0 ? (
+      <div className="mb-5">
+        <Chips value={tab} onChange={setTab} options={[{ value: "projects", label: `Projects (${accounts.length})` }, { value: "business", label: `Business costs (${costs.length})` }]} />
+      </div>
+
+      {tab === "business" ? (
+        <BusinessCosts costs={costs} allEntries={entries} />
+      ) : accounts.length === 0 ? (
         !adding && (
           <div className="text-center py-16 px-4 text-grey border-2 border-dashed border-rule rounded-[18px]">
             <Wallet size={40} className="mx-auto mb-4 text-primary" />
-            <p className="font-semibold text-navy mb-1">No project accounts yet</p>
+            <p className="font-semibold text-navy mb-1">No projects yet</p>
             <p className="text-sm">Create one with the agreed price, then add payments and costs to it.</p>
           </div>
         )
       ) : (
         <section className="card rounded-2xl overflow-hidden">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 md:p-5 border-b border-rule">
-            <div className="flex flex-wrap gap-2">
-              {filters.map((f) => (
-                <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f}
-                  className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${filter === f ? "bg-navy text-white" : "text-grey hover:text-navy hover:bg-primary/10"}`}>
-                  {f}
-                </button>
-              ))}
-            </div>
+            <Chips options={filters} value={filter} onChange={setFilter} />
             <div className="relative w-full md:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-grey" size={18} />
-              <input value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search project accounts" placeholder="Project, client or phone" className={`${inputClass} pl-10 py-2.5`} />
+              <input value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search projects" placeholder="Project, client or phone" className={`${inputClass} pl-10 py-2.5`} />
             </div>
           </div>
 
@@ -154,11 +98,11 @@ export default function AdminFinances() {
           <ul className="divide-y divide-rule">
             {visible.map(({ project: p, totals: t }) => (
               <li key={p.id}>
-                <button onClick={() => setOpenId(p.id)} className={`w-full text-left p-4 md:p-5 hover:bg-primary/5 transition-colors ${columns}`}>
+                <button onClick={() => open(p.id)} className={`w-full text-left p-4 md:p-5 hover:bg-primary/5 transition-colors ${columns}`}>
                   <span className="block min-w-0">
                     <span className="flex items-center gap-2 mb-1">
                       <span className="font-semibold text-navy truncate">{p.name}</span>
-                      <StatusTag status={p.status} />
+                      <StageTag stage={p.stage} />
                     </span>
                     {p.client && <span className="block text-xs text-grey mb-2 truncate">{p.client}</span>}
                     <PaidBar received={t.received} value={t.value} />

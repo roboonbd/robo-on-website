@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { collection, onSnapshot, type FirestoreError } from "firebase/firestore";
+import { Loader2, Lock } from "lucide-react";
+import { db } from "@/lib/firebase";
+import { useAuth } from "@/lib/AuthContext";
+import { FINANCE_ENTRIES, FINANCE_PROJECTS, projectTotals, type Account, type FinanceEntry, type FinanceProject } from "@/lib/finance";
+import ProjectLedger from "./ProjectLedger";
+
+function Notice({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="card rounded-2xl p-8 max-w-xl mx-auto text-center">
+      <Lock size={28} className="mx-auto text-primary mb-4" />
+      <h1 className="text-xl font-bold text-navy mb-2">{title}</h1>
+      <p className="text-sm text-grey">{children}</p>
+    </div>
+  );
+}
+
+/** Loads the private project records, and shows one project in full once `open` is called. */
+export default function AccountsGate({ backLabel, children }: {
+  backLabel: string;
+  children: (data: { accounts: Account[]; entries: FinanceEntry[]; open: (id: string) => void }) => React.ReactNode;
+}) {
+  const { role } = useAuth();
+  const isAdmin = role === "admin";
+  const [projects, setProjects] = useState<FinanceProject[]>();
+  const [entries, setEntries] = useState<FinanceEntry[]>();
+  const [error, setError] = useState<FirestoreError>();
+  const [openId, setOpenId] = useState<string>();
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    const fail = (err: FirestoreError) => {
+      console.error("Error loading project records:", err);
+      setError(err);
+    };
+    const stopProjects = onSnapshot(collection(db, FINANCE_PROJECTS), (snap) =>
+      setProjects(
+        snap.docs
+          .map((d) => ({ data: d.data({ serverTimestamps: "estimate" }), id: d.id }))
+          .sort((a, b) => (b.data.createdAt?.toMillis?.() ?? 0) - (a.data.createdAt?.toMillis?.() ?? 0))
+          .map(({ data, id }) => ({ ...data, id }) as FinanceProject)
+      ), fail);
+    const stopEntries = onSnapshot(collection(db, FINANCE_ENTRIES), (snap) =>
+      setEntries(
+        snap.docs
+          .map((d) => ({ ...d.data(), id: d.id }) as FinanceEntry)
+          .sort((a, b) => b.date.localeCompare(a.date))
+      ), fail);
+    return () => { stopProjects(); stopEntries(); };
+  }, [isAdmin]);
+
+  const accounts = useMemo(() => {
+    const byProject = new Map<string, FinanceEntry[]>();
+    for (const e of entries ?? []) {
+      const list = byProject.get(e.projectId);
+      if (list) list.push(e);
+      else byProject.set(e.projectId, [e]);
+    }
+    return (projects ?? []).map((project) => {
+      const own = byProject.get(project.id) ?? [];
+      return { project, entries: own, totals: projectTotals(project, own) };
+    });
+  }, [projects, entries]);
+
+  if (!isAdmin) return <Notice title="Admins only">Project records are private. Ask an admin if you need something from here.</Notice>;
+  if (error?.code === "permission-denied") {
+    return (
+      <Notice title="The database blocked this account">
+        These records open only for the owner emails in the Firestore rules, and that email must be verified. Check that the finance rules are published and that you are signed in with an owner email.
+      </Notice>
+    );
+  }
+  if (error) return <Notice title="Records could not load">Check your internet connection and reload the page.</Notice>;
+  if (!projects || !entries) {
+    return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin text-primary" size={32} /></div>;
+  }
+
+  const current = accounts.find((a) => a.project.id === openId);
+  if (current) {
+    return <ProjectLedger key={openId} project={current.project} entries={current.entries} allEntries={entries} backLabel={backLabel} onBack={() => setOpenId(undefined)} />;
+  }
+  return children({ accounts, entries, open: setOpenId });
+}

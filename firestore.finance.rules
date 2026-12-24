@@ -1,4 +1,4 @@
-// Finance rules for the Robo On database.
+// Finance and project tracker rules for the Robo On database.
 // Paste these blocks inside `match /databases/{database}/documents { ... }`
 // in Firebase console > Firestore Database > Rules, next to the existing rules.
 // Any broader rule that matches these paths, such as `match /{document=**}`,
@@ -16,13 +16,18 @@ match /financeProjects/{id} {
   allow create, update: if isFinanceOwner()
     && request.resource.data.name is string && request.resource.data.name.size() > 0
     && request.resource.data.agreedAmount is number && request.resource.data.agreedAmount >= 0
-    && request.resource.data.status in ['Running', 'Delivered', 'Cancelled'];
+    && request.resource.data.stage in ['Planning', 'Buying parts', 'Building', 'Testing', 'Ready to deliver', 'Delivered', 'On hold', 'Cancelled']
+    && request.resource.data.deadline is string
+    && request.resource.data.history is list
+    && request.resource.data.tasks is list;
 }
 
 match /financeEntries/{id} {
   allow read, delete: if isFinanceOwner();
   allow create, update: if isFinanceOwner()
+    // An empty projectId marks a business cost, such as boosting
     && request.resource.data.projectId is string
+    && request.resource.data.category is string && request.resource.data.category.size() > 0
     && request.resource.data.type in ['income', 'expense']
     && request.resource.data.amount is number && request.resource.data.amount > 0
     && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');

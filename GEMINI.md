@@ -37,6 +37,8 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 
 - [x] **Project Finances (`/admin/finances`):**
   - [x] Agreed price, payments, costs, due and profit per project, with overall totals and CSV export.
+  - [x] Business costs that belong to no project, such as boosting, stored as entries with an empty `projectId` and counted in overall profit.
+  - [x] **Project Tracker (`/admin/tracker`):** stage, deadline and task list on the same `financeProjects` records.
   - [x] Stored in `financeProjects` and `financeEntries`, never in the public `projects` collection. Access is enforced by the rules in `firestore.finance.rules`, which must be published in the Firebase console.
 
 ### Authentication & Security

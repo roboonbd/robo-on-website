@@ -1,15 +1,33 @@
 export const FINANCE_PROJECTS = "financeProjects";
 export const FINANCE_ENTRIES = "financeEntries";
 
-export const accountStatuses = ["Running", "Delivered", "Cancelled"] as const;
-export type AccountStatus = (typeof accountStatuses)[number];
+/** The normal path of a project, in order */
+export const pipeline = ["Planning", "Buying parts", "Building", "Testing", "Ready to deliver", "Delivered"] as const;
+export const stages = [...pipeline, "On hold", "Cancelled"] as const;
+export type Stage = (typeof stages)[number];
+
+export const isClosed = (stage: Stage) => stage === "Delivered" || stage === "Cancelled";
+
+export function nextStage(stage: Stage): Stage | undefined {
+  const step = (pipeline as readonly string[]).indexOf(stage);
+  return step < 0 ? undefined : pipeline[step + 1];
+}
+
+/** projectId of costs that belong to the whole business, such as page boosting */
+export const BUSINESS = "";
+export const businessCategories = ["Boosting", "Salary", "Office rent", "Internet & phone", "Software & hosting", "Tools", "Transport", "Other"];
 
 export const paymentMethods = ["Cash", "bKash", "Nagad", "Bank", "Other"];
 export const entryCategories = {
   income: ["Advance", "Installment", "Final payment", "Other"],
-  expense: ["Components", "PCB", "3D printing", "Labour", "Transport", "Tools", "Other"],
+  expense: ["Components", "PCB", "3D printing", "Labour", "Boosting", "Transport", "Tools", "Other"],
 };
 export type EntryType = keyof typeof entryCategories;
+
+export interface Task {
+  text: string;
+  done: boolean;
+}
 
 export interface FinanceProject {
   id: string;
@@ -17,7 +35,11 @@ export interface FinanceProject {
   client: string;
   phone: string;
   agreedAmount: number;
-  status: AccountStatus;
+  stage: Stage;
+  /** Every stage the project has entered, oldest first */
+  history: { stage: Stage; date: string }[];
+  deadline: string; // YYYY-MM-DD or empty
+  tasks: Task[];
   note: string;
 }
 
@@ -32,6 +54,12 @@ export interface FinanceEntry {
   note: string;
 }
 
+export interface Account {
+  project: FinanceProject;
+  entries: FinanceEntry[];
+  totals: Totals;
+}
+
 export interface Totals {
   value: number;
   received: number;
@@ -43,14 +71,14 @@ export interface Totals {
 
 export const roundTaka = (n: number) => Math.round(n * 100) / 100;
 
-const sumOf = (entries: FinanceEntry[], type: EntryType) =>
+export const sumOf = (entries: FinanceEntry[], type: EntryType) =>
   roundTaka(entries.reduce((sum, e) => (e.type === type ? sum + e.amount : sum), 0));
 
 export function projectTotals(project: FinanceProject, entries: FinanceEntry[]): Totals {
   const received = sumOf(entries, "income");
   const spent = sumOf(entries, "expense");
   // Nothing more is owed on a cancelled project, and extra payments raise its value
-  const value = project.status === "Cancelled" ? received : Math.max(project.agreedAmount, received);
+  const value = project.stage === "Cancelled" ? received : Math.max(project.agreedAmount, received);
   return {
     value,
     received,
@@ -68,6 +96,14 @@ export function addTotals(all: Totals[]): Totals {
   }
   return sum;
 }
+
+/** Built-in categories followed by the ones already typed in for the same kind of entry */
+export function categoriesFor(type: EntryType, business: boolean, entries: FinanceEntry[]) {
+  const used = entries.filter((e) => e.type === type && (e.projectId === BUSINESS) === business).map((e) => e.category);
+  return [...new Set([...(business ? businessCategories : entryCategories[type]), ...used])];
+}
+
+export const isLate = (p: FinanceProject) => p.deadline !== "" && p.deadline < today() && !isClosed(p.stage);
 
 export function taka(n: number) {
   const digits = Math.abs(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
