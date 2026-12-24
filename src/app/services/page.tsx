@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { ServiceArt, StartProject, btnLight, btnQuiet, pageTitle, sectionTitle, wrap } from "@/components/ui/Brand";
+import { SmartIcon } from "@/components/ui/SmartIcon";
 import { services, studentServices } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default function Services() {
       <nav aria-label="Jump to a service" className="border-y border-rule bg-cream lg:sticky lg:top-20 lg:z-30">
         <div className={`${wrap} flex gap-7 overflow-x-auto no-scrollbar`}>
           {services.map((service) => (
-            <a key={service.id} href={`#${service.id}`} className="flex min-h-14 shrink-0 items-center font-medium text-navy hover:text-primary">{service.title}</a>
+            <a key={service.id} href={`#${service.id}`} className="flex min-h-14 shrink-0 items-center gap-2 font-medium text-navy hover:text-primary"><SmartIcon name={service.id} className="h-6 w-6 text-primary" />{service.title}</a>
           ))}
           <a href="#students" className="flex min-h-14 shrink-0 items-center font-medium text-navy hover:text-primary">For students</a>
         </div>
@@ -55,8 +56,9 @@ export default function Services() {
             <Link href="/contact?service=student" className={btnLight}>Discuss your project</Link>
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
-            {studentServices.map((group) => (
+            {studentServices.map((group, i) => (
               <div key={group.title} className="border-t border-white/25 pt-6">
+                <SmartIcon name={(["rover", "bolt", "write"] as const)[i]} className="mb-5 h-14 w-14" />
                 <h3 className="font-sans font-medium text-[#aac3eb]">{group.title}</h3>
                 <ul className="mt-3 space-y-2 text-xl font-semibold">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>

@@ -28,6 +28,7 @@ export const viewport = {
 };
 
 import ClientLayout from "@/components/layout/ClientLayout";
+import SplashScreen from "@/components/ui/SplashScreen";
 import CustomCursor from "@/components/ui/CustomCursor";
 
 export default function RootLayout({
@@ -40,6 +41,7 @@ export default function RootLayout({
       <body
         className="antialiased min-h-screen flex flex-col overflow-x-hidden"
       >
+        <SplashScreen />
         <AuthProvider>
           <CustomCursor />
           <ClientLayout>{children}</ClientLayout>

@@ -16,7 +16,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 ## 🏗 Current Architecture & Features
 
 ### Core Pages
-- [x] **Home:** Dynamic hero section with high-quality video background, service overview, and featured projects.
+- [x] **Home:** Interactive electronics bench hero (display, sensor, servo, motor), service overview, and featured projects.
 - [x] **Projects:** Comprehensive portfolio listing with dynamic category filtering and SSG support.
 - [x] **Project Details:** Dynamic, client-side rendered pages (`/projects/project-details/?id=...`) to ensure compatibility with static hosting (GitHub Pages) for newly added projects.
 - [x] **Services:** Detailed breakdown of engineering expertise (Embedded, Robotics, PCB, 3D, App/Web, IoT).
@@ -48,7 +48,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 ## 📋 Development Conventions
 1. **Portfolio Focus:** All new features should prioritize the visual presentation of engineering work.
 2. **Project Data:** Projects use an `images: string[]` array. Prefer canvas-compressed images to keep Firestore payload lean.
-3. **Styling:** Brand theme shared with the Robo On posters: cream, navy, blue and a little yellow, Oswald headings, Poppins body, Anek Bangla for Bangla. Colours live in `src/app/globals.css`; the robot, service illustrations and button styles in `src/components/ui/Brand.tsx`; shared copy and contact details in `src/lib/content.ts`.
+3. **Styling:** Brand theme shared with the Robo On posters: cream, navy, blue and a little yellow, Oswald headings, Poppins body, Anek Bangla for Bangla. Colours live in `src/app/globals.css`; the robot, service illustrations and button styles in `src/components/ui/Brand.tsx`; small animated icons in `src/components/ui/SmartIcon.tsx`; the character display used for loading in `src/components/ui/Lcd.tsx`; the home bench and course track movement in `src/lib/scenes.ts`; shared copy and contact details in `src/lib/content.ts`.
 4. **Performance:** Core pages use SSG for speed, while project details use client-side fetching to ensure immediate availability of newly uploaded products on static hosting.
 
 ## 🗺 Roadmap & Next Steps

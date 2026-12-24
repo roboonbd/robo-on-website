@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { db } from "@/lib/firebase";
 import { doc, getDoc } from "firebase/firestore";
 import ProjectDetailsClient from "../[id]/ProjectDetailsClient";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { LcdLoader } from "@/components/ui/Lcd";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 function ProjectDetailContent() {
@@ -42,8 +43,7 @@ function ProjectDetailContent() {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
-        <Loader2 size={48} className="text-primary animate-spin mb-4" />
-        <p className="text-grey font-mono text-xs uppercase tracking-widest">Loading Project Data...</p>
+        <LcdLoader label="Loading project" className="mb-4" />
       </div>
     );
   }
@@ -67,8 +67,7 @@ export default function ProjectDetailsPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
-        <Loader2 size={48} className="text-primary animate-spin mb-4" />
-        <p className="text-grey font-mono text-xs uppercase tracking-widest">Initializing...</p>
+        <LcdLoader label="Loading project" className="mb-4" />
       </div>
     }>
       <ProjectDetailContent />

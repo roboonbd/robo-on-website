@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
-import { Loader2 } from "lucide-react";
+import { LcdLoader } from "@/components/ui/Lcd";
 import { ADMIN_EMAILS } from "@/lib/firebase";
 
 export default function ProtectedRoute({ children, requireAdmin = false }: { children: React.ReactNode, requireAdmin?: boolean }) {
@@ -44,7 +44,7 @@ export default function ProtectedRoute({ children, requireAdmin = false }: { chi
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream">
-        <Loader2 className="animate-spin text-primary" size={48} />
+        <LcdLoader />
       </div>
     );
   }

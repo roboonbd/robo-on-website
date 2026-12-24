@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Loader2 } from "lucide-react";
+import { LcdLoader } from "@/components/ui/Lcd";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { StartProject, pageTitle, wrap } from "@/components/ui/Brand";
 import { db } from "@/lib/firebase";
@@ -64,8 +64,7 @@ export default function Projects() {
       <section className={`${wrap} min-h-[50vh] pt-10 pb-20 lg:pb-28`}>
         {loading ? (
           <div role="status" className="flex flex-col items-center gap-4 py-24 text-grey">
-            <Loader2 size={40} className="animate-spin text-primary" />
-            Loading projects...
+            <LcdLoader label="Loading work" />
           </div>
         ) : (
           <>

@@ -1,30 +1,41 @@
 import Link from "next/link";
 import { ArrowRight, Cpu } from "lucide-react";
+import { SmartIcon, type IconName } from "@/components/ui/SmartIcon";
 
-export default function ProjectCard({ project, large = false }: { project: any; large?: boolean }) {
+const iconFor = (category = ""): IconName => {
+  const name = category.toLowerCase();
+  if (name.includes("iot")) return "iot";
+  if (name.includes("robot")) return "robotics";
+  if (name.includes("pcb")) return "pcb";
+  if (name.includes("3d")) return "3d";
+  if (name.includes("app") || name.includes("web") || name.includes("software")) return "software";
+  return "embedded";
+};
+
+export default function ProjectCard({ project }: { project: any }) {
   const image = project.images?.[0] || project.image;
   const text = project.description || project.desc;
   const body = (
     <>
-      <div className={`overflow-hidden rounded-[20px] bg-sand ${large ? "aspect-[4/3] lg:aspect-auto lg:h-[480px]" : "aspect-[4/3]"}`}>
+      <div className="aspect-[4/3] overflow-hidden bg-sand">
         {image ? (
-          <img src={image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <img src={image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
         ) : (
           <div className="flex h-full items-center justify-center text-navy/30"><Cpu size={64} /></div>
         )}
       </div>
-      <div className={large ? "pt-5 lg:flex lg:flex-col lg:justify-center lg:py-10" : "pt-5"}>
-        <p className="font-medium text-grey">{project.category}</p>
-        <h3 className={`mt-1 font-semibold leading-snug text-navy transition-colors group-hover:text-primary ${large ? "text-3xl lg:text-4xl" : "text-2xl"}`}>{project.title}</h3>
-        {text && <p className={`mt-2 text-grey ${large ? "text-lg line-clamp-4" : "line-clamp-2"}`}>{text}</p>}
+      <div className="flex flex-1 flex-col p-6">
+        <p className="flex items-center gap-2.5 font-medium text-grey"><SmartIcon name={iconFor(project.category)} className="h-7 w-7 text-primary" />{project.category}</p>
+        <h3 className="mt-3 line-clamp-2 text-2xl font-semibold leading-snug text-navy transition-colors group-hover:text-primary">{project.title}</h3>
+        {text && <p className="mt-2 line-clamp-3 text-grey">{text}</p>}
         {project.id && (
-          <span className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+          <span className="mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-primary">
             See the project <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </span>
         )}
       </div>
     </>
   );
-  const box = `group block ${large ? "lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12" : ""}`;
+  const box = "card group flex h-full flex-col overflow-hidden rounded-[20px] transition-colors hover:border-primary";
   return project.id ? <Link href={`/projects/project-details/?id=${project.id}`} className={box}>{body}</Link> : <div className={box}>{body}</div>;
 }
