@@ -149,52 +149,49 @@ function LoginContent() {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center relative pt-28 pb-12 px-4 overflow-x-hidden">
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full -z-10 pointer-events-none transform-gpu" style={{ background: 'radial-gradient(circle, rgba(22,163,74,0.15) 0%, rgba(22,163,74,0) 70%)' }} />
       
-      <div className="glass-card w-full max-w-md p-8 rounded-3xl border border-white/5 relative z-10 shadow-2xl">
+      <div className="poster-card w-full max-w-md p-8 rounded-[18px] relative z-10">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center text-primary mb-4 border border-primary/20">
-            <img 
+          <img 
               src="/robo-on-website/logo.png" 
               alt="RoboON Icon" 
-              className="w-10 h-10 object-contain brightness-0 invert opacity-90" 
+              className="mb-5 h-20 w-auto" 
             />
-          </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-3xl font-extrabold text-navy tracking-tight">
             {isLogin ? "Welcome Back" : "Create Account"}
           </h1>
-          <p className="text-gray-400 text-sm mt-2 text-center">
+          <p className="text-grey text-sm mt-2 text-center">
             {isLogin ? "Enter your credentials to access your portal." : "Join RoboON to see our latest engineering work."}
           </p>
         </div>
 
         {/* Toggle Login/Signup */}
-        <div className="flex bg-black/40 rounded-xl p-1 mb-8">
+        <div className="flex bg-cream border border-rule rounded-xl p-1 mb-8">
           <button 
             type="button" 
             onClick={() => { setIsLogin(true); setError(""); }}
-            className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${isLogin ? 'bg-white/10 text-white shadow-sm' : 'text-gray-500 hover:text-gray-300'}`}
+            className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${isLogin ? 'bg-navy text-white' : 'text-grey hover:text-ink'}`}
           >
             Sign In
           </button>
           <button 
             type="button" 
             onClick={() => { setIsLogin(false); setError(""); }}
-            className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${!isLogin ? 'bg-white/10 text-white shadow-sm' : 'text-gray-500 hover:text-gray-300'}`}
+            className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${!isLogin ? 'bg-navy text-white' : 'text-grey hover:text-ink'}`}
           >
             Sign Up
           </button>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-3 text-red-400">
+          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-3 text-red-700">
             <AlertCircle size={20} className="shrink-0 mt-0.5" />
             <p className="text-sm">{error}</p>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-6 p-4 bg-secondary/20 border border-primary/30 rounded-xl flex items-start gap-3 text-white">
+          <div className="mb-6 p-4 bg-secondary/20 border border-primary/30 rounded-xl flex items-start gap-3 text-navy">
             <CheckCircle2 size={20} className="shrink-0 mt-0.5 text-primary" />
             <p className="text-sm font-medium">{successMsg}</p>
           </div>
@@ -204,24 +201,24 @@ function LoginContent() {
           {!isLogin && (
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1">First Name</label>
+                <label className="block text-sm font-medium text-ink mb-1">First Name</label>
                 <input
                   type="text"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   required={!isLogin}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors placeholder:text-gray-600"
+                  className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-navy focus:outline-none focus:border-primary/50 transition-colors placeholder:text-[#757c8b]"
                   placeholder="First Name"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1">Last Name</label>
+                <label className="block text-sm font-medium text-ink mb-1">Last Name</label>
                 <input
                   type="text"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   required={!isLogin}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors placeholder:text-gray-600"
+                  className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-navy focus:outline-none focus:border-primary/50 transition-colors placeholder:text-[#757c8b]"
                   placeholder="Last Name"
                 />
               </div>
@@ -229,13 +226,13 @@ function LoginContent() {
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+            <label className="block text-sm font-medium text-ink mb-1">Email Address</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors placeholder:text-gray-600"
+              className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:outline-none focus:border-primary/50 transition-colors placeholder:text-[#757c8b]"
               placeholder="email@email.com"
             />
           </div>
@@ -243,24 +240,24 @@ function LoginContent() {
           {!isLogin && (
             <>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1">WhatsApp Number</label>
+                <label className="block text-sm font-medium text-ink mb-1">WhatsApp Number</label>
                 <input
                   type="tel"
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
                   required={!isLogin}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors placeholder:text-gray-600"
+                  className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-navy focus:outline-none focus:border-primary/50 transition-colors placeholder:text-[#757c8b]"
                   placeholder="+880 1XXXXXXXXX"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-1">Full Address</label>
+                <label className="block text-sm font-medium text-ink mb-1">Full Address</label>
                 <input
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   required={!isLogin}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-primary/50 transition-colors placeholder:text-gray-600"
+                  className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-navy focus:outline-none focus:border-primary/50 transition-colors placeholder:text-[#757c8b]"
                   placeholder="Street, City, Country"
                 />
               </div>
@@ -269,13 +266,13 @@ function LoginContent() {
           
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label className="block text-sm font-medium text-gray-300">Password</label>
+              <label className="block text-sm font-medium text-ink">Password</label>
               {isLogin && (
                 <button 
                   type="button"
                   onClick={handleForgotPassword}
                   disabled={resetLoading}
-                  className="text-xs text-primary hover:text-white transition-colors disabled:opacity-50"
+                  className="text-xs text-primary hover:text-navy transition-colors disabled:opacity-50"
                 >
                   {resetLoading ? "Sending..." : "Forgot password?"}
                 </button>
@@ -288,13 +285,13 @@ function LoginContent() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors placeholder:text-gray-600 pr-12"
+                className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:outline-none focus:border-primary/50 transition-colors placeholder:text-[#757c8b] pr-12"
                 placeholder="••••••••"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-grey hover:text-navy transition-colors p-1"
                 title={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -305,13 +302,13 @@ function LoginContent() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-white hover:text-black transition-all transform hover:-translate-y-0.5 shadow-[0_0_20px_rgba(22,163,74,0.3)] disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-navy hover:text-white transition-all transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? <Loader2 className="animate-spin" size={20} /> : (isLogin ? "Sign In" : "Create Account")}
           </button>
 
           {isLogin && (
-            <p className="text-center text-sm text-gray-400 mt-4">
+            <p className="text-center text-sm text-grey mt-4">
               Don't have an account?{" "}
               <button
                 type="button"
@@ -331,7 +328,7 @@ function LoginContent() {
 export default function Login() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-cream">
         <Loader2 className="animate-spin text-primary" size={48} />
       </div>
     }>

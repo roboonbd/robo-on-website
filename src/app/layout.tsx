@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anek_Bangla, Anton, Hind_Siliguri, Oswald, Poppins } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/AuthContext";
-import CircuitBackground from "@/components/ui/CircuitBackground";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Same typefaces as the Robo On posters
+const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400" });
+const oswald = Oswald({ variable: "--font-oswald", subsets: ["latin"] });
+const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["bengali"] });
+const hind = Hind_Siliguri({ variable: "--font-hind", subsets: ["bengali"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
   title: "RoboON | Embedded Systems, Robotics & Engineering Solutions",
@@ -41,13 +37,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark overflow-x-hidden">
+    <html lang="en" className={`${anton.variable} ${oswald.variable} ${poppins.variable} ${anek.variable} ${hind.variable} overflow-x-hidden`}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col overflow-x-hidden`}
+        className="antialiased min-h-screen flex flex-col overflow-x-hidden"
       >
         <AuthProvider>
           <CustomCursor />
-          <CircuitBackground />
           <ClientLayout>{children}</ClientLayout>
         </AuthProvider>
       </body>

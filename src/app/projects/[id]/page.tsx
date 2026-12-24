@@ -39,7 +39,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0a0414] text-white">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
         <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
         <Link href="/projects" className="text-primary hover:underline flex items-center gap-2">
           <ArrowLeft size={20} /> Back to Projects

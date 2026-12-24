@@ -43,7 +43,7 @@ export default function ProtectedRoute({ children, requireAdmin = false }: { chi
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-cream">
         <Loader2 className="animate-spin text-primary" size={48} />
       </div>
     );

@@ -28,7 +28,7 @@ export default function ClientsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0414] text-white pt-24 pb-32 overflow-hidden relative">
+    <div className="min-h-screen bg-cream text-navy pt-24 pb-32 overflow-hidden relative">
       {/* Background Decorative Elements */}
       <div className="absolute top-40 right-0 translate-x-1/2 text-primary/5 pointer-events-none -z-10">
          <Globe size={800} strokeWidth={0.5} />
@@ -59,7 +59,7 @@ export default function ClientsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed"
+            className="text-grey text-lg md:text-xl max-w-3xl mx-auto leading-relaxed"
           >
             We've had the privilege of collaborating with forward-thinking companies across the globe to engineer the future of robotics and embedded technology.
           </motion.p>
@@ -74,14 +74,14 @@ export default function ClientsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
-              className="glass-card p-8 md:p-12 rounded-[40px] border border-white/5 flex flex-col items-center text-center group hover:border-primary/40 transition-all duration-500"
+              className="poster-card p-8 md:p-12 rounded-[18px] flex flex-col items-center text-center group hover:border-primary/40 transition-all duration-500"
             >
-              <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center text-3xl font-black text-primary mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-black transition-all">
+              <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center text-3xl font-black text-primary mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all">
                 {client.logo}
               </div>
-              <h3 className="text-xl font-bold mb-2 text-white group-hover:text-primary transition-colors">{client.name}</h3>
-              <p className="text-xs text-gray-500 font-mono uppercase tracking-widest mb-4">{client.type}</p>
-              <p className="text-sm text-gray-400 leading-relaxed">{client.desc}</p>
+              <h3 className="text-xl font-bold mb-2 text-navy group-hover:text-primary transition-colors">{client.name}</h3>
+              <p className="text-xs text-grey font-mono uppercase tracking-widest mb-4">{client.type}</p>
+              <p className="text-sm text-grey leading-relaxed">{client.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -90,7 +90,7 @@ export default function ClientsPage() {
         <div className="relative">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Client <span className="text-primary">Voice</span></h2>
-            <p className="text-gray-400">Direct feedback from those we've partnered with.</p>
+            <p className="text-grey">Direct feedback from those we've partnered with.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -100,7 +100,7 @@ export default function ClientsPage() {
                 initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="glass-card p-10 rounded-[40px] border border-white/5 relative"
+                className="poster-card p-10 rounded-[18px] relative"
               >
                 <Quote className="absolute top-8 right-8 text-primary/10" size={64} />
                 <div className="flex gap-1 text-yellow-500 mb-6">
@@ -110,9 +110,9 @@ export default function ClientsPage() {
                   <Star size={16} fill="currentColor" />
                   <Star size={16} fill="currentColor" />
                 </div>
-                <p className="text-xl italic text-gray-300 mb-8 leading-relaxed">"{t.text}"</p>
+                <p className="text-xl italic text-ink mb-8 leading-relaxed">"{t.text}"</p>
                 <div>
-                  <h4 className="font-bold text-white text-lg">{t.author}</h4>
+                  <h4 className="font-bold text-navy text-lg">{t.author}</h4>
                   <p className="text-primary text-sm font-semibold">{t.position}</p>
                 </div>
               </motion.div>
@@ -125,15 +125,15 @@ export default function ClientsPage() {
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-40 glass-card p-12 md:p-20 rounded-[50px] border border-white/10 text-center relative overflow-hidden"
+          className="mt-40 poster-card p-12 md:p-20 rounded-[18px] text-center relative overflow-hidden"
         >
-          <div className="absolute -bottom-20 -left-20 text-white/5 pointer-events-none">
+          <div className="absolute -bottom-20 -left-20 text-navy/5 pointer-events-none">
             <Building2 size={400} strokeWidth={1} />
           </div>
           
           <h2 className="text-4xl md:text-6xl font-extrabold mb-8">Ready to be our next <span className="text-primary">Success Story?</span></h2>
-          <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12">Join our network of satisfied clients and let's engineer something extraordinary together.</p>
-          <Link href="/contact" className="inline-flex items-center justify-center bg-primary text-black px-12 py-5 rounded-full font-bold text-xl hover:bg-white transition-all shadow-[0_0_40px_rgba(22,163,74,0.4)]">
+          <p className="text-grey text-lg md:text-xl max-w-2xl mx-auto mb-12">Join our network of satisfied clients and let's engineer something extraordinary together.</p>
+          <Link href="/contact" className="inline-flex items-center justify-center bg-primary text-white px-12 py-5 rounded-full font-bold text-xl hover:bg-navy transition-all">
             Start a Collaboration
           </Link>
         </motion.div>

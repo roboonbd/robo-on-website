@@ -16,8 +16,22 @@ html {
 }
 
 @theme {
-  --font-sans: var(--font-geist-sans), "Inter", sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--font-poppins), var(--font-hind), sans-serif;
+  --font-head: var(--font-oswald), var(--font-anek), sans-serif;
+  --font-display: var(--font-anton), var(--font-anek), sans-serif;
+  --font-bangla: var(--font-anek), sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* Poster palette */
+  --color-cream: #f8f4ec;
+  --color-sand: #e4ddcf;
+  --color-rule: #ded6c8;
+  --color-navy: #0c1e42;
+  --color-ink: #161c2c;
+  --color-grey: #545c6e;
+  --color-sky: #1aa3ff;
+  --color-sun: #ffc62b;
+  --color-gear: #becde4;
   
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -41,28 +55,27 @@ html {
 
 @layer base {
   :root {
-    --background: #15161e;
-    --foreground: #ffffff;
-    
-    /* User Specific Solid Green Theme */
-    --primary: #16a34a;
-    --primary-foreground: #ffffff; /* White text on dark green */
-    
-    --secondary: #292a3a;
+    --background: #f8f4ec;
+    --foreground: #161c2c;
+
+    --primary: #1262dc;
+    --primary-foreground: #ffffff;
+
+    --secondary: #0c1e42;
     --secondary-foreground: #ffffff;
-    
-    --accent: #22c55e;
-    --accent-foreground: #ffffff;
-    
-    --muted: #1f202e;
-    --muted-foreground: #a1a3b1;
-    
-    --border: #292a3a;
-    --card: #1a1b26;
-    --card-foreground: #ffffff;
-    
-    --ring: #16a34a;
-    
+
+    --accent: #ffc62b;
+    --accent-foreground: #0c1e42;
+
+    --muted: #efe8da;
+    --muted-foreground: #545c6e;
+
+    --border: #ded6c8;
+    --card: #ffffff;
+    --card-foreground: #161c2c;
+
+    --ring: #1262dc;
+
     --radius: 0.75rem;
   }
 }
@@ -70,6 +83,9 @@ html {
 @layer base {
   body {
     background-color: var(--background);
+    /* faint dot grid from the posters */
+    background-image: radial-gradient(#ebe4d5 1px, transparent 1.2px);
+    background-size: 24px 24px;
     color: var(--foreground);
     width: 100% !important;
     max-width: 100% !important;
@@ -78,6 +94,16 @@ html {
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    letter-spacing: 0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
   }
 
   /* Only hide cursor on devices that actually use a mouse/pointer */
@@ -104,14 +130,13 @@ html {
   }
 
   ::-webkit-scrollbar-track {
-    background: #0f1016; /* Darker than background */
-    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    background: #efe8da;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #2a7e6b; /* Subdued primary color */
+    background: #0c1e42;
     border-radius: 5px;
-    border: 2px solid #0f1016; /* Creates padding effect */
+    border: 2px solid #efe8da; /* Creates padding effect */
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -131,26 +156,11 @@ html {
   }
 }
 
-/* Glassmorphism utilities */
+/* Poster surfaces */
 @layer utilities {
-  .glass {
-    background: rgba(15, 15, 15, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transform: translateZ(0);
-    backface-visibility: hidden;
-  }
-  
-  .glass-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(10, 10, 10, 0.6) 100%);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    will-change: transform, opacity;
+  .poster-card {
+    background: #ffffff;
+    border: 2px solid var(--color-navy);
   }
 
   .accelerate-gpu {
@@ -165,10 +175,29 @@ html {
     scroll-behavior: smooth;
   }
 
-  .text-gradient {
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-image: linear-gradient(to right, var(--primary), #8b5cf6);
+  .robot-wave {
+    transform-box: view-box;
+    transform-origin: 52px 10px;
+    animation: robot-wave 2.4s ease-in-out infinite;
   }
+
+  .gear-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gear-spin 24s linear infinite;
+  }
+}
+
+@keyframes robot-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  70%, 90% { transform: rotate(10deg); }
+  80% { transform: rotate(-8deg); }
+}
+
+@keyframes gear-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-wave, .gear-spin { animation: none; }
 }

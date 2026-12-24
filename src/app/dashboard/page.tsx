@@ -95,7 +95,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0414]">
+      <div className="min-h-screen flex items-center justify-center bg-cream">
         <Loader2 className="animate-spin text-primary" size={48} />
       </div>
     );
@@ -106,18 +106,17 @@ export default function Dashboard() {
       <div className="min-h-screen pt-28 pb-20 px-4 relative overflow-hidden">
         {/* Decorative Background */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 opacity-10 pointer-events-none">
-          <div className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full transform-gpu" style={{ background: 'radial-gradient(circle, rgba(22,163,74,0.3) 0%, rgba(22,163,74,0) 70%)' }} />
         </div>
 
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
             <div>
-              <h1 className="text-4xl font-black text-white mb-2">My <span className="text-primary">Dashboard</span></h1>
-              <p className="text-gray-400">Welcome back, {firstName || 'User'}. Manage your projects and account information.</p>
+              <h1 className="text-4xl font-black text-navy mb-2">My <span className="text-primary">Dashboard</span></h1>
+              <p className="text-grey">Welcome back, {firstName || 'User'}. Manage your projects and account information.</p>
             </div>
             {role === 'admin' && (
-              <Link href="/admin" className="px-6 py-2.5 bg-primary text-black font-bold rounded-full hover:bg-white transition-all shadow-lg shadow-primary/20">
+              <Link href="/admin" className="px-6 py-2.5 bg-primary text-white font-bold rounded-full hover:bg-navy transition-all">
                 Go to Admin Panel
               </Link>
             )}
@@ -130,25 +129,25 @@ export default function Dashboard() {
               <section>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="p-2 bg-primary/10 rounded-lg text-primary"><Package size={24}/></div>
-                  <h2 className="text-2xl font-bold text-white">My Projects</h2>
+                  <h2 className="text-2xl font-bold text-navy">My Projects</h2>
                 </div>
 
                 {projects.length === 0 ? (
-                  <div className="glass p-12 rounded-[40px] border border-white/5 text-center">
-                    <p className="text-gray-500 mb-2">No active projects linked to your account yet.</p>
-                    <p className="text-sm text-gray-600 italic">Once you start a project with us, it will appear here for tracking.</p>
+                  <div className="poster-card p-12 rounded-[18px] text-center">
+                    <p className="text-grey mb-2">No active projects linked to your account yet.</p>
+                    <p className="text-sm text-grey italic">Once you start a project with us, it will appear here for tracking.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {projects.map(p => (
-                      <div key={p.id} className="glass-card overflow-hidden rounded-3xl border border-white/5 group hover:border-primary/30 transition-all">
-                        <div className="h-32 bg-gray-900 relative">
+                      <div key={p.id} className="poster-card overflow-hidden rounded-[18px] group hover:border-primary/30 transition-all">
+                        <div className="h-32 bg-sand relative">
                           <img src={p.images?.[0] || "https://www.transparenttextures.com/patterns/cubes.png"} className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" />
-                          <div className="absolute top-4 left-4"><span className="px-2 py-0.5 bg-primary text-black text-[10px] font-black uppercase rounded-full">{p.status}</span></div>
+                          <div className="absolute top-4 left-4"><span className="px-2 py-0.5 bg-primary text-white text-xs font-black uppercase rounded-full">{p.status}</span></div>
                         </div>
                         <div className="p-6">
-                          <h3 className="text-xl font-bold text-white mb-2">{p.title}</h3>
-                          <p className="text-sm text-gray-400 line-clamp-2 mb-4">{p.description}</p>
+                          <h3 className="text-xl font-bold text-navy mb-2">{p.title}</h3>
+                          <p className="text-sm text-grey line-clamp-2 mb-4">{p.description}</p>
                           <Link href={`/projects/project-details/?id=${p.id}`} className="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
                             View Live Details <ExternalLink size={12} />
                           </Link>
@@ -160,18 +159,18 @@ export default function Dashboard() {
               </section>
 
               {/* Security Shortcut */}
-              <section className="glass p-8 rounded-[40px] border border-white/5 bg-red-500/5">
+              <section className="poster-card p-8 rounded-[18px] bg-red-500/5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="p-3 bg-red-500/10 rounded-2xl text-red-500"><KeyRound size={24}/></div>
+                    <div className="p-3 bg-red-500/10 rounded-2xl text-red-700"><KeyRound size={24}/></div>
                     <div>
-                      <h3 className="text-lg font-bold text-white">Account Security</h3>
-                      <p className="text-xs text-gray-500">Reset your password or update security settings.</p>
+                      <h3 className="text-lg font-bold text-navy">Account Security</h3>
+                      <p className="text-xs text-grey">Reset your password or update security settings.</p>
                     </div>
                   </div>
                   <button 
                     onClick={handlePasswordReset}
-                    className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all ${resetSent ? 'bg-green-500 text-black' : 'bg-white/10 text-white hover:bg-white hover:text-black'}`}
+                    className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all ${resetSent ? 'bg-green-700 text-white' : 'bg-white text-navy border-2 border-navy hover:bg-navy hover:text-white'}`}
                   >
                     {resetSent ? "Reset Email Sent!" : "Reset Password"}
                   </button>
@@ -181,11 +180,11 @@ export default function Dashboard() {
 
             {/* Right: Profile Info */}
             <div className="space-y-8">
-              <section className="glass p-8 rounded-[40px] border border-white/10 bg-white/5 relative overflow-hidden">
+              <section className="poster-card p-8 rounded-[18px] bg-white relative overflow-hidden">
                 <div className="flex items-center justify-between mb-8">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-blue-500/10 rounded-lg text-blue-400"><User size={20}/></div>
-                    <h2 className="text-xl font-bold text-white">My Information</h2>
+                    <div className="p-2 bg-blue-500/10 rounded-lg text-primary"><User size={20}/></div>
+                    <h2 className="text-xl font-bold text-navy">My Information</h2>
                   </div>
                   <button onClick={() => setEditMode(!editMode)} className="text-xs font-bold text-primary hover:underline">
                     {editMode ? "Cancel" : "Edit Profile"}
@@ -196,40 +195,40 @@ export default function Dashboard() {
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] uppercase font-black text-gray-500 mb-1">First Name</label>
+                        <label className="block text-xs uppercase font-black text-grey mb-1">First Name</label>
                         <input 
                           disabled={!editMode}
                           value={firstName}
                           onChange={e => setFirstName(e.target.value)}
-                          className="w-full bg-black/40 border border-white/5 rounded-xl px-4 py-2.5 text-sm text-white focus:border-primary outline-none disabled:opacity-60"
+                          className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-sm text-navy focus:border-primary outline-none disabled:opacity-60"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-black text-gray-500 mb-1">Last Name</label>
+                        <label className="block text-xs uppercase font-black text-grey mb-1">Last Name</label>
                         <input 
                           disabled={!editMode}
                           value={lastName}
                           onChange={e => setLastName(e.target.value)}
-                          className="w-full bg-black/40 border border-white/5 rounded-xl px-4 py-2.5 text-sm text-white focus:border-primary outline-none disabled:opacity-60"
+                          className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-sm text-navy focus:border-primary outline-none disabled:opacity-60"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-black text-gray-500 mb-1 flex items-center gap-2"><Phone size={10}/> WhatsApp</label>
+                      <label className="block text-xs uppercase font-black text-grey mb-1 flex items-center gap-2"><Phone size={10}/> WhatsApp</label>
                       <input 
                         disabled={!editMode}
                         value={whatsapp}
                         onChange={e => setWhatsapp(e.target.value)}
-                        className="w-full bg-black/40 border border-white/5 rounded-xl px-4 py-2.5 text-sm text-white focus:border-primary outline-none disabled:opacity-60"
+                        className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-sm text-navy focus:border-primary outline-none disabled:opacity-60"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-black text-gray-500 mb-1 flex items-center gap-2"><MapPin size={10}/> Full Address</label>
+                      <label className="block text-xs uppercase font-black text-grey mb-1 flex items-center gap-2"><MapPin size={10}/> Full Address</label>
                       <textarea 
                         disabled={!editMode}
                         value={address}
                         onChange={e => setAddress(e.target.value)}
-                        className="w-full bg-black/40 border border-white/5 rounded-xl px-4 py-2.5 text-sm text-white focus:border-primary outline-none disabled:opacity-60 min-h-[80px]"
+                        className="w-full bg-white border border-navy/40 rounded-xl px-4 py-2.5 text-sm text-navy focus:border-primary outline-none disabled:opacity-60 min-h-[80px]"
                       />
                     </div>
                   </div>
@@ -238,7 +237,7 @@ export default function Dashboard() {
                     <button 
                       type="submit" 
                       disabled={saving}
-                      className="w-full bg-primary text-black font-bold py-3 rounded-xl hover:bg-white transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
+                      className="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-navy transition-all flex items-center justify-center gap-2"
                     >
                       {saving ? <Loader2 className="animate-spin" size={18}/> : <><Save size={18}/> Save Changes</>}
                     </button>
@@ -246,17 +245,17 @@ export default function Dashboard() {
                 </form>
 
                 {/* Email (Read Only) */}
-                <div className="mt-8 pt-8 border-t border-white/5">
-                  <label className="block text-[10px] uppercase font-black text-gray-600 mb-1">Email Address</label>
-                  <p className="text-sm text-gray-400 font-mono">{user?.email}</p>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] text-green-500 font-bold uppercase tracking-widest bg-green-500/5 w-fit px-2 py-1 rounded-md border border-green-500/10">
+                <div className="mt-8 pt-8 border-t border-rule">
+                  <label className="block text-xs uppercase font-black text-grey mb-1">Email Address</label>
+                  <p className="text-sm text-grey font-mono">{user?.email}</p>
+                  <div className="mt-4 flex items-center gap-2 text-xs text-green-700 font-bold uppercase tracking-widest bg-green-500/5 w-fit px-2 py-1 rounded-md border border-green-500/10">
                     <Shield size={12}/> Verified Account
                   </div>
                 </div>
               </section>
 
-              <section className="p-8 border border-white/5 rounded-[40px] text-center bg-white/5">
-                 <p className="text-gray-500 text-sm mb-4">Need further help or have a new project inquiry?</p>
+              <section className="p-8 border border-rule rounded-[18px] text-center bg-white">
+                 <p className="text-grey text-sm mb-4">Need further help or have a new project inquiry?</p>
                  <Link href="/contact" className="text-primary font-black uppercase text-xs tracking-widest hover:underline">Contact Support →</Link>
               </section>
             </div>

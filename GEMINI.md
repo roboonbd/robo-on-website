@@ -43,7 +43,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 ## 📋 Development Conventions
 1. **Portfolio Focus:** All new features should prioritize the visual presentation of engineering work.
 2. **Project Data:** Projects use an `images: string[]` array. Prefer canvas-compressed images to keep Firestore payload lean.
-3. **Styling:** Maintain the "Futuristic/Circuit" aesthetic using Tailwind 4, glassmorphism, and Framer Motion animations.
+3. **Styling:** Follow the Robo On poster theme: cream background, navy text and rules, blue and yellow accents, Anton/Oswald headings, Poppins body, Anek Bangla for Bangla. Colours live in `src/app/globals.css`; the robot art, headline, label and button styles live in `src/components/ui/PosterArt.tsx`.
 4. **Performance:** Core pages use SSG for speed, while project details use client-side fetching to ensure immediate availability of newly uploaded products on static hosting.
 
 ## 🗺 Roadmap & Next Steps

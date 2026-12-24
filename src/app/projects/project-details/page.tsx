@@ -41,19 +41,19 @@ function ProjectDetailContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0a0414] text-white">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
         <Loader2 size={48} className="text-primary animate-spin mb-4" />
-        <p className="text-gray-500 font-mono text-xs uppercase tracking-widest">Loading Project Data...</p>
+        <p className="text-grey font-mono text-xs uppercase tracking-widest">Loading Project Data...</p>
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0a0414] text-white">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
         <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-        <p className="text-gray-400 mb-8">The project you are looking for doesn't exist or has been removed.</p>
-        <Link href="/projects" className="text-primary hover:underline flex items-center gap-2 bg-white/5 px-6 py-3 rounded-full border border-white/10 transition-all">
+        <p className="text-grey mb-8">The project you are looking for doesn't exist or has been removed.</p>
+        <Link href="/projects" className="text-primary hover:underline flex items-center gap-2 bg-white px-6 py-3 rounded-full border border-rule transition-all">
           <ArrowLeft size={20} /> Back to Projects
         </Link>
       </div>
@@ -66,9 +66,9 @@ function ProjectDetailContent() {
 export default function ProjectDetailsPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0a0414] text-white">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
         <Loader2 size={48} className="text-primary animate-spin mb-4" />
-        <p className="text-gray-500 font-mono text-xs uppercase tracking-widest">Initializing...</p>
+        <p className="text-grey font-mono text-xs uppercase tracking-widest">Initializing...</p>
       </div>
     }>
       <ProjectDetailContent />

@@ -244,20 +244,20 @@ export default function AdminProjects() {
     <div className="max-w-7xl mx-auto pb-20">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Project Showcase Management</h1>
-          <p className="text-gray-400 text-sm">Add and organize your engineering portfolio items.</p>
+          <h1 className="text-3xl font-bold text-navy mb-2">Project Showcase Management</h1>
+          <p className="text-grey text-sm">Add and organize your engineering portfolio items.</p>
         </div>
         
         <div className="flex gap-3">
           <button 
             onClick={() => setIsManagingCategories(!isManagingCategories)}
-            className="bg-white/5 text-white font-bold px-6 py-2.5 rounded-full hover:bg-white/10 transition-colors flex items-center gap-2 border border-white/10"
+            className="bg-white text-navy font-bold px-6 py-2.5 rounded-full hover:bg-primary/10 transition-colors flex items-center gap-2 border border-rule"
           >
             <Settings2 size={18} /> Manage Categories
           </button>
           <button 
             onClick={() => isAdding ? resetForm() : setIsAdding(true)}
-            className="bg-primary text-black font-bold px-6 py-2.5 rounded-full hover:bg-white transition-colors flex items-center gap-2 shadow-[0_4px_15px_rgba(255,87,34,0.3)]"
+            className="bg-primary text-white font-bold px-6 py-2.5 rounded-full hover:bg-navy transition-colors flex items-center gap-2"
           >
             <Plus size={18} /> {isAdding && !editingId ? "Cancel" : "Add Project"}
           </button>
@@ -266,29 +266,29 @@ export default function AdminProjects() {
 
       {/* Category Manager */}
       {isManagingCategories && (
-        <div className="mb-8 p-6 glass-card rounded-3xl border border-primary/30 space-y-4">
-          <h3 className="text-xl font-bold text-white">Manage Project Categories</h3>
+        <div className="mb-8 p-6 poster-card rounded-[18px] space-y-4">
+          <h3 className="text-xl font-bold text-navy">Manage Project Categories</h3>
           <div className="flex flex-col sm:flex-row gap-3">
             <input 
               value={newCategoryName} 
               onChange={e => setNewCategoryName(e.target.value)}
               placeholder="Category Name" 
-              className="flex-grow bg-white/5 border border-white/10 rounded-xl px-4 py-3 sm:py-2 text-white outline-none focus:border-primary" 
+              className="flex-grow bg-white border border-navy/40 rounded-xl px-4 py-3 sm:py-2 text-navy outline-none focus:border-primary" 
             />
             <button 
               onClick={editingCategory ? handleUpdateCategory : handleAddCategory}
-              className="bg-primary text-black font-bold px-6 py-3 sm:py-2 rounded-xl hover:bg-white transition-all whitespace-nowrap"
+              className="bg-primary text-white font-bold px-6 py-3 sm:py-2 rounded-xl hover:bg-navy transition-all whitespace-nowrap"
             >
               {editingCategory ? "Update" : "Add Category"}
             </button>
-            {editingCategory && <button onClick={() => {setEditingCategory(null); setNewCategoryName("");}} className="p-2 text-gray-400 hover:text-white flex items-center justify-center"><X /></button>}
+            {editingCategory && <button onClick={() => {setEditingCategory(null); setNewCategoryName("");}} className="p-2 text-grey hover:text-navy flex items-center justify-center"><X /></button>}
           </div>
           <div className="flex flex-wrap gap-2">
             {categories.map(cat => (
-              <div key={cat.id} className="flex items-center gap-2 bg-black/40 border border-white/10 px-3 py-1.5 rounded-full group">
-                <span className="text-sm text-gray-300">{cat.name}</span>
-                <button onClick={() => {setEditingCategory(cat); setNewCategoryName(cat.name);}} className="text-gray-500 hover:text-primary transition-colors"><Edit2 size={12}/></button>
-                <button onClick={() => handleDeleteCategory(cat.id)} className="text-gray-500 hover:text-red-400 transition-colors"><X size={12}/></button>
+              <div key={cat.id} className="flex items-center gap-2 bg-white border border-rule px-3 py-1.5 rounded-full group">
+                <span className="text-sm text-ink">{cat.name}</span>
+                <button onClick={() => {setEditingCategory(cat); setNewCategoryName(cat.name);}} className="text-grey hover:text-primary transition-colors"><Edit2 size={12}/></button>
+                <button onClick={() => handleDeleteCategory(cat.id)} className="text-grey hover:text-red-700 transition-colors"><X size={12}/></button>
               </div>
             ))}
           </div>
@@ -296,71 +296,71 @@ export default function AdminProjects() {
       )}
 
       {isAdding && (
-        <form onSubmit={handleAddProject} className="mb-8 p-8 glass-card rounded-3xl border border-white/10 space-y-8">
+        <form onSubmit={handleAddProject} className="mb-8 p-8 poster-card rounded-[18px] space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Project Title</label>
-              <input required value={title} onChange={e => setTitle(e.target.value)} type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary outline-none" />
+              <label className="block text-xs font-bold text-grey uppercase mb-2">Project Title</label>
+              <input required value={title} onChange={e => setTitle(e.target.value)} type="text" className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Status</label>
-              <select value={status} onChange={e => setStatus(e.target.value)} className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary outline-none">
+              <label className="block text-xs font-bold text-grey uppercase mb-2">Status</label>
+              <select value={status} onChange={e => setStatus(e.target.value)} className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none">
                 <option>Active</option><option>Completed</option><option>Archived</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Category</label>
-              <select value={category} onChange={e => setCategory(e.target.value)} className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary outline-none">
+              <label className="block text-xs font-bold text-grey uppercase mb-2">Category</label>
+              <select value={category} onChange={e => setCategory(e.target.value)} className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none">
                 {categories.map(c => <option key={c.id}>{c.name}</option>)}
               </select>
             </div>
 
             <div className="md:col-span-3">
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-2 flex items-center gap-2">
+              <label className="block text-xs font-bold text-grey uppercase mb-2 flex items-center gap-2">
                  <UserIcon size={14} className="text-primary" /> Customer Email (Optional - for private dashboard tracking)
               </label>
-              <input value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} type="email" placeholder="customer@email.com" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary outline-none" />
+              <input value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} type="email" placeholder="customer@email.com" className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none" />
             </div>
             
             <div className="md:col-span-3">
               <div className="flex justify-between items-center mb-2">
-                <label className="block text-xs font-bold text-gray-500 uppercase">Gallery (Free Upload or URL)</label>
+                <label className="block text-xs font-bold text-grey uppercase">Gallery (Free Upload or URL)</label>
                 <button type="button" onClick={addImageField} className="text-primary text-xs font-bold hover:underline flex items-center gap-1">
                   <Plus size={14} /> Add Image Slot
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {images.map((img, idx) => (
-                  <div key={idx} className="space-y-2 p-4 bg-white/5 rounded-2xl border border-white/5">
+                  <div key={idx} className="space-y-2 p-4 bg-white rounded-2xl border border-rule">
                     <div className="flex gap-2">
-                      <input value={img} onChange={e => handleImageChange(idx, e.target.value)} type="url" placeholder="URL or Upload →" className="flex-grow bg-black/40 border border-white/5 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-primary" />
+                      <input value={img} onChange={e => handleImageChange(idx, e.target.value)} type="url" placeholder="URL or Upload →" className="flex-grow bg-white border border-navy/40 rounded-lg px-3 py-2 text-xs text-navy outline-none focus:border-primary" />
                       <label className="p-2 cursor-pointer bg-primary/10 border border-primary/20 rounded-lg hover:bg-primary/20 text-primary">
                         {uploading === idx ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                         <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleFileUpload(idx, e.target.files[0])} />
                       </label>
-                      <button type="button" onClick={() => removeImageField(idx)} className="p-2 text-gray-500 hover:text-red-400 bg-black/40 rounded-lg border border-white/5"><Trash2 size={16}/></button>
+                      <button type="button" onClick={() => removeImageField(idx)} className="p-2 text-grey hover:text-red-700 bg-white rounded-lg border border-rule"><Trash2 size={16}/></button>
                     </div>
-                    {(img || previews[idx]) && <div className="h-24 w-full rounded-lg overflow-hidden border border-white/10"><img src={previews[idx] || img} className="w-full h-full object-cover" /></div>}
+                    {(img || previews[idx]) && <div className="h-24 w-full rounded-lg overflow-hidden border border-rule"><img src={previews[idx] || img} className="w-full h-full object-cover" /></div>}
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="md:col-span-3">
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Main Description</label>
-              <textarea required value={desc} onChange={e => setDesc(e.target.value)} placeholder="General overview of the project..." className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary outline-none min-h-[100px]" />
+              <label className="block text-xs font-bold text-grey uppercase mb-2">Main Description</label>
+              <textarea required value={desc} onChange={e => setDesc(e.target.value)} placeholder="General overview of the project..." className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none min-h-[100px]" />
             </div>
 
             <div className="md:col-span-3">
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-2 text-primary">Technical Description (Specs, Components, Logic)</label>
-              <textarea value={techDesc} onChange={e => setTechDesc(e.target.value)} placeholder="List technical specifications, hardware used, or complex logic details..." className="w-full bg-primary/5 border border-primary/20 rounded-xl px-4 py-3 text-white focus:border-primary outline-none min-h-[150px]" />
+              <label className="block text-xs font-bold text-grey uppercase mb-2 text-primary">Technical Description (Specs, Components, Logic)</label>
+              <textarea value={techDesc} onChange={e => setTechDesc(e.target.value)} placeholder="List technical specifications, hardware used, or complex logic details..." className="w-full bg-primary/5 border border-primary/20 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none min-h-[150px]" />
             </div>
           </div>
           <div className="flex gap-4">
-            <button type="submit" className="bg-primary text-black font-bold px-12 py-4 rounded-xl hover:bg-white transition-all shadow-xl shadow-primary/20 flex items-center gap-2">
+            <button type="submit" className="bg-primary text-white font-bold px-12 py-4 rounded-xl hover:bg-navy transition-all flex items-center gap-2">
               <Save size={20} /> Save Project Details
             </button>
-            <button type="button" onClick={resetForm} className="bg-white/5 text-gray-400 font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-all border border-white/10">Cancel</button>
+            <button type="button" onClick={resetForm} className="bg-white text-grey font-bold px-8 py-4 rounded-xl hover:bg-primary/10 transition-all border border-rule">Cancel</button>
           </div>
         </form>
       )}
@@ -368,26 +368,26 @@ export default function AdminProjects() {
       {loading ? (
         <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin text-primary" size={32} /></div>
       ) : projects.length === 0 ? (
-        <div className="text-center py-20 text-gray-500 border-2 border-dashed border-white/5 rounded-3xl"><ImageIcon size={48} className="mx-auto mb-4 opacity-20" /><p>Empty Portfolio</p></div>
+        <div className="text-center py-20 text-grey border-2 border-dashed border-rule rounded-[18px]"><ImageIcon size={48} className="mx-auto mb-4 opacity-20" /><p>Empty Portfolio</p></div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p) => (
-            <div key={p.id} className="glass-card rounded-2xl border border-white/5 relative group overflow-hidden flex flex-col hover:border-primary/30 transition-all">
-              <div className="h-44 bg-gray-900 relative">
+            <div key={p.id} className="poster-card rounded-2xl relative group overflow-hidden flex flex-col hover:border-primary/30 transition-all">
+              <div className="h-44 bg-sand relative">
                 <img src={p.images?.[0] || "https://www.transparenttextures.com/patterns/cubes.png"} className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute top-4 right-4 flex gap-2 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
-                  <button onClick={() => handleEdit(p)} className="p-2 bg-black/60 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-black transition-all"><Edit2 size={16} /></button>
-                  <button onClick={async () => {if(confirm("Delete?")) {await deleteDoc(doc(db, "projects", p.id)); setProjects(projects.filter(pr => pr.id !== p.id))}}} className="p-2 bg-black/60 backdrop-blur-md rounded-lg text-white hover:bg-red-500 transition-all"><Trash2 size={16} /></button>
+                  <button onClick={() => handleEdit(p)} className="p-2 bg-navy rounded-lg text-white hover:bg-primary hover:text-white transition-all"><Edit2 size={16} /></button>
+                  <button onClick={async () => {if(confirm("Delete?")) {await deleteDoc(doc(db, "projects", p.id)); setProjects(projects.filter(pr => pr.id !== p.id))}}} className="p-2 bg-navy rounded-lg text-white hover:bg-red-500 transition-all"><Trash2 size={16} /></button>
                 </div>
                 <div className="absolute bottom-4 left-4 flex gap-2">
-                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${p.status === 'Completed' ? 'bg-green-500 text-black' : 'bg-primary text-black'}`}>{p.status}</span>
-                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/60 text-white font-bold backdrop-blur-md border border-white/10 uppercase tracking-widest">{p.category}</span>
+                   <span className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${p.status === 'Completed' ? 'bg-green-700 text-white' : 'bg-primary text-white'}`}>{p.status}</span>
+                   <span className="text-xs px-2 py-0.5 rounded-full bg-navy text-white font-bold border border-rule uppercase tracking-widest">{p.category}</span>
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-white mb-2 truncate">{p.title}</h3>
-                <p className="text-sm text-gray-400 line-clamp-2 mb-4">{p.description}</p>
-                {p.customerEmail && <div className="text-[10px] text-primary/60 font-mono flex items-center gap-1 uppercase tracking-tighter border-t border-white/5 pt-4">Assigned to: {p.customerEmail}</div>}
+                <h3 className="text-xl font-bold text-navy mb-2 truncate">{p.title}</h3>
+                <p className="text-sm text-grey line-clamp-2 mb-4">{p.description}</p>
+                {p.customerEmail && <div className="text-xs text-primary/60 font-mono flex items-center gap-1 uppercase tracking-tighter border-t border-rule pt-4">Assigned to: {p.customerEmail}</div>}
               </div>
             </div>
           ))}

@@ -1,67 +1,76 @@
 import Link from "next/link";
-import { Cpu, Facebook, Mail, Phone } from "lucide-react";
+import { Facebook, Mail, Phone } from "lucide-react";
+
+const services = [
+  ["Embedded Systems", "embedded"],
+  ["Robotics", "robotics"],
+  ["PCB Design", "pcb"],
+  ["3D Design", "3d"],
+  ["App & Web Dev", "software"],
+  ["IoT Projects", "iot"],
+];
+
+const company = [
+  ["About Us", "/about"],
+  ["Projects", "/projects"],
+  ["Home Robotics Course", "/#course"],
+  ["Contact", "/contact"],
+];
+
+const socials = [
+  { label: "Facebook", href: "https://www.facebook.com/share/18T88T3vcP/", icon: Facebook },
+  { label: "Email", href: "mailto:roboonbd@gmail.com", icon: Mail },
+  { label: "WhatsApp", href: "https://wa.me/8801319759370", icon: Phone },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-black/50 backdrop-blur-lg relative z-10 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
-          
-          <div className="col-span-1 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 group mb-4">
-              <img 
-                src="/robo-on-website/logo.png" 
-                alt="RoboON Logo" 
-                className="h-16 w-auto object-contain transition-transform group-hover:scale-105 brightness-0 invert opacity-90" 
-              />
+    <footer className="relative z-10 border-t-2 border-navy bg-cream">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="col-span-2">
+            <Link href="/" className="inline-block">
+              <img src="/robo-on-website/logo.png" alt="Robo On" className="h-24 w-auto" />
             </Link>
-            <p className="text-gray-400 text-sm mb-6 max-w-xs">
+            <p className="mt-5 max-w-sm text-grey">
               Empowering innovation through Embedded Systems, Robotics, PCB Design, and cutting-edge software solutions.
             </p>
-            <div className="flex space-x-4 mb-4">
-              <a href="https://www.facebook.com/share/18T88T3vcP/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="mailto:roboonbd@gmail.com" className="text-gray-400 hover:text-primary transition-colors">
-                <Mail size={20} />
-              </a>
-              <a href="https://wa.me/8801319759370" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors">
-                 <Phone size={20} />
-              </a>
-            </div>
-            <div className="text-sm text-gray-400 space-y-1">
-              <p>Email: <a href="mailto:roboonbd@gmail.com" className="hover:text-primary">roboonbd@gmail.com</a></p>
-              <p>WhatsApp: <a href="https://wa.me/8801319759370" className="hover:text-primary">+880 1319-759370</a></p>
+            <div className="mt-6 flex gap-3">
+              {socials.map(({ label, href, icon: Icon }) => (
+                <a key={label} href={href} aria-label={label} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-navy">
+                  <Icon size={20} />
+                </a>
+              ))}
             </div>
           </div>
 
-          <div>
-            <h3 className="text-white font-semibold mb-4">Services</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li><Link href="/services#embedded" className="hover:text-primary transition-colors">Embedded Systems</Link></li>
-              <li><Link href="/services#robotics" className="hover:text-primary transition-colors">Robotics</Link></li>
-              <li><Link href="/services#pcb" className="hover:text-primary transition-colors">PCB Design</Link></li>
-              <li><Link href="/services#3d" className="hover:text-primary transition-colors">3D Design</Link></li>
-              <li><Link href="/services#software" className="hover:text-primary transition-colors">App & Web Dev</Link></li>
-              <li><Link href="/services#iot" className="hover:text-primary transition-colors">IoT Projects</Link></li>
+          <nav aria-label="Services">
+            <h3 className="font-bold uppercase tracking-[0.16em] text-navy mb-4">Services</h3>
+            <ul className="space-y-2.5 text-ink">
+              {services.map(([name, id]) => (
+                <li key={id}><Link href={`/services#${id}`} className="hover:text-primary hover:underline underline-offset-4">{name}</Link></li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h3 className="text-white font-semibold mb-4">Company</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li><Link href="/about" className="hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-              <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
+          <nav aria-label="Company">
+            <h3 className="font-bold uppercase tracking-[0.16em] text-navy mb-4">Company</h3>
+            <ul className="space-y-2.5 text-ink">
+              {company.map(([name, href]) => (
+                <li key={href}><Link href={href} className="hover:text-primary hover:underline underline-offset-4">{name}</Link></li>
+              ))}
             </ul>
-          </div>
-
+          </nav>
         </div>
-        
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-rule pt-6 text-sm text-grey md:flex-row md:justify-between">
           <p>&copy; {new Date().getFullYear()} RoboON. All rights reserved.</p>
-          <p className="mt-2 md:mt-0">Designed and built with precision.</p>
+          <p>
+            <a href="https://wa.me/8801319759370" className="hover:text-primary">+880 1319-759370</a>
+            <span className="mx-2 text-primary">●</span>
+            <a href="mailto:roboonbd@gmail.com" className="hover:text-primary">roboonbd@gmail.com</a>
+          </p>
         </div>
       </div>
     </footer>

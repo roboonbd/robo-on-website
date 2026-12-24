@@ -24,27 +24,27 @@ export default function AdminLayout({
 
   return (
     <ProtectedRoute requireAdmin={true}>
-    <div className="flex bg-[#0a0414] min-h-screen font-sans text-gray-200">
+    <div className="flex bg-cream min-h-screen font-sans text-ink">
       {/* Sidebar Overlay for Mobile */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] lg:hidden"
+          className="fixed inset-0 bg-navy/60 z-[90] lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 w-64 bg-black/60 border-r border-white/5 flex flex-col z-[100] backdrop-blur-xl transition-transform duration-300 lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="h-20 flex items-center justify-between px-6 border-b border-white/5">
+      <aside className={`fixed inset-y-0 left-0 w-64 bg-white border-r border-rule flex flex-col z-[100] transition-transform duration-300 lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="h-20 flex items-center justify-between px-6 border-b border-rule">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="p-1.5 bg-primary/20 rounded-lg text-primary">
               <Cpu size={24} />
             </div>
-            <span className="text-xl font-bold tracking-tighter text-white group-hover:text-primary transition-colors">
+            <span className="text-xl font-bold tracking-tighter text-navy group-hover:text-primary transition-colors">
               Robo<span className="text-primary">Admin</span>
             </span>
           </Link>
-          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-gray-400 hover:text-white">
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-grey hover:text-navy">
             <X size={20} />
           </button>
         </div>
@@ -60,24 +60,24 @@ export default function AdminLayout({
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm ${
                   isActive 
                     ? "bg-primary/20 text-primary border border-primary/20" 
-                    : "text-gray-400 hover:text-white hover:bg-white/5"
+                    : "text-grey hover:text-navy hover:bg-primary/10"
                 }`}
               >
-                <item.icon size={18} className={isActive ? "text-primary" : "text-gray-500"} />
+                <item.icon size={18} className={isActive ? "text-primary" : "text-grey"} />
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="p-4 border-t border-white/5">
+        <div className="p-4 border-t border-rule">
           <button 
             onClick={() => {
               import("@/lib/firebase").then(({ auth }) => {
                 import("firebase/auth").then(({ signOut }) => signOut(auth));
               });
             }}
-            className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-colors font-medium text-sm"
+            className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-grey hover:text-red-700 hover:bg-red-500/10 transition-colors font-medium text-sm"
           >
             <LogOut size={18} />
             Sign Out
@@ -87,28 +87,27 @@ export default function AdminLayout({
 
       {/* Main Content Area */}
       <main className="flex-1 lg:ml-64 flex flex-col min-h-screen relative w-full">
-        <div className="absolute top-0 right-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full -z-10 pointer-events-none transform-gpu" style={{ background: 'radial-gradient(circle, rgba(41,42,58,0.2) 0%, rgba(41,42,58,0) 70%)' }} />
         
         {/* Top Header */}
-        <header className="h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-black/40 backdrop-blur-md sticky top-0 z-[80]">
+        <header className="h-20 border-b border-rule flex items-center justify-between px-4 md:px-8 bg-white sticky top-0 z-[80]">
           <div className="flex items-center gap-4">
             <button 
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+              className="lg:hidden p-2 text-grey hover:text-navy hover:bg-primary/10 rounded-lg transition-colors"
             >
               <Menu size={24} />
             </button>
-            <h1 className="text-lg md:text-xl font-semibold text-white truncate max-w-[150px] sm:max-w-none">
+            <h1 className="text-lg md:text-xl font-semibold text-navy truncate max-w-[150px] sm:max-w-none">
               {navItems.find(item => item.href === pathname)?.label || "Admin Panel"}
             </h1>
           </div>
           
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
-              <p className="text-sm font-bold text-white">{userData?.fullName || "Admin User"}</p>
-              <p className="text-xs text-gray-500 capitalize">{role}</p>
+              <p className="text-sm font-bold text-navy">{userData?.fullName || "Admin User"}</p>
+              <p className="text-xs text-grey capitalize">{role}</p>
             </div>
-            <div className="h-10 w-10 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold shadow-[0_0_15px_rgba(22,163,74,0.2)]">
+            <div className="h-10 w-10 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold">
               {(userData?.fullName || "Admin")[0]}
             </div>
           </div>
