@@ -25,7 +25,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 - [x] **Contact:** Lead generation via a functional inquiry form integrated with `formsubmit.co`.
 
 ### Administration (`/admin`)
-- [x] **Admin Dashboard:** Daily sheet of expenses and income with the available balance, month totals and active projects. Rows are `financeEntries`, so they also count in the finances.
+- [x] **Admin Dashboard:** Daily sheet of expenses and income with the available balance, month totals and each project's income and expenses for the chosen day or month. Rows are `financeEntries`, so they also count in the project accounts.
 - [x] **Project Management:** 
   - [x] CRUD operations for projects.
   - [x] **Category Management:** Create, edit, and delete project categories dynamically.
@@ -36,10 +36,11 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
   - [x] Role-based access control (Admin, Moderator, Customer).
   - [x] Real-time role updates.
 
-- [x] **Project Finances (`/admin/finances`):**
+- [x] **Projects, accounts and tracking together (`/admin/finances`):**
   - [x] Agreed price, payments, costs, due and profit per project, with overall totals and CSV export.
   - [x] Business costs that belong to no project, such as boosting, stored as entries with an empty `projectId` and counted in overall profit.
-  - [x] **Project Tracker (`/admin/tracker`):** stage, deadline and task list on the same `financeProjects` records.
+  - [x] Two phases, Working and Delivery, with a deadline and task list. The saved `stage` may still hold an older, finer value; `phaseOf` in `src/lib/finance.ts` groups them.
+  - [x] `/admin/tracker` only redirects here.
   - [x] Stored in `financeProjects` and `financeEntries`, never in the public `projects` collection. Access is enforced by the rules in `firestore.rules`, which must be published in the Firebase console.
 
 ### Authentication & Security

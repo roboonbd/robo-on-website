@@ -30,7 +30,7 @@ export default function BusinessCosts({ costs, allEntries }: { costs: FinanceEnt
         <EntryForm key={editing?.id ?? "new"} projectId={BUSINESS} allEntries={allEntries} entry={editing} onDone={() => setEditing(undefined)} />
         {costs.length > 0 && (
           <section className="card rounded-2xl p-5 md:p-6">
-            <h2 className="text-lg font-bold text-navy mb-3">By category</h2>
+            <h2 className="text-lg font-bold text-navy mb-3">By Category</h2>
             <table className="w-full text-sm tabular-nums">
               <thead><tr className="text-grey"><th className="text-left font-medium py-1.5">Category</th><th className="text-right font-medium">This month</th><th className="text-right font-medium">All time</th></tr></thead>
               <tbody>
@@ -44,7 +44,7 @@ export default function BusinessCosts({ costs, allEntries }: { costs: FinanceEnt
       </div>
       <section className="lg:col-span-3 card rounded-2xl p-5 md:p-6">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <h2 className="text-lg font-bold text-navy">Business costs</h2>
+          <h2 className="text-lg font-bold text-navy">Business Costs</h2>
           {costs.length > 0 && <button onClick={exportCsv} className={secondaryButton}><Download size={16} /> Excel (CSV)</button>}
         </div>
         {costs.length === 0 ? (

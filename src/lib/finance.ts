@@ -1,16 +1,19 @@
 export const FINANCE_PROJECTS = "financeProjects";
 export const FINANCE_ENTRIES = "financeEntries";
 
-/** The normal path of a project, in order */
-export const pipeline = ["Planning", "Buying parts", "Building", "Testing", "Ready to deliver", "Delivered"] as const;
-export const stages = [...pipeline, "On hold", "Cancelled"] as const;
-export type Stage = (typeof stages)[number];
+/** Every stage a saved project may hold. firestore.rules checks new values against this same list. */
+export type Stage = "Planning" | "Buying parts" | "Building" | "Testing" | "Ready to deliver" | "Delivered" | "On hold" | "Cancelled";
 
-export const isClosed = (stage: Stage) => stage === "Delivered" || stage === "Cancelled";
+/** The admin pages show two phases only. Projects saved with the older, finer stages keep them and are grouped here. */
+export const phases = ["Working", "Delivery"] as const;
+export type Phase = (typeof phases)[number];
 
-export function nextStage(stage: Stage): Stage | undefined {
-  const step = (pipeline as readonly string[]).indexOf(stage);
-  return step < 0 ? undefined : pipeline[step + 1];
+export const phaseOf = (stage: Stage): Phase => (stage === "Delivered" || stage === "Cancelled" ? "Delivery" : "Working");
+
+/** The stage to save for a phase. A project already in that phase keeps the stage it has. */
+export function stageFor(phase: Phase, current?: Stage): Stage {
+  if (current && phaseOf(current) === phase) return current;
+  return phase === "Delivery" ? "Delivered" : "Building";
 }
 
 /** projectId of entries that belong to no project, such as page boosting */
@@ -114,7 +117,7 @@ export function periodTotals(entries: FinanceEntry[], period: string) {
 /** What a row is called: the name typed for it, or its category when there is none */
 export const entryName = (e: FinanceEntry) => e.note || e.category;
 
-export const isLate = (p: FinanceProject) => p.deadline !== "" && p.deadline < today() && !isClosed(p.stage);
+export const isLate = (p: FinanceProject) => p.deadline !== "" && p.deadline < today() && phaseOf(p.stage) === "Working";
 
 export function taka(n: number) {
   const digits = Math.abs(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });

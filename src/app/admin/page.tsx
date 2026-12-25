@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { isClosed, periodTotals, taka, today, type Account, type EntryType, type FinanceEntry } from "@/lib/finance";
+import { Plus } from "lucide-react";
+import { periodTotals, phaseOf, taka, today, type Account, type EntryType, type FinanceEntry } from "@/lib/finance";
+import AccountForm from "@/components/admin/AccountForm";
 import AccountsGate from "@/components/admin/AccountsGate";
 import DailySheet from "@/components/admin/DailySheet";
-import { Chips, profitColour, StageTag } from "@/components/admin/FinanceUI";
+import { Chips, primaryButton, profitColour } from "@/components/admin/FinanceUI";
+import PhaseToggle from "@/components/admin/PhaseToggle";
 
 const monthName = (month: string) =>
   new Date(`${month}-01T00:00:00`).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
@@ -23,19 +26,28 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
   // The start of the dates to show: a day, a month, or "" for everything
   const [period, setPeriod] = useState(month);
   const [side, setSide] = useState<EntryType>("expense");
+  const [adding, setAdding] = useState(false);
 
   const shown = periodTotals(entries, period);
   const available = periodTotals(entries, "").left;
   const rows = entries.filter((e) => e.date.startsWith(period));
   const months = [...new Set([month, ...entries.map((e) => e.date.slice(0, 7))])].sort().reverse();
-  const running = accounts.filter((a) => !isClosed(a.project.stage));
+  // Every project being worked on, and any other with money in or out in these dates
+  const projects = accounts
+    .map(({ project, entries: own }) => ({ project, active: own.some((e) => e.date.startsWith(period)), ...periodTotals(own, period) }))
+    .filter((p) => p.active || phaseOf(p.project.stage) === "Working");
 
   const periods = [{ value: day, label: "Today" }, { value: month, label: "This Month" }, { value: "", label: "All" }];
   if (!periods.some((p) => p.value === period)) periods.push({ value: period, label: monthName(period) });
+  const periodLabel = periods.find((p) => p.value === period)?.label;
 
   return (
     <div className="max-w-6xl mx-auto pb-20 space-y-5">
-      <Chips options={periods} value={period} onChange={setPeriod} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Chips options={periods} value={period} onChange={setPeriod} />
+        {!adding && <button onClick={() => setAdding(true)} className={primaryButton}><Plus size={18} /> New Project</button>}
+      </div>
+      {adding && <AccountForm onDone={() => setAdding(false)} />}
 
       <dl className="card rounded-2xl grid grid-cols-2 lg:grid-cols-3 text-center overflow-hidden tabular-nums">
         <div className="p-4 lg:p-5">
@@ -86,16 +98,20 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
           </table>
         </section>
 
-        <section className="card rounded-2xl p-4 md:p-5">
-          <h2 className="text-lg font-bold text-navy mb-2">Active Projects ({running.length})</h2>
-          {running.length === 0 && <p className="text-sm text-grey">Add running projects in the Project Tracker.</p>}
+        <section aria-label="Projects" className="card rounded-2xl p-4 md:p-5">
+          <h2 className="text-lg font-bold text-navy mb-2">Projects: {periodLabel}</h2>
+          {projects.length === 0 && <p className="text-sm text-grey">No working project yet. Add one with New Project.</p>}
           <ul className="divide-y divide-rule">
-            {running.map(({ project: p }) => (
-              <li key={p.id}>
-                <button onClick={() => open(p.id)} className="w-full flex items-center justify-between gap-3 py-2.5 text-left text-navy hover:text-primary">
-                  <span className="min-w-0 break-words">{p.name}</span>
-                  <StageTag stage={p.stage} />
-                </button>
+            {projects.map(({ project: p, income, expense }) => (
+              <li key={p.id} className="py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <button onClick={() => open(p.id)} className="min-w-0 break-words text-left font-semibold text-navy hover:text-primary">{p.name}</button>
+                  <PhaseToggle project={p} />
+                </div>
+                <p className="flex flex-wrap gap-x-5 mt-1 text-sm text-grey tabular-nums">
+                  <span>Income <b className="text-ink">{taka(income)}</b></span>
+                  <span>Expenses <b className="text-ink">{taka(expense)}</b></span>
+                </p>
               </li>
             ))}
           </ul>

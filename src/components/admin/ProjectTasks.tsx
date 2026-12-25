@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import { doc, updateDoc } from "firebase/firestore";
-import { ArrowRight, Plus, X } from "lucide-react";
+import { ChevronDown, Plus, X } from "lucide-react";
 import { db } from "@/lib/firebase";
-import { FINANCE_PROJECTS, nextStage, showDate, stages, type FinanceProject, type Stage, type Task } from "@/lib/finance";
-import { Field, inputClass, primaryButton, secondaryButton } from "./FinanceUI";
-import { Deadline, moveToStage, StageSteps } from "./StageSteps";
+import { FINANCE_PROJECTS, type FinanceProject, type Task } from "@/lib/finance";
+import { inputClass, secondaryButton } from "./FinanceUI";
 
-export default function ProjectProgress({ project }: { project: FinanceProject }) {
+export default function ProjectTasks({ project }: { project: FinanceProject }) {
   const [newTask, setNewTask] = useState("");
   const { tasks } = project;
-  const next = nextStage(project.stage);
 
   const saveTasks = async (updated: Task[]) => {
     try {
@@ -34,25 +32,12 @@ export default function ProjectProgress({ project }: { project: FinanceProject }
   };
 
   return (
-    <section className="card rounded-2xl p-5 md:p-6 mb-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <div>
-        <h2 className="text-lg font-bold text-navy mb-4">Progress</h2>
-        <StageSteps project={project} />
-        <p className="text-sm mt-2 mb-5"><Deadline project={project} /></p>
-        <div className="flex flex-wrap items-end gap-3">
-          <Field label="Current stage" className="flex-1 min-w-44">
-            <select value={project.stage} onChange={(e) => moveToStage(project, e.target.value as Stage)} className={inputClass}>
-              {stages.map((s) => <option key={s}>{s}</option>)}
-            </select>
-          </Field>
-          {next && <button onClick={() => moveToStage(project, next)} className={`${primaryButton} py-3`}>Next: {next} <ArrowRight size={16} /></button>}
-        </div>
-        <ul className="mt-5 text-sm text-grey space-y-1">
-          {project.history.slice(-5).map((h, i) => <li key={i}>{showDate(h.date)}: <span className="text-ink">{h.stage}</span></li>)}
-        </ul>
-      </div>
-      <div>
-        <h2 className="text-lg font-bold text-navy mb-4">Tasks {tasks.length > 0 && `(${tasks.filter((t) => t.done).length} of ${tasks.length} done)`}</h2>
+    <details className="card rounded-2xl group">
+      <summary className="flex items-center justify-between gap-3 p-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <h2 className="text-lg font-bold text-navy">Tasks {tasks.length > 0 && `(${tasks.filter((t) => t.done).length} Of ${tasks.length} Done)`}</h2>
+        <ChevronDown size={20} className="text-grey transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="px-5 pb-5">
         <ul className="mb-4">
           {tasks.map((t, i) => (
             <li key={i} className="flex items-center gap-2">
@@ -69,6 +54,6 @@ export default function ProjectProgress({ project }: { project: FinanceProject }
           <button type="submit" aria-label="Add task" className={`${secondaryButton} px-4`}><Plus size={18} /></button>
         </form>
       </div>
-    </section>
+    </details>
   );
 }

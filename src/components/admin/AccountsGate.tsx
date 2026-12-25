@@ -106,7 +106,7 @@ export default function AccountsGate({ backLabel, children }: {
 
   const current = accounts.find((a) => a.project.id === openId);
   if (current) {
-    return <ProjectLedger key={openId} project={current.project} entries={current.entries} allEntries={entries} backLabel={backLabel} onBack={() => setOpenId(undefined)} />;
+    return <ProjectLedger key={openId} project={current.project} entries={current.entries} backLabel={backLabel} onBack={() => setOpenId(undefined)} />;
   }
   return children({ accounts, entries, open: setOpenId });
 }

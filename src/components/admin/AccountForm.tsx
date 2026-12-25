@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { addDoc, collection, doc, getDocs, serverTimestamp, updateDoc } from "firebase/firestore";
+import { collection, doc, getDocs, serverTimestamp, updateDoc, writeBatch } from "firebase/firestore";
 import { Save } from "lucide-react";
 import { db } from "@/lib/firebase";
-import { FINANCE_PROJECTS, roundTaka, stages, today, type FinanceProject, type Stage } from "@/lib/finance";
+import { FINANCE_ENTRIES, FINANCE_PROJECTS, phaseOf, phases, roundTaka, stageFor, today, type FinanceProject, type Phase } from "@/lib/finance";
 import { Field, inputClass, primaryButton, secondaryButton } from "./FinanceUI";
 
 export default function AccountForm({ project, onDone }: { project?: FinanceProject; onDone: (id?: string) => void }) {
@@ -12,7 +12,8 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
   const [client, setClient] = useState(project?.client ?? "");
   const [phone, setPhone] = useState(project?.phone ?? "");
   const [agreed, setAgreed] = useState(project ? String(project.agreedAmount) : "");
-  const [stage, setStage] = useState<Stage>(project?.stage ?? "Planning");
+  const [advance, setAdvance] = useState("");
+  const [phase, setPhase] = useState<Phase>(project ? phaseOf(project.stage) : "Working");
   const [deadline, setDeadline] = useState(project?.deadline ?? "");
   const [note, setNote] = useState(project?.note ?? "");
   const [titles, setTitles] = useState<string[]>([]);
@@ -29,6 +30,7 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
     e.preventDefault();
     if (!name.trim()) return;
     setSaving(true);
+    const stage = stageFor(phase, project?.stage);
     const data = {
       name: name.trim(),
       client: client.trim(),
@@ -44,7 +46,17 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
         await updateDoc(doc(db, FINANCE_PROJECTS, project.id), data);
         onDone(project.id);
       } else {
-        const ref = await addDoc(collection(db, FINANCE_PROJECTS), { ...data, tasks: [], createdAt: serverTimestamp() });
+        const ref = doc(collection(db, FINANCE_PROJECTS));
+        // One batch, so a project is never saved without its advance
+        const batch = writeBatch(db);
+        batch.set(ref, { ...data, tasks: [], createdAt: serverTimestamp() });
+        const paid = roundTaka(Number(advance));
+        if (paid > 0) {
+          batch.set(doc(collection(db, FINANCE_ENTRIES)), {
+            projectId: ref.id, type: "income", amount: paid, category: "Advance", method: "Other", date: today(), note: "", createdAt: serverTimestamp(),
+          });
+        }
+        await batch.commit();
         onDone(ref.id);
       }
     } catch (err) {
@@ -56,7 +68,7 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
 
   return (
     <form onSubmit={save} className="card rounded-2xl p-5 md:p-8 mb-8">
-      <h2 className="text-xl font-bold text-navy mb-6">{project ? "Edit project" : "New project"}</h2>
+      <h2 className="text-xl font-bold text-navy mb-6">{project ? "Edit Project" : "New Project"}</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         <Field label="Project name" className="md:col-span-2">
           <input required maxLength={200} list="finance-project-titles" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
@@ -65,9 +77,14 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
         <Field label="Agreed price (৳)">
           <input required type="number" inputMode="decimal" min="0" step="0.01" value={agreed} onChange={(e) => setAgreed(e.target.value)} className={inputClass} />
         </Field>
-        <Field label="Stage">
-          <select value={stage} onChange={(e) => setStage(e.target.value as Stage)} className={inputClass}>
-            {stages.map((s) => <option key={s}>{s}</option>)}
+        {!project && (
+          <Field label="Advance received today (৳)">
+            <input type="number" inputMode="decimal" min="0" step="0.01" placeholder="Optional" value={advance} onChange={(e) => setAdvance(e.target.value)} className={inputClass} />
+          </Field>
+        )}
+        <Field label="Status">
+          <select value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className={inputClass}>
+            {phases.map((p) => <option key={p}>{p}</option>)}
           </select>
         </Field>
         <Field label="Client name">
@@ -85,7 +102,7 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
       </div>
       <div className="flex flex-wrap gap-3 mt-6">
         <button type="submit" disabled={saving} className={primaryButton}>
-          <Save size={18} /> {saving ? "Saving…" : "Save project"}
+          <Save size={18} /> {saving ? "Saving…" : "Save Project"}
         </button>
         <button type="button" onClick={() => onDone()} className={secondaryButton}>Cancel</button>
       </div>
