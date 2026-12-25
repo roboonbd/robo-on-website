@@ -42,8 +42,14 @@ export function Chips<T extends string>({ options, value, onChange }: { options:
 
 export const profitColour = (n: number) => (n < 0 ? "text-red-700" : "text-green-700");
 
-export function MoneyTile({ label, amount, hint, icon: Icon, colour = "text-navy" }: {
+export function MoneyTile({ label, amount, hint, icon, colour }: {
   label: string; amount: number; hint: string; icon: LucideIcon; colour?: string;
+}) {
+  return <Tile label={label} value={taka(amount)} hint={hint} icon={icon} colour={colour} />;
+}
+
+export function Tile({ label, value, hint, icon: Icon, colour = "text-navy" }: {
+  label: string; value: string | number; hint: string; icon: LucideIcon; colour?: string;
 }) {
   return (
     <div className="card p-5 rounded-2xl min-w-0">
@@ -51,7 +57,7 @@ export function MoneyTile({ label, amount, hint, icon: Icon, colour = "text-navy
         <Icon size={18} className="text-primary shrink-0" />
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <p className={`text-2xl font-bold tabular-nums break-words ${colour}`}>{taka(amount)}</p>
+      <p className={`text-2xl font-bold tabular-nums break-words ${colour}`}>{value}</p>
       <p className="text-xs text-grey mt-1">{hint}</p>
     </div>
   );

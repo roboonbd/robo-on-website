@@ -103,6 +103,18 @@ export function categoriesFor(type: EntryType, business: boolean, entries: Finan
   return [...new Set([...(business ? businessCategories : entryCategories[type]), ...used])];
 }
 
+/** Money moved in one month (YYYY-MM), with the income split by project, largest first */
+export function monthTotals(entries: FinanceEntry[], month: string) {
+  const own = entries.filter((e) => e.date.startsWith(month));
+  const income = new Map<string, number>();
+  for (const e of own) {
+    if (e.type === "income") income.set(e.projectId, roundTaka((income.get(e.projectId) ?? 0) + e.amount));
+  }
+  const received = sumOf(own, "income");
+  const spent = sumOf(own, "expense");
+  return { month, received, spent, profit: roundTaka(received - spent), income: [...income].sort((a, b) => b[1] - a[1]) };
+}
+
 export const isLate = (p: FinanceProject) => p.deadline !== "" && p.deadline < today() && !isClosed(p.stage);
 
 export function taka(n: number) {

@@ -25,7 +25,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 - [x] **Contact:** Lead generation via a functional inquiry form integrated with `formsubmit.co`.
 
 ### Administration (`/admin`)
-- [x] **Admin Dashboard:** Overview of system stats and quick access to management tools.
+- [x] **Admin Dashboard:** Active and completed projects, dues, and month-by-month project income, read from the tracker and finance records.
 - [x] **Project Management:** 
   - [x] CRUD operations for projects.
   - [x] **Category Management:** Create, edit, and delete project categories dynamically.

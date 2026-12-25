@@ -1,164 +1,100 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Users, Wrench, TrendingUp, Loader2, Clock, CheckCircle2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { db } from "@/lib/firebase";
-import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
+import { ArrowRight, CheckCircle2, Clock, HandCoins, Hourglass, ListChecks, Wallet, Wrench } from "lucide-react";
+import { addTotals, isClosed, isLate, monthTotals, taka, today, type Account, type FinanceEntry } from "@/lib/finance";
+import { getProjects, type Project } from "@/lib/projects";
+import AccountsGate from "@/components/admin/AccountsGate";
+import MonthlyIncome from "@/components/admin/MonthlyIncome";
+import { MoneyTile, StageTag, Tile } from "@/components/admin/FinanceUI";
+import { Deadline, StageSteps } from "@/components/admin/StageSteps";
 
-interface Project {
-  id: string;
-  title: string;
-  status: string;
-  createdAt?: any;
-  category: string;
-}
+const shortcuts = [
+  { href: "/admin/tracker", icon: ListChecks, title: "Project tracker", text: "Add a project or move its stage" },
+  { href: "/admin/finances", icon: Wallet, title: "Finances", text: "Add payments, costs and boosting" },
+  { href: "/admin/projects", icon: Wrench, title: "Website projects", text: "Choose what visitors see" },
+];
 
 export default function AdminDashboard() {
-  const [stats, setStats] = useState([
-    { label: "Total Projects", value: "...", icon: Wrench, trend: "Live", trendUp: true },
-    { label: "Completed Projects", value: "...", icon: CheckCircle2, trend: "Live", trendUp: true },
-    { label: "Active Projects", value: "...", icon: Clock, trend: "Live", trendUp: false },
-    { label: "Total Users", value: "...", icon: Users, trend: "Live", trendUp: true },
-  ]);
-  const [recentProjects, setRecentProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  return (
+    <AccountsGate backLabel="Dashboard">
+      {(data) => <Overview {...data} />}
+    </AccountsGate>
+  );
+}
+
+const nameKey = (name: string) => name.trim().toLowerCase();
+
+function Overview({ accounts, entries, open }: { accounts: Account[]; entries: FinanceEntry[]; open: (id: string) => void }) {
+  const [website, setWebsite] = useState<Project[]>([]);
 
   useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        setLoading(true);
-        
-        // Fetch Projects and Users in parallel
-        const [projectSnap, userSnap] = await Promise.all([
-          getDocs(collection(db, "projects")),
-          getDocs(collection(db, "users"))
-        ]);
-
-        const projects = projectSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Project[];
-        const userCount = userSnap.size;
-
-        const totalProjects = projects.length;
-        const completedProjects = projects.filter(p => p.status === "Completed").length;
-        const activeProjects = projects.filter(p => p.status === "Active").length;
-
-        setStats([
-          { label: "Total Projects", value: totalProjects.toString(), icon: Wrench, trend: "Live", trendUp: true },
-          { label: "Completed Projects", value: completedProjects.toString(), icon: CheckCircle2, trend: "Live", trendUp: true },
-          { label: "Active Projects", value: activeProjects.toString(), icon: Clock, trend: "Live", trendUp: false },
-          { label: "Total Users", value: userCount.toString(), icon: Users, trend: "Live", trendUp: true },
-        ]);
-
-        // Get 5 most recent projects
-        const recentQuery = query(collection(db, "projects"), orderBy("createdAt", "desc"), limit(5));
-        const recentSnap = await getDocs(recentQuery);
-        setRecentProjects(recentSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Project[]);
-
-      } catch (err) {
-        console.error("Error fetching dashboard data:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchDashboardData();
+    getProjects().then(setWebsite);
   }, []);
 
+  const tracked = accounts.map((a) => a.project);
+  const running = tracked
+    .filter((p) => !isClosed(p.stage))
+    .sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+  const late = running.filter(isLate).length;
+  // A finished project can be in the tracker, on the website or in both, so count each name once
+  const trackedNames = new Set(tracked.map((p) => nameKey(p.name)));
+  const completed =
+    tracked.filter((p) => p.stage === "Delivered").length +
+    website.filter((p) => p.status === "Completed" && !trackedNames.has(nameKey(p.title))).length;
+
+  const month = monthTotals(entries, today().slice(0, 7));
+  const total = addTotals(accounts.map((a) => a.totals));
+
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: index * 0.1 }}
-            className="card p-6 rounded-2xl relative overflow-hidden group"
-          >
-            
-            <div className="flex justify-between items-start mb-4 relative z-10">
-              <div className="p-3 bg-white rounded-xl border border-rule group-hover:border-primary/30 transition-colors">
-                <stat.icon size={20} className="text-grey group-hover:text-primary transition-colors" />
-              </div>
-              <span className={`text-xs font-bold px-2 py-1 rounded-md bg-white border border-rule text-grey`}>
-                {stat.trend}
-              </span>
-            </div>
-            
-            <div className="relative z-10">
-              <h3 className="text-3xl font-extrabold text-navy mb-1">{stat.value}</h3>
-              <p className="text-sm text-grey font-medium">{stat.label}</p>
-            </div>
-          </motion.div>
-        ))}
+    <div className="max-w-7xl mx-auto pb-20 space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Tile label="Active projects" value={running.length} hint={late > 0 ? `${late} past the deadline` : "In the project tracker"} icon={Clock} />
+        <Tile label="Completed projects" value={completed} hint="Tracker and website" icon={CheckCircle2} />
+        <MoneyTile label="Income this month" amount={month.received} hint={`${taka(month.profit)} after costs`} icon={HandCoins} />
+        <MoneyTile label="Due" amount={total.due} hint="Clients still owe" icon={Hourglass} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
-        {/* Recent Activity */}
-        <div className="lg:col-span-2 card rounded-2xl p-6 md:p-8">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold text-navy">Recent Projects</h2>
-            <Link href="/admin/projects" className="text-sm text-primary hover:text-navy transition-colors">View All →</Link>
+      <MonthlyIncome accounts={accounts} entries={entries} open={open} />
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <section className="lg:col-span-2 card rounded-2xl p-5 md:p-6">
+          <div className="flex justify-between items-center gap-4 mb-2">
+            <h2 className="text-xl font-bold text-navy">Active projects</h2>
+            <Link href="/admin/tracker" className="text-sm font-semibold text-primary hover:text-navy flex items-center gap-1">All projects <ArrowRight size={16} /></Link>
           </div>
-          
-          {loading ? (
-            <div className="flex justify-center items-center py-20">
-              <Loader2 className="animate-spin text-primary" size={32} />
-            </div>
-          ) : recentProjects.length === 0 ? (
-            <div className="text-center py-20 text-grey">
-               <p>No projects found. Add your first project to see it here.</p>
-            </div>
+          {running.length === 0 ? (
+            <p className="py-12 text-center text-sm text-grey">No active projects. Add one in the project tracker.</p>
           ) : (
-            <div className="space-y-4">
-              {recentProjects.map((project) => (
-                <div key={project.id} className="flex items-center justify-between p-4 rounded-xl bg-white border border-rule hover:border-rule transition-all group">
-                  <div className="flex items-center gap-4">
-                    <div className={`w-2 h-2 rounded-full ${project.status === 'Completed' ? 'bg-green-500' : 'bg-primary'}`}></div>
-                    <div>
-                      <h4 className="font-semibold text-navy group-hover:text-primary transition-colors">{project.title}</h4>
-                      <p className="text-xs text-grey">{project.category}</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${project.status === 'Completed' ? 'bg-green-500/10 text-green-700' : 'bg-primary/10 text-primary'}`}>
-                      {project.status}
+            <ul className="divide-y divide-rule">
+              {running.map((p) => (
+                <li key={p.id}>
+                  <button onClick={() => open(p.id)} className="w-full text-left py-4 group">
+                    <span className="flex items-center justify-between gap-3 mb-1">
+                      <span className="font-semibold text-navy group-hover:text-primary min-w-0 break-words">{p.name}</span>
+                      <StageTag stage={p.stage} />
                     </span>
-                  </div>
-                </div>
+                    <span className="block text-xs text-grey mb-2.5"><Deadline project={p} /></span>
+                    <StageSteps project={p} />
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-        </div>
+        </section>
 
-        {/* Quick Actions */}
-        <div className="card rounded-2xl p-6 md:p-8 flex flex-col">
-          <h2 className="text-xl font-bold text-navy mb-6">Quick Actions</h2>
-          
-          <div className="space-y-4 flex-1">
-            <Link href="/admin/projects" className="flex items-center gap-4 p-4 rounded-xl bg-white border border-rule hover:bg-primary/10 hover:border-primary/30 group transition-all">
-              <div className="p-2 bg-white rounded-lg group-hover:bg-primary/20 transition-colors">
-                <Wrench size={20} className="text-grey group-hover:text-primary transition-colors" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-navy group-hover:text-primary transition-colors">Manage Projects</h4>
-                <p className="text-xs text-grey">Showcase a new client build</p>
-              </div>
+        <nav aria-label="Shortcuts" className="card rounded-2xl p-3">
+          {shortcuts.map(({ href, icon: Icon, title, text }) => (
+            <Link key={href} href={href} className="flex items-center gap-4 p-3 rounded-xl hover:bg-primary/10 group">
+              <Icon size={20} className="text-primary shrink-0" />
+              <span>
+                <span className="block font-semibold text-navy group-hover:text-primary">{title}</span>
+                <span className="block text-xs text-grey">{text}</span>
+              </span>
             </Link>
-
-            <Link href="/admin/users" className="flex items-center gap-4 p-4 rounded-xl bg-white border border-rule hover:bg-primary/10 hover:border-primary/30 group transition-all">
-              <div className="p-2 bg-white rounded-lg group-hover:bg-primary/20 transition-colors">
-                <Users size={20} className="text-grey group-hover:text-primary transition-colors" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-navy group-hover:text-primary transition-colors">Manage Users</h4>
-                <p className="text-xs text-grey">Manage administrator access</p>
-              </div>
-            </Link>
-          </div>
-        </div>
+          ))}
+        </nav>
       </div>
     </div>
   );
