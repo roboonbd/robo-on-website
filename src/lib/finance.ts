@@ -13,7 +13,7 @@ export function nextStage(stage: Stage): Stage | undefined {
   return step < 0 ? undefined : pipeline[step + 1];
 }
 
-/** projectId of costs that belong to the whole business, such as page boosting */
+/** projectId of entries that belong to no project, such as page boosting */
 export const BUSINESS = "";
 export const businessCategories = ["Boosting", "Salary", "Office rent", "Internet & phone", "Software & hosting", "Tools", "Transport", "Other"];
 
@@ -103,17 +103,16 @@ export function categoriesFor(type: EntryType, business: boolean, entries: Finan
   return [...new Set([...(business ? businessCategories : entryCategories[type]), ...used])];
 }
 
-/** Money moved in one month (YYYY-MM), with the income split by project, largest first */
-export function monthTotals(entries: FinanceEntry[], month: string) {
-  const own = entries.filter((e) => e.date.startsWith(month));
-  const income = new Map<string, number>();
-  for (const e of own) {
-    if (e.type === "income") income.set(e.projectId, roundTaka((income.get(e.projectId) ?? 0) + e.amount));
-  }
-  const received = sumOf(own, "income");
-  const spent = sumOf(own, "expense");
-  return { month, received, spent, profit: roundTaka(received - spent), income: [...income].sort((a, b) => b[1] - a[1]) };
+/** Income, costs and what is left, for the entries whose date starts with `period` (a day, a month or "" for all) */
+export function periodTotals(entries: FinanceEntry[], period: string) {
+  const own = entries.filter((e) => e.date.startsWith(period));
+  const income = sumOf(own, "income");
+  const expense = sumOf(own, "expense");
+  return { income, expense, left: roundTaka(income - expense) };
 }
+
+/** What a row is called: the name typed for it, or its category when there is none */
+export const entryName = (e: FinanceEntry) => e.note || e.category;
 
 export const isLate = (p: FinanceProject) => p.deadline !== "" && p.deadline < today() && !isClosed(p.stage);
 

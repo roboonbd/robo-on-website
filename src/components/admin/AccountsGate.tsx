@@ -49,8 +49,10 @@ export default function AccountsGate({ backLabel, children }: {
     const stopEntries = onSnapshot(collection(db, FINANCE_ENTRIES), (snap) =>
       setEntries(
         snap.docs
-          .map((d) => ({ ...d.data(), id: d.id }) as FinanceEntry)
-          .sort((a, b) => b.date.localeCompare(a.date))
+          .map((d) => ({ data: d.data({ serverTimestamps: "estimate" }), id: d.id }))
+          // Newest day first, and the latest added first within a day
+          .sort((a, b) => b.data.date.localeCompare(a.data.date) || (b.data.createdAt?.toMillis?.() ?? 0) - (a.data.createdAt?.toMillis?.() ?? 0))
+          .map(({ data, id }) => ({ ...data, id }) as FinanceEntry)
       ), fail);
     return () => { stopProjects(); stopEntries(); };
   }, [isAdmin]);

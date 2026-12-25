@@ -25,11 +25,14 @@ function Finances({ accounts, entries, open }: { accounts: Account[]; entries: F
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
 
-  const costs = entries.filter((e) => e.projectId === BUSINESS);
+  const business = entries.filter((e) => e.projectId === BUSINESS);
+  const costs = business.filter((e) => e.type === "expense");
   const businessCost = sumOf(costs, "expense");
+  const otherIncome = sumOf(business, "income");
   const total = addTotals(accounts.map((a) => a.totals));
   const spent = roundTaka(total.spent + businessCost);
-  const profit = roundTaka(total.received - spent);
+  const received = roundTaka(total.received + otherIncome);
+  const profit = roundTaka(received - spent);
   const term = search.trim().toLowerCase();
   const visible = accounts.filter(({ project, totals }) =>
     (filter === "All" || (filter === "Has due" ? totals.due > 0 : filter === "Running" ? !isClosed(project.stage) : project.stage === filter)) &&
@@ -40,7 +43,8 @@ function Finances({ accounts, entries, open }: { accounts: Account[]; entries: F
       ["Project", "Client", "Phone", "Stage", "Agreed price", "Received", "Due", "Spent", "Profit so far"],
       ...accounts.map(({ project: p, totals: t }) => [p.name, p.client, p.phone, p.stage, p.agreedAmount, t.received, t.due, t.spent, t.profit]),
       ["Business costs", "", "", "", "", "", "", businessCost, -businessCost],
-      ["Total", "", "", "", "", total.received, total.due, spent, profit],
+      ["Other income", "", "", "", "", otherIncome, "", "", otherIncome],
+      ["Total", "", "", "", "", received, total.due, spent, profit],
     ]);
 
   return (
@@ -59,10 +63,10 @@ function Finances({ accounts, entries, open }: { accounts: Account[]; entries: F
       {adding && <AccountForm onDone={(id) => { setAdding(false); if (id) open(id); }} />}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <MoneyTile label="Received" amount={total.received} hint={`of ${taka(total.value)} total value`} icon={HandCoins} />
+        <MoneyTile label="Received" amount={received} hint={`Projects ${taka(total.received)}, other ${taka(otherIncome)}`} icon={HandCoins} />
         <MoneyTile label="Due" amount={total.due} hint={`Projects with due: ${accounts.filter((a) => a.totals.due > 0).length}`} icon={Hourglass} />
         <MoneyTile label="Spent" amount={spent} hint={`Projects ${taka(total.spent)}, business ${taka(businessCost)}`} icon={ShoppingCart} />
-        <MoneyTile label="Profit so far" amount={profit} hint={`${taka(roundTaka(total.expectedProfit - businessCost))} once fully paid`} icon={TrendingUp} colour={profitColour(profit)} />
+        <MoneyTile label="Profit so far" amount={profit} hint={`${taka(roundTaka(total.expectedProfit + otherIncome - businessCost))} once fully paid`} icon={TrendingUp} colour={profitColour(profit)} />
       </div>
 
       <div className="mb-5">
