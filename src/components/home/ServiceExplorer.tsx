@@ -25,7 +25,7 @@ export default function ServiceExplorer() {
             </button>
             <div id={`panel-${service.id}`} hidden={!open} className="pb-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] lg:pb-0">
               <div className="flex h-full flex-col overflow-hidden rounded-[24px] bg-cream">
-                <ServiceArt id={service.id} className="h-52 py-4 lg:h-[300px] lg:py-6" />
+                <ServiceArt id={service.id} className="h-60 lg:h-[300px]" />
                 <div className="p-6 lg:p-8">
                   <p className="text-lg text-ink">{service.description}</p>
                   <ul className="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">

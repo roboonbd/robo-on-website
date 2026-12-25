@@ -38,6 +38,6 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
     </>
   );
-  const box = "card group flex h-full flex-col overflow-hidden rounded-[20px] transition-colors hover:border-primary";
+  const box = "card tilt group flex h-full flex-col overflow-hidden rounded-[20px] hover:border-primary";
   return project.id ? <Link href={`/projects/project-details/?id=${project.id}`} className={box}>{body}</Link> : <div className={box}>{body}</div>;
 }

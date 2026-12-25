@@ -16,7 +16,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 ## 🏗 Current Architecture & Features
 
 ### Core Pages
-- [x] **Home:** Interactive electronics bench hero (display, sensor, servo, motor), service overview, and featured projects.
+- [x] **Home:** Live 3D robot hero that follows the pointer and has a power switch, service overview with 3D models, featured projects, and a scroll story that builds the robot.
 - [x] **Projects:** Comprehensive portfolio listing with dynamic category filtering and SSG support.
 - [x] **Project Details:** Dynamic, client-side rendered pages (`/projects/project-details/?id=...`) to ensure compatibility with static hosting (GitHub Pages) for newly added projects.
 - [x] **Project services (`/project-services`):** The main offer for students: academic, engineering, tech and writing help. Content is `projectServices` in `src/lib/content.ts`.
@@ -52,8 +52,9 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 ## 📋 Development Conventions
 1. **Portfolio Focus:** All new features should prioritize the visual presentation of engineering work.
 2. **Project Data:** Projects use an `images: string[]` array. Prefer canvas-compressed images to keep Firestore payload lean.
-3. **Styling:** Brand theme shared with the Robo On posters: cream, navy, blue and a little yellow, Oswald headings, Poppins body, Anek Bangla for Bangla. Colours live in `src/app/globals.css`; the robot, service illustrations and button styles in `src/components/ui/Brand.tsx`; small animated icons in `src/components/ui/SmartIcon.tsx`; the character display used for loading in `src/components/ui/Lcd.tsx`; the home bench and course track movement in `src/lib/scenes.ts`; shared copy and contact details in `src/lib/content.ts`.
-4. **Performance:** Core pages use SSG for speed, while project details use client-side fetching to ensure immediate availability of newly uploaded products on static hosting.
+3. **Styling:** Brand theme shared with the Robo On posters: cream, navy, blue and a little yellow, Oswald headings, Poppins body, Anek Bangla for Bangla. Colours live in `src/app/globals.css`; the service illustrations and button styles in `src/components/ui/Brand.tsx`; small animated icons in `src/components/ui/SmartIcon.tsx`; the character display used for loading in `src/components/ui/Lcd.tsx`; the course track movement in `src/lib/scenes.ts`; shared copy and contact details in `src/lib/content.ts`.
+4. **3D models:** `src/components/ui/Scene3D.tsx` shows a model from `src/lib/three/models.ts` (the robot is in `robot.ts`). One WebGL renderer in `stage.ts` draws all of them, only while they are on screen. three.js loads only when a model comes near the screen; until then, and without WebGL, the drawing passed as children stays. The stills in `public/3d` are pictures of the same models. Reduced motion shows one still frame.
+5. **Performance:** Core pages use SSG for speed, while project details use client-side fetching to ensure immediate availability of newly uploaded products on static hosting.
 
 ## 🗺 Roadmap & Next Steps
 - [x] **Real-time Stats:** Implement actual Firestore aggregations for the admin dashboard stats.

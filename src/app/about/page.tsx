@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ServiceArt, StartProject, TextLink, pageTitle, sectionTitle, wrap } from "@/components/ui/Brand";
+import { RobotStill, StartProject, TextLink, pageTitle, sectionTitle, wrap } from "@/components/ui/Brand";
+import Scene3D from "@/components/ui/Scene3D";
 
 export const metadata: Metadata = {
   title: "About | Robo On",
@@ -15,16 +16,14 @@ const values = [
 export default function About() {
   return (
     <div className="w-full">
-      <header className={`${wrap} grid items-center gap-10 pt-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:pt-20`}>
+      <header className={`${wrap} grid items-center gap-10 pt-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-20`}>
         <div className="lg:pb-24">
           <h1 className={pageTitle}>We Close The Gap Between The Physical And The Digital</h1>
           <p className="mt-6 max-w-2xl text-lg text-ink lg:text-xl lg:leading-relaxed">
             Robo On is an engineering team working where embedded hardware, robotics and software meet. We don&apos;t only advise. We build the thing with you.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-3 pb-14 lg:pb-24">
-          {(["embedded", "3d", "iot", "pcb"] as const).map((id) => <ServiceArt key={id} id={id} className="aspect-square rounded-[20px] p-3" />)}
-        </div>
+        <Scene3D scene="bench" className="mb-14 aspect-[7/6] w-full overflow-hidden rounded-[28px] bg-navy lg:mb-24"><RobotStill name="bench" /></Scene3D>
       </header>
 
       <section className="bg-white">

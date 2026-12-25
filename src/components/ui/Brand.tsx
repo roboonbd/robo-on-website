@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Scene3D from "@/components/ui/Scene3D";
 import { contact, type ServiceId } from "@/lib/content";
 
 const NAVY = "#0c1e42";
@@ -16,47 +17,6 @@ export const btnQuietDark = `${btn} border border-white/40 text-white hover:bg-w
 export const wrap = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
 export const pageTitle = "font-head font-semibold tracking-tight text-navy text-balance text-[2.75rem] leading-[1.08] sm:text-6xl lg:text-7xl";
 export const sectionTitle = "font-head font-semibold tracking-tight text-balance text-4xl leading-[1.12] lg:text-5xl";
-
-/** The mascot. Eyes follow the pointer when a parent moves the `data-eyes` group. */
-export function Robot({ className, wave = true }: { className?: string; wave?: boolean }) {
-  return (
-    <svg viewBox="-96 -130 204 262" className={className} aria-hidden="true" fill="#fff" stroke={NAVY} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round">
-      <path d="M0-98V-112" />
-      <circle className="robot-lamp" cx={0} cy={-118} r={7.5} fill={SUN} />
-      <g>
-        <rect x={-35} y={80} width={24} height={44} rx={7} />
-        <rect x={11} y={80} width={24} height={44} rx={7} fill={TINT} />
-        <path d="M-46 128V122Q-46 112-34 112H-18Q-8 112-8 122V128Z" fill={NAVY} />
-        <path d="M8 128V122Q8 112 18 112H34Q46 112 46 122V128Z" fill={NAVY} />
-      </g>
-      <rect x={-73} y={8} width={24} height={56} rx={12} />
-      <circle cx={-61} cy={69} r={13} fill={SKY} />
-      <g className={wave ? "robot-wave" : undefined}>
-        <path d="M48 16L78-12L87-48" fill="none" strokeWidth={27} />
-        <path d="M48 16L78-12L87-48" fill="none" stroke={TINT} strokeWidth={18} />
-        <circle cx={88} cy={-60} r={14} fill={SKY} />
-      </g>
-      <rect x={-15} y={-18} width={30} height={18} rx={4} fill={NAVY} />
-      <rect x={-52} y={-4} width={104} height={92} rx={22} />
-      <path d="M30-1.8Q49.700 0 49.700 20V64Q49.700 85.700 30 85.700Q38 74 38 42T30-1.800Z" fill={TINT} stroke="none" />
-      <rect x={-34} y={14} width={62} height={38} rx={9} fill={NAVY} />
-      <path className="robot-pulse" d="M-27 34H-14L-8 24L2 43L8 34H21" fill="none" stroke={SKY} strokeWidth={4} />
-      <circle cx={-26} cy={68} r={5} fill={SUN} stroke="none" />
-      <path d="M-10 68H20" stroke={NAVY} strokeWidth={5} />
-      <ellipse cx={-68} cy={-55} rx={10} ry={18} fill={SKY} />
-      <ellipse cx={68} cy={-55} rx={10} ry={18} fill={SKY} />
-      <rect x={-66} y={-102} width={132} height={90} rx={32} />
-      <path d="M40-99.700Q63.700-96 63.700-70V-44Q63.700-18 40-14.300Q54-34 54-57T40-99.700Z" fill={TINT} stroke="none" />
-      <rect x={-50} y={-87} width={98} height={59} rx={21} fill={NAVY} />
-      <path d="M-34-80H-8L-28-36H-36Q-46-44-46-56Q-46-76-34-80Z" fill="#fff" fillOpacity={0.07} stroke="none" />
-      <g data-eyes className="robot-eyes" stroke="none" fill={SKY}>
-        <ellipse className="robot-eye" cx={-21} cy={-61} rx={9.500} ry={13} />
-        <ellipse className="robot-eye" cx={19} cy={-61} rx={9.500} ry={13} />
-        <path className="robot-smile" d="M-11-41Q-1-34 9-41" fill="none" stroke={SKY} strokeWidth={4} strokeLinecap="round" />
-      </g>
-    </svg>
-  );
-}
 
 const artBg: Record<ServiceId, string> = {
   embedded: "bg-[#dbe7fb]",
@@ -175,12 +135,19 @@ function artwork(id: ServiceId) {
   }
 }
 
+/** A still of the 3D robot, for the time before the 3D code has loaded. */
+export function RobotStill({ name, className = "" }: { name: "hero" | "wave" | "present" | "bench"; className?: string }) {
+  return <img src={`/robo-on-website/3d/${name}.webp`} alt="" className={`h-full w-full object-contain ${className}`} />;
+}
+
 export function ServiceArt({ id, className = "" }: { id: ServiceId; className?: string }) {
   return (
     <div className={`overflow-hidden ${artBg[id]} ${className}`}>
-      <svg viewBox="0 0 320 220" className="h-full w-full overflow-visible" aria-hidden="true" fill="none" strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
-        {artwork(id)}
-      </svg>
+      <Scene3D scene={id} className="h-full w-full">
+        <svg viewBox="0 0 320 220" className="h-full w-full overflow-visible" aria-hidden="true" fill="none" strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
+          {artwork(id)}
+        </svg>
+      </Scene3D>
     </div>
   );
 }
@@ -206,7 +173,7 @@ export function StartProject({ title = "Have Something In Mind? Let's Build It."
             <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={btnQuietDark}>WhatsApp {contact.phone}</a>
           </div>
         </div>
-        <Robot className="absolute -bottom-24 right-10 hidden h-[118%] w-auto lg:block" />
+        <Scene3D scene="cheer" className="mx-auto -mt-4 h-72 max-w-sm pb-2 lg:absolute lg:inset-y-0 lg:right-6 lg:mt-0 lg:h-auto lg:w-[38%] lg:max-w-none lg:pb-0"><RobotStill name="wave" /></Scene3D>
       </div>
     </section>
   );

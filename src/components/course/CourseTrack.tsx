@@ -32,7 +32,7 @@ export default function CourseTrack() {
       <ol className="relative space-y-6 min-[964px]:-space-y-8">
         {courseModules.map((module, i) => (
           <li key={module} data-stop data-reached="false" className={`pl-[72px] min-[964px]:w-1/2 min-[964px]:pl-0 ${i % 2 ? "min-[964px]:ml-auto min-[964px]:pl-[116px]" : "min-[964px]:pr-[116px]"}`}>
-            <div className="stop-card flex items-center gap-4 rounded-[20px] border-2 border-rule bg-white p-4 sm:gap-6 sm:p-6">
+            <div className="rise stop-card flex items-center gap-4 rounded-[20px] border-2 border-rule bg-white p-4 sm:gap-6 sm:p-6">
               <span className="stop-icon flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl sm:h-20 sm:w-20"><SmartIcon name={icons[i]} className="h-9 w-9 sm:h-11 sm:w-11" /></span>
               <div>
                 <p className="font-medium text-grey">মডিউল {"১২৩৪৫৬৭"[i]}</p>

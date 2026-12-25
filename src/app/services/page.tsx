@@ -30,7 +30,7 @@ export default function Services() {
       <div className={`${wrap} space-y-20 py-16 lg:space-y-28 lg:py-24`}>
         {services.map((service, i) => (
           <section key={service.id} id={service.id} className="grid scroll-mt-28 items-center gap-8 lg:scroll-mt-44 lg:grid-cols-2 lg:gap-16">
-            <ServiceArt id={service.id} className={`aspect-[320/220] rounded-[24px] ${i % 2 ? "lg:order-2" : ""}`} />
+            <ServiceArt id={service.id} className={`rise aspect-[320/220] rounded-[24px] ${i % 2 ? "lg:order-2" : ""}`} />
             <div>
               <h2 className={`${sectionTitle} text-navy`}>{service.title}</h2>
               <p className="mt-3 text-xl font-medium text-primary">{service.line}</p>
