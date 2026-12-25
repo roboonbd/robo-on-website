@@ -86,6 +86,102 @@ export const builtInProjects: Project[] = [
     images: photos("radar", 1),
     addedAt: Date.UTC(2026, 11, 16),
   },
+  {
+    id: "sequence-door-lock",
+    title: "Digital Sequence Door Lock",
+    categories: ["Hardware"],
+    status: "Completed",
+    description:
+      "An electronic door lock that opens only when the buttons are pressed in the right order. A wrong press does not unlock it, and a wrong sequence locks it. All of it is done with logic ICs, with no microcontroller.",
+    technicalDescription:
+      "Logic: logic ICs only, no microcontroller\nInput: push buttons pressed in a set order\nStatus: LEDs\nBoard: breadboard circuit, drawn as a schematic first",
+    images: photos("doorlock", 1),
+    addedAt: Date.UTC(2026, 11, 15),
+  },
+  {
+    id: "whiteboard-cleaner",
+    title: "Automatic Whiteboard Cleaner",
+    categories: ["Mechanical", "Hardware"],
+    status: "Completed",
+    description:
+      "A machine that wipes a whiteboard for you. A motor moves a long wiper bar across the board along two metal rods. It was built as a Digital Logic Design project, so it works without a microcontroller.",
+    technicalDescription:
+      "Control: circuit without a microcontroller\nMotion: motor-driven wiper bar on two metal rods\nCourse: Digital Logic Design (DLD)",
+    images: photos("whiteboard", 1),
+    addedAt: Date.UTC(2026, 11, 14),
+  },
+  {
+    id: "sumo-robot",
+    title: "Big Sumo Robot",
+    categories: ["Robotics", "Mechanical"],
+    status: "Completed",
+    description:
+      "A large robot built for sumo matches, where two robots try to push each other out of the ring. It has a low, polished metal body, big rubber tires and distance sensors facing out from its sides.",
+    technicalDescription:
+      "Body: polished metal shell with a low, wide shape\nSensors: ultrasonic sensors on the sides\nDrive: large wheels with rubber tires",
+    images: photos("sumo", 1),
+    addedAt: Date.UTC(2026, 9, 11),
+  },
+  {
+    id: "smart-clock",
+    title: "Smart LED Clock",
+    categories: ["Hardware"],
+    status: "Completed",
+    description:
+      "A desk clock with large red LED digits that are easy to read. It was designed, built and delivered for a client.",
+    technicalDescription:
+      "Display: red LED matrix with two rows of digits\nBody: slim black case",
+    images: photos("clock", 1),
+    addedAt: Date.UTC(2026, 4, 28),
+  },
+  {
+    id: "esp32-ultrasonic-robot",
+    title: "ESP32 Ultrasonic Robot",
+    categories: ["Robotics", "Hardware"],
+    status: "Completed",
+    description:
+      "A palm-sized robot that measures the distance to whatever is in front of it and on both sides. The controller, motor driver and battery all fit inside one small body.",
+    technicalDescription:
+      "Controller: ESP32\nSensors: three ultrasonic sensors, facing front, left and right\nDrive: two geared motors with a dual motor driver\nPower: rechargeable battery pack\nBoard: hand-soldered perfboard",
+    images: photos("ultrabot", 3),
+    addedAt: Date.UTC(2026, 3, 21),
+  },
+  {
+    id: "motor-driver-pcb",
+    title: "Dual Motor Driver PCB",
+    categories: ["Hardware"],
+    status: "Completed",
+    description:
+      "A circuit board design for driving two powerful motors from one small board, made for a line follower robot. It is shown here as a 3D view and as the board layout.",
+    technicalDescription:
+      "Outputs: two motor terminals\nDriver: four BTS half-bridge chips\nPower input: XT60 connector\nBoard size: about 50 x 53 mm\nDesign tool: EasyEDA",
+    images: photos("driverpcb", 2),
+    addedAt: Date.UTC(2026, 1, 21, 12),
+  },
+  {
+    id: "mini-drone-pcb",
+    title: "ESP32 Mini Drone PCB",
+    categories: ["Hardware", "Robotics"],
+    status: "Completed",
+    description:
+      "A circuit board design that is also the frame of a small drone. The four arms carry the motors, and the ESP32 sits in the middle, so no separate body is needed.",
+    technicalDescription:
+      "Controller: ESP32 module\nMotors: four, one at the end of each arm\nFrame: the circuit board itself\nDesign tool: EasyEDA",
+    images: photos("dronepcb", 1),
+    addedAt: Date.UTC(2026, 1, 21),
+  },
+  {
+    id: "home-automation-app",
+    title: "Home Automation App",
+    categories: ["IoT", "Software"],
+    status: "Completed",
+    description:
+      "A phone app that controls a room. It switches the light and the fan, dims the lamp with a slider, and shows the room temperature and humidity.",
+    technicalDescription:
+      "Controller: ESP32\nConnection: Bluetooth\nControls: light, fan and dimmable light\nReadings: temperature and humidity",
+    images: photos("homeapp", 1),
+    addedAt: Date.UTC(2026, 1, 20),
+  },
 ];
 
 const fromFirestore = (id: string, data: DocumentData): Project => ({
