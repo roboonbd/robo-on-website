@@ -51,6 +51,18 @@ export const builtInProjects: Project[] = [
     addedAt: Date.UTC(2026, 11, 19),
   },
   {
+    id: "automatic-stair-light",
+    title: "Automatic Stair Light",
+    categories: ["Hardware"],
+    status: "Completed",
+    description:
+      "A stair light that switches itself on. When a hand or an object comes near the sensor, the LED lights up on its own. It is built with logic gates, so it shows Digital Logic Design theory working on a real model staircase.",
+    technicalDescription:
+      "Logic: logic gate ICs\nSensor: IR sensor module\nOutput: LED driven through a transistor\nBoard: custom perfboard circuit\nCourse: Digital Logic Design (DLD)",
+    images: photos("stairlight", 1),
+    addedAt: Date.UTC(2026, 11, 18, 12),
+  },
+  {
     id: "bangla-sign-language",
     title: "Bangla Sign Language Recognition",
     categories: ["Software"],
@@ -61,6 +73,18 @@ export const builtInProjects: Project[] = [
       "Model: YOLO26 object detector\nTraining data: BDSL 49 public dataset, 48 classes used\nTest result: mAP50 of 0.992 on 2,879 test images\nRuns on: a normal laptop with a webcam, no graphics card needed",
     images: photos("sign", 1),
     addedAt: Date.UTC(2026, 11, 18),
+  },
+  {
+    id: "ultrasonic-radar",
+    title: "Ultrasonic Radar System",
+    categories: ["Robotics", "Hardware"],
+    status: "Completed",
+    description:
+      "A small radar that turns from side to side on a servo motor and looks for objects around it. The distance to each object shows on an LCD, and an LED and a buzzer give a warning when something comes close.",
+    technicalDescription:
+      "Controller: Arduino Nano\nSensor: HC-SR04 ultrasonic sensor\nMotion: SG90 micro servo\nDisplay: 16x2 LCD\nAlert: LED and buzzer",
+    images: photos("radar", 1),
+    addedAt: Date.UTC(2026, 11, 16),
   },
 ];
 
