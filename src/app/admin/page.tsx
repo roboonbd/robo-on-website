@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { periodTotals, phaseOf, taka, today, type Account, type EntryType, type FinanceEntry } from "@/lib/finance";
+import { partnerOf, partners, periodTotals, phaseOf, roundTaka, sumOf, taka, today, type Account, type EntryType, type FinanceEntry } from "@/lib/finance";
 import AccountForm from "@/components/admin/AccountForm";
 import AccountsGate from "@/components/admin/AccountsGate";
 import DailySheet from "@/components/admin/DailySheet";
@@ -29,7 +29,10 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
   const [adding, setAdding] = useState(false);
 
   const shown = periodTotals(entries, period);
-  const available = periodTotals(entries, "").left;
+  const total = periodTotals(entries, "");
+  const available = roundTaka(total.profit - total.taken);
+  // The partners share all profit so far equally, so what is left for them adds up to the available money
+  const share = roundTaka(total.profit / partners.length);
   const rows = entries.filter((e) => e.date.startsWith(period));
   const months = [...new Set([month, ...entries.map((e) => e.date.slice(0, 7))])].sort().reverse();
   // Every project being worked on, and any other with money in or out in these dates
@@ -69,34 +72,63 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
         <Chips value={side} onChange={setSide} options={[{ value: "expense", label: "Expenses" }, { value: "income", label: "Income" }]} />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-        <DailySheet type="expense" rows={rows.filter((e) => e.type === "expense")} accounts={accounts} className={side === "expense" ? "" : "hidden lg:block"} />
+        <DailySheet type="expense" rows={rows.filter((e) => e.type === "expense" && !partnerOf(e))} accounts={accounts} className={side === "expense" ? "" : "hidden lg:block"} />
         <DailySheet type="income" rows={rows.filter((e) => e.type === "income")} accounts={accounts} className={side === "income" ? "" : "hidden lg:block"} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-        <section className="card rounded-2xl p-4 md:p-5">
-          <h2 className="text-lg font-bold text-navy mb-2">Month By Month</h2>
-          <table className="w-full text-sm tabular-nums">
-            <thead>
-              <tr className="text-grey border-b border-rule">
-                <th className="text-left font-medium py-2">Month</th><th className="text-right font-medium">Income</th><th className="text-right font-medium">Expenses</th><th className="text-right font-medium">Left</th>
-              </tr>
-            </thead>
-            <tbody>
-              {months.map((m) => {
-                const t = periodTotals(entries, m);
-                return (
-                  <tr key={m} className="border-b border-rule last:border-0">
-                    <td><button onClick={() => { setPeriod(m); window.scrollTo({ top: 0 }); }} className="py-2.5 text-left text-primary hover:text-navy">{monthName(m)}</button></td>
-                    <td className="text-right">{taka(t.income)}</td>
-                    <td className="text-right">{taka(t.expense)}</td>
-                    <td className={`text-right font-semibold ${profitColour(t.left)}`}>{taka(t.left)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </section>
+        <div className="space-y-5">
+          <DailySheet type="taken" rows={rows.filter(partnerOf)} accounts={[]}>
+            <table className="w-full text-xs sm:text-sm tabular-nums [&_:is(td,th)+:is(td,th)]:pl-2 border-b border-rule">
+              <thead>
+                <tr className="text-grey"><th className="text-left font-medium pl-4 pt-3 pb-1">All Time</th><th className="text-right font-medium pt-3 pb-1">Share</th><th className="text-right font-medium pt-3 pb-1">Taken</th><th className="text-right font-medium pt-3 pb-1 pr-4">Left</th></tr>
+              </thead>
+              <tbody>
+                {partners.map((p) => {
+                  const own = entries.filter((e) => partnerOf(e) === p);
+                  const taken = sumOf(own, "expense");
+                  const left = roundTaka(share - taken);
+                  return (
+                    <tr key={p} className="border-t border-rule">
+                      <th className="text-left font-semibold text-navy pl-4 py-2.5">
+                        {p}
+                        {period && <span className="block text-xs font-normal text-grey">{periodLabel}: {taka(sumOf(own.filter((e) => e.date.startsWith(period)), "expense"))}</span>}
+                      </th>
+                      <td className="text-right">{taka(share)}</td>
+                      <td className="text-right">{taka(taken)}</td>
+                      <td className={`text-right font-semibold pr-4 ${left < 0 ? "text-red-700" : "text-navy"}`}>{taka(left)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </DailySheet>
+
+          <section className="card rounded-2xl p-4 md:p-5">
+            <h2 className="text-lg font-bold text-navy mb-2">Month By Month</h2>
+            <table className="w-full text-xs sm:text-sm tabular-nums [&_:is(td,th)+:is(td,th)]:pl-2">
+              <thead>
+                <tr className="text-grey border-b border-rule">
+                  <th className="text-left font-medium py-2">Month</th><th className="text-right font-medium">Income</th><th className="text-right font-medium">Expenses</th><th className="text-right font-medium">Profit</th><th className="text-right font-medium">Taken</th>
+                </tr>
+              </thead>
+              <tbody>
+                {months.map((m) => {
+                  const t = periodTotals(entries, m);
+                  return (
+                    <tr key={m} className="border-b border-rule last:border-0">
+                      <td><button onClick={() => { setPeriod(m); window.scrollTo({ top: 0 }); }} className="py-2.5 text-left text-primary hover:text-navy">{monthName(m)}</button></td>
+                      <td className="text-right">{taka(t.income)}</td>
+                      <td className="text-right">{taka(t.expense)}</td>
+                      <td className={`text-right font-semibold ${profitColour(t.profit)}`}>{taka(t.profit)}</td>
+                      <td className="text-right">{taka(t.taken)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
+        </div>
 
         <section aria-label="Projects" className="card rounded-2xl p-4 md:p-5">
           <h2 className="text-lg font-bold text-navy mb-2">Projects: {periodLabel}</h2>

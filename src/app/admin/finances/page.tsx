@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Download, HandCoins, Hourglass, Plus, Search, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
-import { addTotals, BUSINESS, downloadCsv, phaseOf, roundTaka, sumOf, taka, today, type Account, type FinanceEntry } from "@/lib/finance";
+import { addTotals, BUSINESS, downloadCsv, partnerOf, partners, phaseOf, roundTaka, sumOf, taka, today, type Account, type FinanceEntry } from "@/lib/finance";
 import AccountForm from "@/components/admin/AccountForm";
 import AccountsGate from "@/components/admin/AccountsGate";
 import BusinessCosts from "@/components/admin/BusinessCosts";
@@ -26,7 +26,8 @@ function Projects({ accounts, entries, open }: { accounts: Account[]; entries: F
   const [search, setSearch] = useState("");
 
   const business = entries.filter((e) => e.projectId === BUSINESS);
-  const costs = business.filter((e) => e.type === "expense");
+  const costs = business.filter((e) => e.type === "expense" && !partnerOf(e));
+  const taken = partners.map((name) => ({ name, amount: sumOf(entries.filter((e) => partnerOf(e) === name), "expense") }));
   const businessCost = sumOf(costs, "expense");
   const otherIncome = sumOf(business, "income");
   const total = addTotals(accounts.map((a) => a.totals));
@@ -44,11 +45,12 @@ function Projects({ accounts, entries, open }: { accounts: Account[]; entries: F
 
   const exportCsv = () =>
     downloadCsv(`robo-on-accounts-${today()}.csv`, [
-      ["Project", "Client", "Phone", "Status", "Agreed price", "Received", "Due", "Spent", "Profit so far"],
+      ["Project", "Client", "Phone", "Status", "Agreed price", "Received", "Due", "Spent", "Profit so far", "Taken by partners"],
       ...accounts.map(({ project: p, totals: t }) => [p.name, p.client, p.phone, phaseOf(p.stage), p.agreedAmount, t.received, t.due, t.spent, t.profit]),
       ["Business costs", "", "", "", "", "", "", businessCost, -businessCost],
       ["Other income", "", "", "", "", otherIncome, "", "", otherIncome],
       ["Total", "", "", "", "", received, total.due, spent, profit],
+      ...taken.map((t) => [`Taken by ${t.name}`, "", "", "", "", "", "", "", "", t.amount]),
     ]);
 
   return (

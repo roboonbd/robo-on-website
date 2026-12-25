@@ -41,6 +41,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
   - [x] Business costs that belong to no project, such as boosting, stored as entries with an empty `projectId` and counted in overall profit.
   - [x] Two phases, Working and Delivery, with a deadline and task list. The saved `stage` may still hold an older, finer value; `phaseOf` in `src/lib/finance.ts` groups them.
   - [x] `/admin/tracker` only redirects here.
+  - [x] Money the partners take from the fund is an expense entry with the category `Taken by <name>`. It lowers the available balance, never the profit. The dashboard splits all profit equally between the partners and shows each one's share, amount taken and what is left. Partner names are in `src/lib/finance.ts`.
   - [x] Stored in `financeProjects` and `financeEntries`, never in the public `projects` collection. Access is enforced by the rules in `firestore.rules`, which must be published in the Firebase console.
 
 ### Authentication & Security

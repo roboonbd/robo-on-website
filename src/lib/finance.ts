@@ -20,6 +20,14 @@ export function stageFor(phase: Phase, current?: Stage): Stage {
 export const BUSINESS = "";
 export const businessCategories = ["Boosting", "Salary", "Office rent", "Internet & phone", "Software & hosting", "Tools", "Transport", "Other"];
 
+/**
+ * The owners, who take money from the fund as their share of profit. It is saved as an expense entry with the
+ * category below, so firestore.rules needs no change, but it never counts as a cost or lowers the profit.
+ */
+export const partners = ["Naeem", "Nihal"] as const;
+export const takenBy = (partner: string) => `Taken by ${partner}`;
+export const partnerOf = (e: FinanceEntry) => (e.type === "expense" ? partners.find((p) => e.category === takenBy(p)) : undefined);
+
 export const paymentMethods = ["Cash", "bKash", "Nagad", "Bank", "Other"];
 export const entryCategories = {
   income: ["Advance", "Installment", "Final payment", "Other"],
@@ -102,16 +110,17 @@ export function addTotals(all: Totals[]): Totals {
 
 /** Built-in categories followed by the ones already typed in for the same kind of entry */
 export function categoriesFor(type: EntryType, business: boolean, entries: FinanceEntry[]) {
-  const used = entries.filter((e) => e.type === type && (e.projectId === BUSINESS) === business).map((e) => e.category);
+  const used = entries.filter((e) => e.type === type && (e.projectId === BUSINESS) === business && !partnerOf(e)).map((e) => e.category);
   return [...new Set([...(business ? businessCategories : entryCategories[type]), ...used])];
 }
 
-/** Income, costs and what is left, for the entries whose date starts with `period` (a day, a month or "" for all) */
+/** Income, costs, profit and what the partners took, for the entries whose date starts with `period` (a day, a month or "" for all) */
 export function periodTotals(entries: FinanceEntry[], period: string) {
   const own = entries.filter((e) => e.date.startsWith(period));
   const income = sumOf(own, "income");
-  const expense = sumOf(own, "expense");
-  return { income, expense, left: roundTaka(income - expense) };
+  const expense = sumOf(own.filter((e) => !partnerOf(e)), "expense");
+  const taken = sumOf(own.filter(partnerOf), "expense");
+  return { income, expense, profit: roundTaka(income - expense), taken };
 }
 
 /** What a row is called: the name typed for it, or its category when there is none */
