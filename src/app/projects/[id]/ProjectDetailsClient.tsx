@@ -35,7 +35,7 @@ export default function ProjectDetailsClient({ project }: { project: any }) {
         </Link>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-navy text-balance sm:text-5xl lg:text-6xl">{project.title}</h1>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
             <div className="relative overflow-hidden rounded-[24px] bg-sand">
               {hasImages ? (

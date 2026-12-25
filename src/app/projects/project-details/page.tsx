@@ -2,8 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { db } from "@/lib/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { getProject, type Project } from "@/lib/projects";
 import ProjectDetailsClient from "../[id]/ProjectDetailsClient";
 import { LcdLoader } from "@/components/ui/Lcd";
 import { ArrowLeft } from "lucide-react";
@@ -12,7 +11,7 @@ import Link from "next/link";
 function ProjectDetailContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
-  const [project, setProject] = useState<any>(null);
+  const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -23,13 +22,7 @@ function ProjectDetailContent() {
       }
 
       try {
-        const docRef = doc(db, "projects", id);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          const d = docSnap.data();
-          const images = d.images || (d.image ? [d.image] : []);
-          setProject({ id: docSnap.id, ...d, images });
-        }
+        setProject(await getProject(id));
       } catch (err) {
         console.error("Error fetching project:", err);
       } finally {

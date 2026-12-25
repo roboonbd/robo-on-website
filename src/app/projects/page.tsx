@@ -5,44 +5,24 @@ import { LcdLoader } from "@/components/ui/Lcd";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { StartProject, pageTitle, wrap } from "@/components/ui/Brand";
 import { db } from "@/lib/firebase";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { getProjects, type Project } from "@/lib/projects";
+import { collection, getDocs } from "firebase/firestore";
 
 export default function Projects() {
-  const [projects, setProjects] = useState<any[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [categories, setCategories] = useState<string[]>(["All"]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchData() {
-      try {
-        setLoading(true);
-        
-        // Parallelize fetching Categories and Projects
-        const [catSnap, querySnapshot] = await Promise.all([
-          getDocs(collection(db, "categories")),
-          getDocs(query(collection(db, "projects"), orderBy("createdAt", "desc")))
-        ]);
-
-        const catData = catSnap.docs.map(doc => doc.data().name);
-        setCategories(["All", ...catData]);
-
-        const projectsData = querySnapshot.docs.map(doc => {
-          const d = doc.data();
-          const images = d.images || (d.image ? [d.image] : []);
-          return {
-            id: doc.id,
-            ...d,
-            images
-          };
-        });
-        
-        setProjects(projectsData);
-      } catch (err) {
-        console.error("Error fetching data:", err);
-      } finally {
-        setLoading(false);
-      }
+      const [names, all] = await Promise.all([
+        getDocs(collection(db, "categories")).then((snap) => snap.docs.map((d) => d.data().name as string)).catch(() => []),
+        getProjects(),
+      ]);
+      setCategories(["All", ...new Set([...names, ...all.map((p) => p.category)])]);
+      setProjects(all);
+      setLoading(false);
     }
     fetchData();
   }, []);
@@ -58,7 +38,7 @@ export default function Projects() {
     <div className="w-full">
       <header className={`${wrap} pt-14 lg:pt-20`}>
         <h1 className={pageTitle}>Things we have built</h1>
-        <p className="mt-6 max-w-2xl text-lg text-ink lg:text-xl">Real hardware from our own bench. Open a project to see what is inside.</p>
+        <p className="mt-6 max-w-2xl text-lg text-ink lg:text-xl">Real projects from our own bench. Open a project to see what is inside.</p>
       </header>
 
       <section className={`${wrap} min-h-[50vh] pt-10 pb-20 lg:pb-28`}>
