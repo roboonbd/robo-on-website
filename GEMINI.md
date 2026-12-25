@@ -25,7 +25,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 - [x] **Contact:** Lead generation via a functional inquiry form integrated with `formsubmit.co`.
 
 ### Administration (`/admin`)
-- [x] **Admin Dashboard:** Daily sheet of expenses and income with the available balance, month totals and each project's income and expenses for the chosen day or month. Rows are `financeEntries`, so they also count in the project accounts.
+- [x] **Admin Dashboard:** Daily sheet of expenses and income with the available balance, month totals and each project's income and expenses for the chosen day or month. Rows are `financeEntries`; they are added in a project or in Business Costs, and the dashboard lists them and can correct or delete them.
 - [x] **Project Management:** 
   - [x] CRUD operations for projects.
   - [x] **Category Management:** Create, edit, and delete project categories dynamically.
@@ -40,6 +40,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
   - [x] Agreed price, payments, costs, due and profit per project, with overall totals and CSV export.
   - [x] Business costs that belong to no project, such as boosting, stored as entries with an empty `projectId` and counted in overall profit.
   - [x] Two phases, Working and Delivery, with a deadline and task list. The saved `stage` may still hold an older, finer value; `phaseOf` in `src/lib/finance.ts` groups them.
+  - [x] Optional priority (High, Medium, Low) set by hand; working projects are listed by it, most urgent first.
   - [x] `/admin/tracker` only redirects here.
   - [x] Money the partners take from the fund is an expense entry with the category `Taken by <name>`. It lowers the available balance, never the profit. The dashboard splits all profit equally between the partners and shows each one's share, amount taken and what is left. Partner names are in `src/lib/finance.ts`.
   - [x] Stored in `financeProjects` and `financeEntries`, never in the public `projects` collection. Access is enforced by the rules in `firestore.rules`, which must be published in the Firebase console.

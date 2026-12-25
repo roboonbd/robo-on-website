@@ -8,6 +8,7 @@ import AccountsGate from "@/components/admin/AccountsGate";
 import BusinessCosts from "@/components/admin/BusinessCosts";
 import { Chips, inputClass, MoneyTile, PaidBar, primaryButton, profitColour, secondaryButton } from "@/components/admin/FinanceUI";
 import PhaseToggle, { Deadline } from "@/components/admin/PhaseToggle";
+import PrioritySelect from "@/components/admin/PrioritySelect";
 
 type View = "Working" | "Delivery" | "All" | "Has Due" | "Business Costs";
 const columns = "lg:grid lg:grid-cols-[minmax(0,2.4fr)_repeat(5,minmax(0,1fr))] lg:gap-4 lg:items-center";
@@ -45,12 +46,12 @@ function Projects({ accounts, entries, open }: { accounts: Account[]; entries: F
 
   const exportCsv = () =>
     downloadCsv(`robo-on-accounts-${today()}.csv`, [
-      ["Project", "Client", "Phone", "Status", "Agreed price", "Received", "Due", "Spent", "Profit so far", "Taken by partners"],
-      ...accounts.map(({ project: p, totals: t }) => [p.name, p.client, p.phone, phaseOf(p.stage), p.agreedAmount, t.received, t.due, t.spent, t.profit]),
-      ["Business costs", "", "", "", "", "", "", businessCost, -businessCost],
-      ["Other income", "", "", "", "", otherIncome, "", "", otherIncome],
-      ["Total", "", "", "", "", received, total.due, spent, profit],
-      ...taken.map((t) => [`Taken by ${t.name}`, "", "", "", "", "", "", "", "", t.amount]),
+      ["Project", "Client", "Phone", "Status", "Priority", "Agreed price", "Received", "Due", "Spent", "Profit so far", "Taken by partners"],
+      ...accounts.map(({ project: p, totals: t }) => [p.name, p.client, p.phone, phaseOf(p.stage), p.priority ?? "", p.agreedAmount, t.received, t.due, t.spent, t.profit]),
+      ["Business costs", "", "", "", "", "", "", "", businessCost, -businessCost],
+      ["Other income", "", "", "", "", "", otherIncome, "", "", otherIncome],
+      ["Total", "", "", "", "", "", received, total.due, spent, profit],
+      ...taken.map((t) => [`Taken by ${t.name}`, "", "", "", "", "", "", "", "", "", t.amount]),
     ]);
 
   return (
@@ -112,7 +113,8 @@ function Projects({ accounts, entries, open }: { accounts: Account[]; entries: F
                     <button onClick={() => open(p.id)} className="flex-1 min-w-32 break-words text-left font-semibold text-navy hover:text-primary">{p.name}</button>
                     <PhaseToggle project={p} />
                   </div>
-                  <p className="flex flex-wrap gap-x-3 text-xs text-grey mb-2 empty:hidden">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-grey mb-2 empty:hidden">
+                    {phaseOf(p.stage) === "Working" && <PrioritySelect project={p} />}
                     {p.client && <span>{p.client}</span>}
                     {phaseOf(p.stage) === "Working" && <Deadline project={p} />}
                   </p>

@@ -16,6 +16,16 @@ export function stageFor(phase: Phase, current?: Stage): Stage {
   return phase === "Delivery" ? "Delivered" : "Building";
 }
 
+/** Set by hand, most urgent first */
+export const priorities = ["High", "Medium", "Low"] as const;
+export type Priority = (typeof priorities)[number];
+
+/** Working projects before delivered ones, then by priority, with projects that have none last */
+export function byPriority(a: FinanceProject, b: FinanceProject) {
+  const rank = (p: FinanceProject) => (phaseOf(p.stage) === "Delivery" ? 10 : p.priority ? priorities.indexOf(p.priority) : 5);
+  return rank(a) - rank(b);
+}
+
 /** projectId of entries that belong to no project, such as page boosting */
 export const BUSINESS = "";
 export const businessCategories = ["Boosting", "Salary", "Office rent", "Internet & phone", "Software & hosting", "Tools", "Transport", "Other"];
@@ -50,6 +60,8 @@ export interface FinanceProject {
   /** Every stage the project has entered, oldest first */
   history: { stage: Stage; date: string }[];
   deadline: string; // YYYY-MM-DD or empty
+  /** Missing or empty until someone sets it */
+  priority?: Priority | "";
   tasks: Task[];
   note: string;
 }

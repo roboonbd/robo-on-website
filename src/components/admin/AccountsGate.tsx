@@ -6,7 +6,7 @@ import { Loader2, Lock } from "lucide-react";
 import { ADMIN_EMAILS, db } from "@/lib/firebase";
 import { sendEmailVerification } from "firebase/auth";
 import { useAuth } from "@/lib/AuthContext";
-import { FINANCE_ENTRIES, FINANCE_PROJECTS, projectTotals, type Account, type FinanceEntry, type FinanceProject } from "@/lib/finance";
+import { byPriority, FINANCE_ENTRIES, FINANCE_PROJECTS, projectTotals, type Account, type FinanceEntry, type FinanceProject } from "@/lib/finance";
 import { primaryButton } from "./FinanceUI";
 import ProjectLedger from "./ProjectLedger";
 
@@ -64,7 +64,7 @@ export default function AccountsGate({ backLabel, children }: {
       if (list) list.push(e);
       else byProject.set(e.projectId, [e]);
     }
-    return (projects ?? []).map((project) => {
+    return [...(projects ?? [])].sort(byPriority).map((project) => {
       const own = byProject.get(project.id) ?? [];
       return { project, entries: own, totals: projectTotals(project, own) };
     });

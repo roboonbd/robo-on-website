@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { collection, doc, getDocs, serverTimestamp, updateDoc, writeBatch } from "firebase/firestore";
 import { Save } from "lucide-react";
 import { db } from "@/lib/firebase";
-import { FINANCE_ENTRIES, FINANCE_PROJECTS, phaseOf, phases, roundTaka, stageFor, today, type FinanceProject, type Phase } from "@/lib/finance";
+import { FINANCE_ENTRIES, FINANCE_PROJECTS, phaseOf, phases, priorities, roundTaka, stageFor, today, type FinanceProject, type Phase } from "@/lib/finance";
 import { Field, inputClass, primaryButton, secondaryButton } from "./FinanceUI";
 
 export default function AccountForm({ project, onDone }: { project?: FinanceProject; onDone: (id?: string) => void }) {
@@ -14,6 +14,7 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
   const [agreed, setAgreed] = useState(project ? String(project.agreedAmount) : "");
   const [advance, setAdvance] = useState("");
   const [phase, setPhase] = useState<Phase>(project ? phaseOf(project.stage) : "Working");
+  const [priority, setPriority] = useState<string>(project?.priority ?? "");
   const [deadline, setDeadline] = useState(project?.deadline ?? "");
   const [note, setNote] = useState(project?.note ?? "");
   const [titles, setTitles] = useState<string[]>([]);
@@ -38,6 +39,7 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
       agreedAmount: roundTaka(Number(agreed)),
       stage,
       deadline,
+      priority,
       ...(stage !== project?.stage && { history: [...(project?.history ?? []), { stage, date: today() }] }),
       note: note.trim(),
     };
@@ -85,6 +87,12 @@ export default function AccountForm({ project, onDone }: { project?: FinanceProj
         <Field label="Status">
           <select value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className={inputClass}>
             {phases.map((p) => <option key={p}>{p}</option>)}
+          </select>
+        </Field>
+        <Field label="Priority">
+          <select value={priority} onChange={(e) => setPriority(e.target.value)} className={inputClass}>
+            <option value="">Not Set</option>
+            {priorities.map((p) => <option key={p}>{p}</option>)}
           </select>
         </Field>
         <Field label="Client name">

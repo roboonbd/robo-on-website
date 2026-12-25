@@ -4,7 +4,7 @@ import { useState } from "react";
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { Plus, Trash2 } from "lucide-react";
 import { db } from "@/lib/firebase";
-import { BUSINESS, entryName, phaseOf, FINANCE_ENTRIES, partnerOf, partners, roundTaka, taka, takenBy, today, type Account, type FinanceEntry } from "@/lib/finance";
+import { BUSINESS, entryName, FINANCE_ENTRIES, partnerOf, partners, roundTaka, taka, takenBy, today, type Account, type FinanceEntry } from "@/lib/finance";
 
 const sheets = {
   income: { title: "Income", colour: "bg-green-700" },
@@ -44,7 +44,6 @@ function RowForm({ type, accounts, fixedProject, entry, onDone }: { type: SheetT
       else await addDoc(collection(db, FINANCE_ENTRIES), { category: "Other", ...data, type: type === "income" ? "income" : "expense", method: "Other", createdAt: serverTimestamp() });
       setName("");
       setAmount("");
-      setProjectId(fixedProject ?? BUSINESS);
       setPartner("");
       onDone?.();
     } catch (err) {
@@ -66,10 +65,6 @@ function RowForm({ type, accounts, fixedProject, entry, onDone }: { type: SheetT
   };
 
   const kind = type === "taken" ? "money taken" : type;
-  // Lets a withdrawal that was written down as an expense be moved to the partner who took it
-  const movable = type === "expense" && entry !== undefined;
-  // Working projects first, because most new rows belong to one of them
-  const choices = [...accounts.filter((a) => phaseOf(a.project.stage) === "Working"), ...accounts.filter((a) => phaseOf(a.project.stage) === "Delivery")];
   return (
     <form onSubmit={save} className="p-3 bg-cream border-b border-rule">
       {/* Locked while saving, because the form resets when the save ends */}
@@ -83,7 +78,7 @@ function RowForm({ type, accounts, fixedProject, entry, onDone }: { type: SheetT
               <option value="">Who Took It?</option>
               {partners.map((p) => <option key={p}>{p}</option>)}
             </select>
-          ) : !fixedProject && (accounts.length > 0 || movable) && (
+          ) : !fixedProject && (
             <select aria-label={`Project of ${kind}`} value={partner ? takenBy(partner) : projectId} className={`${field} flex-1`}
               onChange={(e) => {
                 const chosen = partners.find((p) => e.target.value === takenBy(p));
@@ -91,8 +86,9 @@ function RowForm({ type, accounts, fixedProject, entry, onDone }: { type: SheetT
                 setProjectId(chosen ? BUSINESS : e.target.value);
               }}>
               <option value={BUSINESS}>No Project</option>
-              {choices.map((a) => <option key={a.project.id} value={a.project.id}>{a.project.name}</option>)}
-              {movable && <optgroup label="Taken By A Partner">{partners.map((p) => <option key={p} value={takenBy(p)}>{p}</option>)}</optgroup>}
+              {accounts.map((a) => <option key={a.project.id} value={a.project.id}>{a.project.name}</option>)}
+              {/* Lets a withdrawal that was written down as an expense be moved to the partner who took it */}
+              {type === "expense" && <optgroup label="Taken By A Partner">{partners.map((p) => <option key={p} value={takenBy(p)}>{p}</option>)}</optgroup>}
             </select>
           )}
           <button type="submit" className="flex-1 sm:flex-none px-6 py-2.5 rounded-lg bg-primary text-white font-bold hover:bg-navy transition-colors flex items-center justify-center gap-1.5">
@@ -110,8 +106,9 @@ function RowForm({ type, accounts, fixedProject, entry, onDone }: { type: SheetT
   );
 }
 
-export default function DailySheet({ type, rows, accounts, fixedProject, className = "", children }: {
-  type: SheetType; rows: FinanceEntry[]; accounts: Account[]; fixedProject?: string; className?: string; children?: React.ReactNode;
+/** Rows of one kind, which open for editing on click. Without `canAdd` it has no form for a new row. */
+export default function DailySheet({ type, rows, accounts, fixedProject, canAdd = true, className = "", children }: {
+  type: SheetType; rows: FinanceEntry[]; accounts: Account[]; fixedProject?: string; canAdd?: boolean; className?: string; children?: React.ReactNode;
 }) {
   const [editing, setEditing] = useState<string>();
   const names = new Map(accounts.map((a) => [a.project.id, a.project.name]));
@@ -121,7 +118,7 @@ export default function DailySheet({ type, rows, accounts, fixedProject, classNa
     <section aria-label={title} className={`card rounded-2xl overflow-hidden ${className}`}>
       <h2 className={`px-4 py-3 text-lg font-bold text-white ${colour}`}>{title}</h2>
       {children}
-      <RowForm type={type} accounts={accounts} fixedProject={fixedProject} />
+      {canAdd && <RowForm type={type} accounts={accounts} fixedProject={fixedProject} />}
       {rows.length === 0 && <p className="py-10 text-center text-sm text-grey">Nothing here yet.</p>}
       <ul className="divide-y divide-rule">
         {rows.map((e) => {

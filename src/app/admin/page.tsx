@@ -8,6 +8,7 @@ import AccountsGate from "@/components/admin/AccountsGate";
 import DailySheet from "@/components/admin/DailySheet";
 import { Chips, primaryButton, profitColour } from "@/components/admin/FinanceUI";
 import PhaseToggle from "@/components/admin/PhaseToggle";
+import PrioritySelect from "@/components/admin/PrioritySelect";
 
 const monthName = (month: string) =>
   new Date(`${month}-01T00:00:00`).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
@@ -71,9 +72,10 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
       <div className="lg:hidden">
         <Chips value={side} onChange={setSide} options={[{ value: "expense", label: "Expenses" }, { value: "income", label: "Income" }]} />
       </div>
+      {/* Lists only: new income and expenses are entered in their project, and other costs in Business Costs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-        <DailySheet type="expense" rows={rows.filter((e) => e.type === "expense" && !partnerOf(e))} accounts={accounts} className={side === "expense" ? "" : "hidden lg:block"} />
-        <DailySheet type="income" rows={rows.filter((e) => e.type === "income")} accounts={accounts} className={side === "income" ? "" : "hidden lg:block"} />
+        <DailySheet type="expense" canAdd={false} rows={rows.filter((e) => e.type === "expense" && !partnerOf(e))} accounts={accounts} className={side === "expense" ? "" : "hidden lg:block"} />
+        <DailySheet type="income" canAdd={false} rows={rows.filter((e) => e.type === "income")} accounts={accounts} className={side === "income" ? "" : "hidden lg:block"} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
@@ -140,9 +142,12 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
                   <button onClick={() => open(p.id)} className="min-w-0 break-words text-left font-semibold text-navy hover:text-primary">{p.name}</button>
                   <PhaseToggle project={p} />
                 </div>
-                <p className="flex flex-wrap gap-x-5 mt-1 text-sm text-grey tabular-nums">
-                  <span>Income <b className="text-ink">{taka(income)}</b></span>
-                  <span>Expenses <b className="text-ink">{taka(expense)}</b></span>
+                <p className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-1.5 text-sm text-grey tabular-nums">
+                  {phaseOf(p.stage) === "Working" && <PrioritySelect project={p} />}
+                  <span className="flex gap-x-5">
+                    <span>Income <b className="text-ink">{taka(income)}</b></span>
+                    <span>Expenses <b className="text-ink">{taka(expense)}</b></span>
+                  </span>
                 </p>
               </li>
             ))}

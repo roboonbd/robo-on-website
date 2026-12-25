@@ -9,6 +9,7 @@ import AccountForm from "./AccountForm";
 import DailySheet from "./DailySheet";
 import { Chips, MoneyTile, PaidBar, profitColour, secondaryButton } from "./FinanceUI";
 import PhaseToggle, { Deadline } from "./PhaseToggle";
+import PrioritySelect from "./PrioritySelect";
 import ProjectTasks from "./ProjectTasks";
 
 export default function ProjectLedger({ project, entries, backLabel, onBack }: {
@@ -65,6 +66,7 @@ export default function ProjectLedger({ project, entries, backLabel, onBack }: {
             <div className="flex flex-wrap items-center gap-3 mb-2">
               <h1 className="text-3xl font-bold text-navy break-words">{project.name}</h1>
               <PhaseToggle project={project} />
+              {phaseOf(project.stage) === "Working" && <PrioritySelect project={project} />}
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-grey">
               {project.client && <span>{project.client}</span>}
