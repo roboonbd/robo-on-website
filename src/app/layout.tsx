@@ -29,7 +29,6 @@ export const viewport = {
 
 import ClientLayout from "@/components/layout/ClientLayout";
 import SplashScreen from "@/components/ui/SplashScreen";
-import CustomCursor from "@/components/ui/CustomCursor";
 
 export default function RootLayout({
   children,
@@ -43,7 +42,6 @@ export default function RootLayout({
       >
         <SplashScreen />
         <AuthProvider>
-          <CustomCursor />
           <ClientLayout>{children}</ClientLayout>
         </AuthProvider>
       </body>

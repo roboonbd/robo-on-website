@@ -102,14 +102,9 @@ html {
     outline-offset: 3px;
   }
 
-  /* Only hide cursor on devices that actually use a mouse/pointer */
-  @media (pointer: fine) {
-    body {
-      cursor: none;
-    }
-    a, button, [role="button"], input, select, textarea {
-      cursor: none !important;
-    }
+  /* Tailwind 4 leaves buttons with the arrow cursor */
+  button:not(:disabled), [role="button"], [role="switch"], label:has(input[type="radio"]) {
+    cursor: pointer;
   }
 
   /* Hide Next.js Development Indicator */
