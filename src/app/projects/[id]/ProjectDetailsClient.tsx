@@ -5,11 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Cpu, ArrowLeft, Maximize2, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { btnPrimary, btnQuiet, wrap } from "@/components/ui/Brand";
+import type { Project } from "@/lib/projects";
 import { contact } from "@/lib/content";
 
 const roundBtn = "flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy shadow-md transition-colors hover:bg-primary hover:text-white";
 
-export default function ProjectDetailsClient({ project }: { project: any }) {
+export default function ProjectDetailsClient({ project }: { project: Project }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isFullScreen, setIsFullScreen] = useState(false);
 
@@ -31,7 +32,7 @@ export default function ProjectDetailsClient({ project }: { project: any }) {
     <div className="w-full">
       <div className={`${wrap} py-10 lg:py-14`}>
         <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 font-medium text-navy hover:text-primary">
-          <ArrowLeft size={18} /> All projects
+          <ArrowLeft size={18} /> All Projects
         </Link>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-navy text-balance sm:text-5xl lg:text-6xl">{project.title}</h1>
 
@@ -69,13 +70,13 @@ export default function ProjectDetailsClient({ project }: { project: any }) {
 
           <aside className="card self-start rounded-[24px] p-7">
             <dl className="divide-y divide-rule">
-              <div className="flex justify-between gap-4 pb-4"><dt className="text-grey">Category</dt><dd className="font-semibold text-navy">{project.category}</dd></div>
+              <div className="flex justify-between gap-4 pb-4"><dt className="text-grey">{project.categories.length > 1 ? "Categories" : "Category"}</dt><dd className="text-right font-semibold text-navy">{project.categories.join(", ")}</dd></div>
               <div className="flex justify-between gap-4 py-4"><dt className="text-grey">Status</dt><dd className="flex items-center gap-2 font-semibold text-navy"><span className={`h-2.5 w-2.5 rounded-full ${project.status === "Completed" ? "bg-green-600" : "bg-sun"}`} />{project.status || "Active"}</dd></div>
             </dl>
-            <h2 className="mt-4 text-2xl font-semibold text-navy">Want something similar?</h2>
+            <h2 className="mt-4 text-2xl font-semibold text-navy">Want Something Similar?</h2>
             <p className="mt-2 text-grey">We can build a version of this, or something entirely custom.</p>
-            <Link href="/contact" className={`${btnPrimary} mt-5 w-full`}>Start a project</Link>
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={`${btnQuiet} mt-3 w-full`}>Ask on WhatsApp</a>
+            <Link href="/contact" className={`${btnPrimary} mt-5 w-full`}>Start A Project</Link>
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={`${btnQuiet} mt-3 w-full`}>Ask On WhatsApp</a>
           </aside>
         </div>
 
@@ -86,7 +87,7 @@ export default function ProjectDetailsClient({ project }: { project: any }) {
           </section>
           {project.technicalDescription && (
             <section>
-              <h2 className="text-3xl font-semibold text-navy">Technical details</h2>
+              <h2 className="text-3xl font-semibold text-navy">Technical Details</h2>
               <p className="mt-4 whitespace-pre-wrap break-words leading-relaxed text-ink">{project.technicalDescription}</p>
             </section>
           )}

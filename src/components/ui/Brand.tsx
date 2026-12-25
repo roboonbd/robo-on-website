@@ -194,7 +194,7 @@ export function TextLink({ href, children, className = "text-primary hover:text-
 }
 
 /** Closing band shared by the public pages. */
-export function StartProject({ title = "Have something in mind? Let's build it.", text = "Tell us what you want to make. A rough idea is enough to start the conversation." }: { title?: string; text?: string }) {
+export function StartProject({ title = "Have Something In Mind? Let's Build It.", text = "Tell us what you want to make. A rough idea is enough to start the conversation." }: { title?: string; text?: string }) {
   return (
     <section className={`${wrap} pb-20 lg:pb-28`}>
       <div className="relative overflow-hidden rounded-[28px] bg-primary text-white">
@@ -202,7 +202,7 @@ export function StartProject({ title = "Have something in mind? Let's build it."
           <h2 className={sectionTitle}>{title}</h2>
           <p className="mt-4 text-lg">{text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className={btnLight}>Start a project</Link>
+            <Link href="/contact" className={btnLight}>Start A Project</Link>
             <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={btnQuietDark}>WhatsApp {contact.phone}</a>
           </div>
         </div>

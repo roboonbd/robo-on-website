@@ -5,11 +5,13 @@ import { Plus, Edit2, Trash2, Zap, Code2, Loader2, Image as ImageIcon, Upload, S
 import { db, PROJECT_ID, auth } from "@/lib/firebase";
 import { collection, getDocs, addDoc, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc, setDoc } from "firebase/firestore";
 import { useAuth } from "@/lib/AuthContext";
+import { baseCategories, categoriesOf } from "@/lib/projects";
 
 interface Project {
   id: string;
   title: string;
-  category: string;
+  category?: string;
+  categories?: string[];
   description: string;
   technicalDescription?: string;
   customerEmail?: string;
@@ -38,7 +40,7 @@ export default function AdminProjects() {
 
   // Form State
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
   const [status, setStatus] = useState("Active");
   const [customerEmail, setCustomerEmail] = useState("");
   const [desc, setDesc] = useState("");
@@ -61,14 +63,13 @@ export default function AdminProjects() {
       
       // Default categories if none exist
       if (catData.length === 0) {
-        const defaults = ["IoT", "Robotics", "Hardware", "Software"];
+        const defaults = baseCategories;
         for (const name of defaults) {
           const docRef = await addDoc(collection(db, "categories"), { name });
           catData.push({ id: docRef.id, name });
         }
       }
       setCategories(catData);
-      if (!category && catData.length > 0) setCategory(catData[0].name);
 
       const data = projectSnap.docs.map(doc => {
         const d = doc.data();
@@ -90,11 +91,16 @@ export default function AdminProjects() {
 
   const handleAddProject = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (selected.length === 0) {
+      alert("Pick at least one category.");
+      return;
+    }
     const filteredImages = images.filter(img => img.trim() !== "");
     try {
       const projectData = {
         title,
-        category,
+        category: selected[0],
+        categories: selected,
         status,
         customerEmail: customerEmail.toLowerCase().trim(),
         description: desc,
@@ -130,12 +136,12 @@ export default function AdminProjects() {
     setStatus("Active");
     setImages([""]);
     setPreviews([]);
-    if (categories.length > 0) setCategory(categories[0].name);
+    setSelected([]);
   };
 
   const handleEdit = (project: Project) => {
     setTitle(project.title);
-    setCategory(project.category);
+    setSelected(categoriesOf(project));
     setStatus(project.status || "Active");
     setCustomerEmail(project.customerEmail || "");
     setDesc(project.description);
@@ -240,6 +246,11 @@ export default function AdminProjects() {
     setPreviews(previews.filter((_, i) => i !== index));
   };
 
+  const toggleCategory = (name: string) =>
+    setSelected((now) => (now.includes(name) ? now.filter((n) => n !== name) : [...now, name]));
+  // Keeps a category that was renamed or deleted visible while a project still uses it
+  const categoryNames = [...new Set([...baseCategories, ...categories.map((c) => c.name), ...selected])];
+
   return (
     <div className="max-w-7xl mx-auto pb-20">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
@@ -308,12 +319,17 @@ export default function AdminProjects() {
                 <option>Active</option><option>Completed</option><option>Archived</option>
               </select>
             </div>
-            <div>
-              <label className="block text-xs font-bold text-grey uppercase mb-2">Category</label>
-              <select value={category} onChange={e => setCategory(e.target.value)} className="w-full bg-white border border-navy/40 rounded-xl px-4 py-3 text-navy focus:border-primary outline-none">
-                {categories.map(c => <option key={c.id}>{c.name}</option>)}
-              </select>
-            </div>
+            <fieldset className="md:col-span-3">
+              <legend className="block text-xs font-bold text-grey uppercase mb-2">Categories (Pick One Or More, Main One First)</legend>
+              <div className="flex flex-wrap gap-2">
+                {categoryNames.map((name) => (
+                  <label key={name} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-navy/40 bg-white px-4 text-navy hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+                    <input type="checkbox" checked={selected.includes(name)} onChange={() => toggleCategory(name)} className="accent-primary" />
+                    {name}{selected.length > 1 && selected[0] === name && <span className="text-xs text-grey">Main</span>}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
             <div className="md:col-span-3">
               <label className="block text-xs font-bold text-grey uppercase mb-2 flex items-center gap-2">
@@ -381,7 +397,7 @@ export default function AdminProjects() {
                 </div>
                 <div className="absolute bottom-4 left-4 flex gap-2">
                    <span className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${p.status === 'Completed' ? 'bg-green-700 text-white' : 'bg-primary text-white'}`}>{p.status}</span>
-                   <span className="text-xs px-2 py-0.5 rounded-full bg-navy text-white font-bold border border-rule uppercase tracking-widest">{p.category}</span>
+                   <span className="text-xs px-2 py-0.5 rounded-full bg-navy text-white font-bold border border-rule uppercase tracking-widest">{categoriesOf(p).join(", ")}</span>
                 </div>
               </div>
               <div className="p-6">

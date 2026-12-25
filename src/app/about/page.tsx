@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { title: "Hardware and software together", text: "The people writing the firmware talk to the people laying out the board and building the app. Problems get solved once, in the right place." },
-  { title: "Built to be understood", text: "We explain how your project works, so you can present it, use it and improve it after we hand it over." },
-  { title: "Teaching what we do", text: "Our home robotics course puts the same skills in the hands of students in Sylhet, from the first circuit to a working robot." },
+  { title: "Hardware And Software Together", text: "The people writing the firmware talk to the people laying out the board and building the app. Problems get solved once, in the right place." },
+  { title: "Built To Be Understood", text: "We explain how your project works, so you can present it, use it and improve it after we hand it over." },
+  { title: "Teaching What We Do", text: "Our home robotics course puts the same skills in the hands of students in Sylhet, from the first circuit to a working robot." },
 ];
 
 export default function About() {
@@ -17,7 +17,7 @@ export default function About() {
     <div className="w-full">
       <header className={`${wrap} grid items-center gap-10 pt-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:pt-20`}>
         <div className="lg:pb-24">
-          <h1 className={pageTitle}>We close the gap between the physical and the digital</h1>
+          <h1 className={pageTitle}>We Close The Gap Between The Physical And The Digital</h1>
           <p className="mt-6 max-w-2xl text-lg text-ink lg:text-xl lg:leading-relaxed">
             Robo On is an engineering team working where embedded hardware, robotics and software meet. We don&apos;t only advise. We build the thing with you.
           </p>
@@ -29,7 +29,7 @@ export default function About() {
 
       <section className="bg-white">
         <div className={`${wrap} grid gap-10 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20 lg:py-28`}>
-          <h2 className={`${sectionTitle} text-navy`}>How we think about the work</h2>
+          <h2 className={`${sectionTitle} text-navy`}>How We Think About The Work</h2>
           <div className="divide-y divide-rule border-y border-rule">
             {values.map((value) => (
               <div key={value.title} className="py-8">
@@ -42,8 +42,8 @@ export default function About() {
       </section>
 
       <section className={`${wrap} flex flex-wrap items-center justify-between gap-6 py-16 lg:py-20`}>
-        <h2 className={`${sectionTitle} text-navy`}>The best introduction is the work</h2>
-        <TextLink href="/projects">See our projects</TextLink>
+        <h2 className={`${sectionTitle} text-navy`}>The Best Introduction Is The Work</h2>
+        <TextLink href="/projects">See Our Projects</TextLink>
       </section>
       <StartProject />
     </div>

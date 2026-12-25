@@ -8,29 +8,29 @@ import { SmartIcon, type IconName } from "@/components/ui/SmartIcon";
 import { contact, projectServices } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Project services | Robo On",
+  title: "Project Services | Robo On",
   description: "University, capstone, science fair, electrical, mechanical and AI/ML projects, 3D printing, websites, thesis papers, assignments and presentation slides.",
 };
 
 // From Robo On's own project service posts on Facebook
 const included: [IconName, string, string][] = [
-  ["bulb", "Idea development", "Turn a rough thought into a topic you can build and defend."],
-  ["embedded", "Circuit design and build", "The circuit designed, assembled and tested."],
-  ["3d", "3D and PCB design", "Enclosures, parts and boards made for your project."],
-  ["slides", "Report and presentation", "Help with the written report and the slides."],
-  ["mentor", "Training and guidance", "We take you through it, so you can present with confidence."],
+  ["bulb", "Idea Development", "Turn a rough thought into a topic you can build and defend."],
+  ["embedded", "Circuit Design And Build", "The circuit designed, assembled and tested."],
+  ["3d", "3D And PCB Design", "Enclosures, parts and boards made for your project."],
+  ["slides", "Report And Presentation", "Help with the written report and the slides."],
+  ["mentor", "Training And Guidance", "We take you through it, so you can present with confidence."],
 ];
-const promises = ["On-time delivery", "Student-budget packages", "Direct support from our engineers"];
+const promises = ["On-Time Delivery", "Student-Budget Packages", "Direct Support From Our Engineers"];
 
 export default function ProjectServices() {
   return (
     <div className="w-full">
       <header className={`${wrap} grid items-center gap-10 pt-10 pb-16 lg:grid-cols-2 lg:gap-14 lg:pt-14 lg:pb-20`}>
         <div>
-          <h1 className={pageTitle}>Your project, from idea to final slide</h1>
+          <h1 className={pageTitle}>Your Project, From Idea To Final Slide</h1>
           <p className="mt-6 max-w-xl text-lg text-ink lg:text-xl lg:leading-relaxed">Project services for university, capstone and science fair students. Bring us the whole project, or just the part you are stuck on.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact?service=university" className={btnPrimary}>Discuss your project</Link>
+            <Link href="/contact?service=university" className={btnPrimary}>Discuss Your Project</Link>
             <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={btnQuiet}>WhatsApp {contact.phone}</a>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function ProjectServices() {
                       <span>
                         <span className="block text-2xl font-semibold text-navy">{item.title}</span>
                         <span className="mt-1.5 block text-grey sm:text-lg">{item.text}</span>
-                        <span className="mt-3 inline-flex items-center gap-2 font-semibold text-primary">Ask about this <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></span>
+                        <span className="mt-3 inline-flex items-center gap-2 font-semibold text-primary">Ask About This <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></span>
                       </span>
                     </Link>
                   </li>
@@ -66,7 +66,7 @@ export default function ProjectServices() {
 
       <section className="bg-navy text-white">
         <div className={`${wrap} py-20 lg:py-24`}>
-          <h2 className={sectionTitle}>What the full package covers</h2>
+          <h2 className={sectionTitle}>What The Full Package Covers</h2>
           <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
             {included.map(([icon, title, text]) => (
               <li key={title}>
@@ -82,8 +82,8 @@ export default function ProjectServices() {
         </div>
       </section>
 
-      <FeaturedProjects title="Projects we have built" />
-      <StartProject title="Got a deadline? Start early." text="Tell us your topic, your department and the submission date. We will tell you what is possible." />
+      <FeaturedProjects title="Projects We Have Built" />
+      <StartProject title="Got A Deadline? Start Early." text="Tell us your topic, your department and the submission date. We will tell you what is possible." />
     </div>
   );
 }

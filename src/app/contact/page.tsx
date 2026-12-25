@@ -11,13 +11,13 @@ const label = "block font-semibold text-navy";
 const engineering = services.map((s) => ({ id: s.id as string, title: s.title }));
 const topicGroups = [
   // 3D and software are listed once, under engineering
-  { title: "Project services", topics: projectServices.flatMap((g) => g.items).map((s) => ({ id: s.topic, title: s.title })).filter((t) => !engineering.some((e) => e.id === t.id)) },
-  { title: "Engineering", topics: [...engineering, { id: "other", title: "Something else" }] },
+  { title: "Project Services", topics: projectServices.flatMap((g) => g.items).map((s) => ({ id: s.topic, title: s.title })).filter((t) => !engineering.some((e) => e.id === t.id)) },
+  { title: "Engineering", topics: [...engineering, { id: "other", title: "Something Else" }] },
 ];
 const topics = topicGroups.flatMap((g) => g.topics);
 
 const channels = [
-  { icon: MessageCircle, name: "WhatsApp or call", value: contact.phone, href: contact.whatsapp },
+  { icon: MessageCircle, name: "WhatsApp Or Call", value: contact.phone, href: contact.whatsapp },
   { icon: Mail, name: "Email", value: contact.email, href: `mailto:${contact.email}` },
   { icon: Facebook, name: "Facebook", value: "Robo On", href: contact.facebook },
 ];
@@ -72,7 +72,7 @@ export default function ContactPage() {
   return (
     <div className={`${wrap} grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20 lg:py-20`}>
       <div>
-        <h1 className={pageTitle}>Tell us what you want to build</h1>
+        <h1 className={pageTitle}>Tell Us What You Want To Build</h1>
         <p className="mt-6 max-w-lg text-lg text-ink">Share as much or as little as you know. If you already have a sketch, circuit or parts list, mention it and we will ask for it.</p>
         <ul className="mt-10 border-t border-rule">
           {channels.map(({ icon: Icon, name, value, href }) => (
@@ -91,7 +91,7 @@ export default function ContactPage() {
 
       <form onSubmit={handleSubmit} className="card space-y-6 self-start rounded-[24px] p-6 sm:p-10">
         <fieldset>
-          <legend className={label}>What do you need?</legend>
+          <legend className={label}>What Do You Need?</legend>
           {topicGroups.map((group) => (
             <div key={group.title} className="mt-4">
               <p className="text-grey">{group.title}</p>
@@ -107,7 +107,7 @@ export default function ContactPage() {
           ))}
         </fieldset>
         <label className={label}>
-          Your name
+          Your Name
           <input name="name" required type="text" autoComplete="name" className={field} />
         </label>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -116,12 +116,12 @@ export default function ContactPage() {
             <input name="email" required type="email" autoComplete="email" className={field} />
           </label>
           <label className={label}>
-            Phone or WhatsApp
+            Phone Or WhatsApp
             <input name="phone" required type="tel" autoComplete="tel" placeholder="+880" className={field} />
           </label>
         </div>
         <label className={label}>
-          About your project
+          About Your Project
           <textarea name="idea" required placeholder="What should it do, and when do you need it?" className={`${field} min-h-[160px]`} />
         </label>
 
@@ -131,7 +131,7 @@ export default function ContactPage() {
           <p role="status" className="flex items-center gap-2 text-lg font-semibold text-primary"><CheckCircle2 size={24} /> Message sent. We will get back to you.</p>
         ) : (
           <button type="submit" disabled={loading} className={`${btnPrimary} w-full disabled:opacity-60 sm:w-auto`}>
-            {loading ? "Sending..." : "Send message"}
+            {loading ? "Sending..." : "Send Message"}
           </button>
         )}
       </form>

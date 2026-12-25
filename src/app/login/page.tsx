@@ -275,7 +275,7 @@ function LoginContent() {
                   disabled={resetLoading}
                   className="text-xs text-primary hover:text-navy transition-colors disabled:opacity-50"
                 >
-                  {resetLoading ? "Sending..." : "Forgot password?"}
+                  {resetLoading ? "Sending..." : "Forgot Password?"}
                 </button>
               )}
             </div>
@@ -293,7 +293,7 @@ function LoginContent() {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-grey hover:text-navy transition-colors p-1"
-                title={showPassword ? "Hide password" : "Show password"}
+                title={showPassword ? "Hide Password" : "Show Password"}
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
@@ -316,7 +316,7 @@ function LoginContent() {
                 onClick={() => setIsLogin(false)}
                 className="text-primary font-semibold hover:underline"
               >
-                Create one
+                Create One
               </button>
             </p>
           )}

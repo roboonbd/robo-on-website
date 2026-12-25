@@ -36,7 +36,7 @@ function ProjectDetailContent() {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
-        <LcdLoader label="Loading project" className="mb-4" />
+        <LcdLoader label="Loading Project" className="mb-4" />
       </div>
     );
   }
@@ -47,7 +47,7 @@ function ProjectDetailContent() {
         <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
         <p className="text-grey mb-8">The project you are looking for doesn't exist or has been removed.</p>
         <Link href="/projects" className="text-primary hover:underline flex items-center gap-2 bg-white px-6 py-3 rounded-full border border-rule transition-all">
-          <ArrowLeft size={20} /> Back to Projects
+          <ArrowLeft size={20} /> Back To Projects
         </Link>
       </div>
     );
@@ -60,7 +60,7 @@ export default function ProjectDetailsPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex flex-col items-center justify-center bg-cream text-navy">
-        <LcdLoader label="Loading project" className="mb-4" />
+        <LcdLoader label="Loading Project" className="mb-4" />
       </div>
     }>
       <ProjectDetailContent />

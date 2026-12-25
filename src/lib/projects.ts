@@ -4,7 +4,8 @@ import { db } from "@/lib/firebase";
 export type Project = {
   id: string;
   title: string;
-  category: string;
+  /** The first one is the main category and picks the icon */
+  categories: string[];
   status: string;
   description: string;
   technicalDescription?: string;
@@ -12,6 +13,13 @@ export type Project = {
   /** Milliseconds, newest first in lists */
   addedAt: number;
 };
+
+/** Always offered in the admin panel, next to the ones added there. Also the filter order. */
+export const baseCategories = ["Robotics", "IoT", "Mechanical", "Hardware", "Software"];
+
+/** Older projects have one `category`, newer ones a `categories` list. */
+export const categoriesOf = (data: { category?: string; categories?: string[] }): string[] =>
+  data.categories?.length ? data.categories : data.category ? [data.category] : [];
 
 const photos = (name: string, count: number) =>
   Array.from({ length: count }, (_, i) => `/robo-on-website/projects/${name}-${i + 1}.jpg`);
@@ -21,7 +29,7 @@ export const builtInProjects: Project[] = [
   {
     id: "color-sorting-conveyor",
     title: "Color Sorting Conveyor Belt",
-    category: "Robotics",
+    categories: ["Robotics", "Mechanical", "Hardware"],
     status: "Completed",
     description:
       "A small conveyor belt that sees the color of each object, counts it and pushes it into the right bin. A camera looks down at the belt, three servo arms sort red, green and orange, and a fourth color rides on to the bin at the end. The live count for each color shows on an LCD.",
@@ -33,7 +41,7 @@ export const builtInProjects: Project[] = [
   {
     id: "turntable-3d-scanner",
     title: "Turntable 3D Scanner",
-    category: "Hardware",
+    categories: ["Hardware", "Mechanical"],
     status: "Completed",
     description:
       "A low-cost scanner that turns a real object into a 3D model. The object spins on a turntable while a distance sensor climbs beside it one layer at a time. Every reading is saved to an SD card, then joined into a mesh on a computer.",
@@ -45,7 +53,7 @@ export const builtInProjects: Project[] = [
   {
     id: "bangla-sign-language",
     title: "Bangla Sign Language Recognition",
-    category: "Software",
+    categories: ["Software"],
     status: "Completed",
     description:
       "A desktop app that reads Bangla hand signs from a live camera. It draws a box around the hand, shows the Bangla letter in large type and says how confident it is. It knows 48 different signs.",
@@ -57,8 +65,9 @@ export const builtInProjects: Project[] = [
 ];
 
 const fromFirestore = (id: string, data: DocumentData): Project => ({
-  ...(data as Omit<Project, "id" | "images" | "addedAt">),
+  ...(data as Omit<Project, "id" | "images" | "addedAt" | "categories">),
   id,
+  categories: categoriesOf(data),
   images: data.images || (data.image ? [data.image] : []),
   addedAt: data.createdAt?.toMillis?.() ?? 0,
 });

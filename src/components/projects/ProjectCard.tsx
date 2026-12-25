@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Cpu } from "lucide-react";
+import type { Project } from "@/lib/projects";
 import { SmartIcon, type IconName } from "@/components/ui/SmartIcon";
 
 const iconFor = (category = ""): IconName => {
@@ -8,13 +9,14 @@ const iconFor = (category = ""): IconName => {
   if (name.includes("robot")) return "robotics";
   if (name.includes("pcb")) return "pcb";
   if (name.includes("3d")) return "3d";
+  if (name.includes("mechanic")) return "build";
   if (name.includes("app") || name.includes("web") || name.includes("software")) return "software";
   return "embedded";
 };
 
-export default function ProjectCard({ project }: { project: any }) {
-  const image = project.images?.[0] || project.image;
-  const text = project.description || project.desc;
+export default function ProjectCard({ project }: { project: Project }) {
+  const image = project.images[0];
+  const text = project.description;
   const body = (
     <>
       <div className="aspect-[4/3] overflow-hidden bg-sand">
@@ -25,12 +27,12 @@ export default function ProjectCard({ project }: { project: any }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="flex items-center gap-2.5 font-medium text-grey"><SmartIcon name={iconFor(project.category)} className="h-7 w-7 text-primary" />{project.category}</p>
+        <p className="flex items-center gap-2.5 font-medium text-grey"><SmartIcon name={iconFor(project.categories[0])} className="h-7 w-7 text-primary" />{project.categories.join(", ")}</p>
         <h3 className="mt-3 line-clamp-2 text-2xl font-semibold leading-snug text-navy transition-colors group-hover:text-primary">{project.title}</h3>
         {text && <p className="mt-2 line-clamp-3 text-grey">{text}</p>}
         {project.id && (
           <span className="mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-primary">
-            See the project <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            See The Project <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </span>
         )}
       </div>

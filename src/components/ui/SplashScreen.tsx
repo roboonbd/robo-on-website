@@ -34,7 +34,7 @@ export default function SplashScreen() {
   return (
     <div data-splash data-leave={phase === "leave"} role="status" onClick={() => setPhase("gone")} className="splash fixed inset-0 z-[9000] flex items-center justify-center bg-navy px-5">
       <LcdTyping className="w-full max-w-[600px]" />
-      <span className="sr-only">Robo On is loading</span>
+      <span className="sr-only">Robo On Is Loading</span>
     </div>
   );
 }

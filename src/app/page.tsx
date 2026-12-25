@@ -17,13 +17,13 @@ export default function Home() {
     <div className="w-full">
       <section className={`${wrap} grid items-center gap-10 pt-10 pb-14 lg:grid-cols-2 lg:gap-14 lg:pt-14 lg:pb-20`}>
         <div>
-          <h1 className={pageTitle}>Your idea, built and switched on.</h1>
+          <h1 className={pageTitle}>Your Idea, Built And Switched On.</h1>
           <p className="mt-6 max-w-xl text-lg text-ink lg:text-xl lg:leading-relaxed">
             University, capstone and science fair projects, plus robots, IoT devices, circuit boards and software. Robo On builds it with you, from the first idea to the final slide.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className={btnPrimary}>Start a project</Link>
-            <Link href="/project-services" className={btnQuiet}>See project services</Link>
+            <Link href="/contact" className={btnPrimary}>Start A Project</Link>
+            <Link href="/project-services" className={btnQuiet}>See Project Services</Link>
           </div>
         </div>
         <HeroScene />
@@ -39,10 +39,10 @@ export default function Home() {
         <div className={`${wrap} py-20 lg:py-28`}>
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <div className="max-w-2xl">
-              <h2 className={sectionTitle}>Project services</h2>
+              <h2 className={sectionTitle}>Project Services</h2>
               <p className="mt-4 text-lg text-[#c9d8f2]">The build, the report and the slides, from one team. Pick what you need help with.</p>
             </div>
-            <TextLink href="/project-services" className="text-white hover:text-sun">See all project services</TextLink>
+            <TextLink href="/project-services" className="text-white hover:text-sun">See All Project Services</TextLink>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {projectServices.map((group) => (
@@ -67,17 +67,17 @@ export default function Home() {
 
       <section className="bg-white">
         <div className={`${wrap} py-20 lg:py-28`}>
-          <h2 className={`${sectionTitle} max-w-3xl text-navy`}>One team for the board, the body and the app</h2>
+          <h2 className={`${sectionTitle} max-w-3xl text-navy`}>One Team For The Board, The Body And The App</h2>
           <p className="mt-4 mb-10 max-w-2xl text-lg text-grey">Most projects need more than one skill. You can bring us a single part or the whole thing.</p>
           <ServiceExplorer />
         </div>
       </section>
 
-      <FeaturedProjects title="Recent work" />
+      <FeaturedProjects title="Recent Work" />
 
       <section className="bg-white">
         <div className={`${wrap} py-20 lg:py-28`}>
-          <h2 className={`${sectionTitle} text-navy`}>How a project runs</h2>
+          <h2 className={`${sectionTitle} text-navy`}>How A Project Runs</h2>
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
             {steps.map((step, i) => (
               <li key={step.title} className="relative lg:pr-10">

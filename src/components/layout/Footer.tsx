@@ -2,11 +2,11 @@ import Link from "next/link";
 import { contact, projectServices, services } from "@/lib/content";
 
 const company = [
-  ["Our work", "/projects"],
-  ["Robotics course", "/course"],
+  ["Our Work", "/projects"],
+  ["Robotics Course", "/course"],
   ["About", "/about"],
   ["Contact", "/contact"],
-  ["Sign in", "/login"],
+  ["Sign In", "/login"],
 ];
 
 const link = "inline-block py-1 transition-colors hover:text-white hover:underline underline-offset-4";
@@ -23,7 +23,7 @@ export default function Footer() {
             <p className="mt-5 max-w-xs">Student projects, robots, IoT devices, circuit boards and the software that runs them.</p>
           </div>
           <nav aria-label="Project services">
-            <h2 className="font-sans font-semibold text-white">Project services</h2>
+            <h2 className="font-sans font-semibold text-white">Project Services</h2>
             <ul className="mt-3 space-y-1">
               {projectServices.flatMap((group) => group.items).map((item) => <li key={item.topic}><Link href={`/project-services#${item.topic}`} className={link}>{item.title}</Link></li>)}
             </ul>
@@ -41,7 +41,7 @@ export default function Footer() {
             </ul>
           </nav>
           <div className="col-span-2 lg:col-span-1">
-            <h2 className="font-sans font-semibold text-white">Talk to us</h2>
+            <h2 className="font-sans font-semibold text-white">Talk To Us</h2>
             <ul className="mt-3 space-y-1">
               <li><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp {contact.phone}</a></li>
               <li><a href={`mailto:${contact.email}`} className={link}>{contact.email}</a></li>

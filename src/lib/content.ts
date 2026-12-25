@@ -14,45 +14,45 @@ export type ServiceId = "embedded" | "robotics" | "pcb" | "3d" | "software" | "i
 export const services: { id: ServiceId; title: string; line: string; description: string; features: string[] }[] = [
   {
     id: "embedded",
-    title: "Embedded systems",
+    title: "Embedded Systems",
     line: "Firmware and hardware that work as one device.",
     description: "We choose the microcontroller, write the firmware and bring the board up, so your device starts reliably and uses no more power than it should.",
-    features: ["Firmware development", "RTOS integration", "Hardware bring-up", "Low-power design"],
+    features: ["Firmware Development", "RTOS Integration", "Hardware Bring-Up", "Low-Power Design"],
   },
   {
     id: "robotics",
     title: "Robotics",
     line: "Robots that sense, decide and move.",
     description: "From line followers to autonomous machines, we handle the mechanics, motor control, navigation and vision as one system.",
-    features: ["Autonomous navigation", "Manipulator kinematics", "ROS 2 integration", "Computer vision"],
+    features: ["Autonomous Navigation", "Manipulator Kinematics", "ROS 2 Integration", "Computer Vision"],
   },
   {
     id: "pcb",
-    title: "PCB design",
+    title: "PCB Design",
     line: "From breadboard to a board you can manufacture.",
     description: "We turn a working circuit into a clean schematic and layout, then check it for manufacturing before you order a single board.",
-    features: ["Multi-layer boards", "High-speed design", "RF layouts", "BOM optimization"],
+    features: ["Multi-Layer Boards", "High-Speed Design", "RF Layouts", "BOM Optimization"],
   },
   {
     id: "3d",
-    title: "3D design & printing",
+    title: "3D Design & Printing",
     line: "Parts and enclosures that fit the first time.",
     description: "We model enclosures, brackets and mechanisms around your electronics, and prepare them for 3D printing, CNC or injection molding.",
-    features: ["SolidWorks / Fusion 360", "Enclosure design", "DFM analysis", "Renderings"],
+    features: ["SolidWorks / Fusion 360", "Enclosure Design", "DFM Analysis", "Renderings"],
   },
   {
     id: "software",
-    title: "App & web development",
+    title: "App & Web Development",
     line: "The software side of your product.",
     description: "We build web and mobile apps that talk to your hardware, or stand on their own as a finished product.",
-    features: ["React / Next.js", "React Native", "Cloud architecture", "UI/UX design"],
+    features: ["React / Next.js", "React Native", "Cloud Architecture", "UI/UX Design"],
   },
   {
     id: "iot",
-    title: "IoT projects",
+    title: "IoT Projects",
     line: "Devices you can watch and control from anywhere.",
     description: "We connect sensors to the cloud and give you a dashboard with live readings, history and alerts.",
-    features: ["Sensor integration", "MQTT / CoAP protocols", "Cloud dashboards", "Edge computing"],
+    features: ["Sensor Integration", "MQTT / CoAP Protocols", "Cloud Dashboards", "Edge Computing"],
   },
 ];
 
@@ -63,8 +63,8 @@ export const projectServices: { id: string; title: string; text: string; items: 
     title: "Academic",
     text: "For semester and final-year work that has to run on the day you present it.",
     items: [
-      { topic: "university", title: "University project", icon: "cap", text: "Course and semester projects, built around your topic and your department's requirements." },
-      { topic: "capstone", title: "Capstone project", icon: "embedded", text: "Final-year projects planned as one system: hardware, software and documentation together." },
+      { topic: "university", title: "University Project", icon: "cap", text: "Course and semester projects, built around your topic and your department's requirements." },
+      { topic: "capstone", title: "Capstone Project", icon: "embedded", text: "Final-year projects planned as one system: hardware, software and documentation together." },
     ],
   },
   {
@@ -72,38 +72,38 @@ export const projectServices: { id: string; title: string; text: string; items: 
     title: "Engineering",
     text: "For ideas that need moving parts, a model or a prototype people can touch.",
     items: [
-      { topic: "sciencefair", title: "Science fair project", icon: "flask", text: "A working model with a clear idea behind it, easy to demonstrate and explain to judges." },
-      { topic: "3d", title: "3D design & printing", icon: "3d", text: "Parts, enclosures and models designed for your project and prepared for printing." },
-      { topic: "mechanical", title: "Mechanical project", icon: "build", text: "Mechanisms, structures and drives, from the drawing to the assembled machine." },
+      { topic: "sciencefair", title: "Science Fair Project", icon: "flask", text: "A working model with a clear idea behind it, easy to demonstrate and explain to judges." },
+      { topic: "3d", title: "3D Design & Printing", icon: "3d", text: "Parts, enclosures and models designed for your project and prepared for printing." },
+      { topic: "mechanical", title: "Mechanical Project", icon: "build", text: "Mechanisms, structures and drives, from the drawing to the assembled machine." },
     ],
   },
   {
     id: "tech",
-    title: "Tech & software",
+    title: "Tech & Software",
     text: "For circuits, code and models that need to work together.",
     items: [
-      { topic: "electrical", title: "Electrical project", icon: "bolt", text: "Power, control and measurement circuits, wired, tested and documented." },
-      { topic: "aiml", title: "AI/ML project", icon: "neural", text: "Data, training and a working demo, from image recognition to prediction." },
-      { topic: "software", title: "Website & software", icon: "software", text: "Websites, dashboards and apps, on their own or connected to your hardware." },
+      { topic: "electrical", title: "Electrical Project", icon: "bolt", text: "Power, control and measurement circuits, wired, tested and documented." },
+      { topic: "aiml", title: "AI/ML Project", icon: "neural", text: "Data, training and a working demo, from image recognition to prediction." },
+      { topic: "software", title: "Website & Software", icon: "software", text: "Websites, dashboards and apps, on their own or connected to your hardware." },
     ],
   },
   {
     id: "writing",
-    title: "Writing & slides",
+    title: "Writing & Slides",
     text: "For the part everyone reads: the paper, the report and the talk.",
     items: [
-      { topic: "thesis", title: "Thesis paper", icon: "write", text: "Structure, writing, figures and formatting for your thesis or project report." },
+      { topic: "thesis", title: "Thesis Paper", icon: "write", text: "Structure, writing, figures and formatting for your thesis or project report." },
       { topic: "assignment", title: "Assignment", icon: "plan", text: "Support with written assignments and lab reports, laid out clearly." },
-      { topic: "slides", title: "Presentation slides", icon: "slides", text: "Slides that explain your project in the order your audience needs." },
+      { topic: "slides", title: "Presentation Slides", icon: "slides", text: "Slides that explain your project in the order your audience needs." },
     ],
   },
 ];
 
 export const steps = [
-  { title: "Tell us the idea", text: "Send a message or fill in the form. A rough description is enough to start." },
-  { title: "Agree on the plan", text: "We settle the parts, features, timeline and cost with you before any work begins." },
-  { title: "We build and test", text: "Hardware, firmware and software are made together and tested as one system." },
-  { title: "You take it over", text: "We hand over the finished project and walk you through how it works." },
+  { title: "Tell Us The Idea", text: "Send a message or fill in the form. A rough description is enough to start." },
+  { title: "Agree On The Plan", text: "We settle the parts, features, timeline and cost with you before any work begins." },
+  { title: "We Build And Test", text: "Hardware, firmware and software are made together and tested as one system." },
+  { title: "You Take It Over", text: "We hand over the finished project and walk you through how it works." },
 ];
 
 export const courseModules = [

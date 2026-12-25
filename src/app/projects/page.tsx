@@ -5,7 +5,7 @@ import { LcdLoader } from "@/components/ui/Lcd";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { StartProject, pageTitle, wrap } from "@/components/ui/Brand";
 import { db } from "@/lib/firebase";
-import { getProjects, type Project } from "@/lib/projects";
+import { baseCategories, getProjects, type Project } from "@/lib/projects";
 import { collection, getDocs } from "firebase/firestore";
 
 export default function Projects() {
@@ -20,7 +20,7 @@ export default function Projects() {
         getDocs(collection(db, "categories")).then((snap) => snap.docs.map((d) => d.data().name as string)).catch(() => []),
         getProjects(),
       ]);
-      setCategories(["All", ...new Set([...names, ...all.map((p) => p.category)])]);
+      setCategories(["All", ...new Set([...baseCategories, ...names, ...all.flatMap((p) => p.categories)])]);
       setProjects(all);
       setLoading(false);
     }
@@ -29,22 +29,22 @@ export default function Projects() {
 
   const filteredProjects = activeCategory === "All" 
     ? projects 
-    : projects.filter(p => p.category === activeCategory);
+    : projects.filter(p => p.categories.includes(activeCategory));
 
   // Only offer filters that lead somewhere
-  const filters = categories.filter((cat) => cat === "All" || projects.some((p) => p.category === cat));
+  const filters = categories.filter((cat) => cat === "All" || projects.some((p) => p.categories.includes(cat)));
 
   return (
     <div className="w-full">
       <header className={`${wrap} pt-14 lg:pt-20`}>
-        <h1 className={pageTitle}>Things we have built</h1>
+        <h1 className={pageTitle}>Things We Have Built</h1>
         <p className="mt-6 max-w-2xl text-lg text-ink lg:text-xl">Real projects from our own bench. Open a project to see what is inside.</p>
       </header>
 
       <section className={`${wrap} min-h-[50vh] pt-10 pb-20 lg:pb-28`}>
         {loading ? (
           <div role="status" className="flex flex-col items-center gap-4 py-24 text-grey">
-            <LcdLoader label="Loading work" />
+            <LcdLoader label="Loading Work" />
           </div>
         ) : (
           <>
@@ -64,7 +64,7 @@ export default function Projects() {
             )}
             {filteredProjects.length > 0 ? (
               <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-                {filteredProjects.map((project) => <div key={project.id} data-category={project.category}><ProjectCard project={project} /></div>)}
+                {filteredProjects.map((project) => <div key={project.id} data-category={project.categories.join("|")}><ProjectCard project={project} /></div>)}
               </div>
             ) : (
               <p className="card rounded-[20px] py-20 text-center text-lg text-grey">No projects to show yet.</p>
@@ -72,7 +72,7 @@ export default function Projects() {
           </>
         )}
       </section>
-      <StartProject title="Want something like this?" text="Tell us which project caught your eye and what you would change." />
+      <StartProject title="Want Something Like This?" text="Tell us which project caught your eye and what you would change." />
     </div>
   );
 }

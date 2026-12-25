@@ -9,10 +9,10 @@ import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 
 const links = [
-  { name: "Project services", href: "/project-services" },
+  { name: "Project Services", href: "/project-services" },
   { name: "Engineering", href: "/services" },
-  { name: "Our work", href: "/projects" },
-  { name: "Robotics course", href: "/course" },
+  { name: "Our Work", href: "/projects" },
+  { name: "Robotics Course", href: "/course" },
   { name: "About", href: "/about" },
 ];
 
@@ -62,11 +62,11 @@ export default function Navbar() {
               </>
             ) : (
               <Link href="/login" className="px-4 py-2.5 font-medium text-navy transition-colors hover:text-primary">
-                Sign in
+                Sign In
               </Link>
             )}
             <Link href="/contact" className="rounded-full bg-primary px-5 py-2.5 font-semibold text-white transition-colors hover:bg-navy">
-              Start a project
+              Start A Project
             </Link>
           </div>
 
@@ -76,7 +76,7 @@ export default function Navbar() {
             aria-expanded={isOpen}
             className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full border border-navy/25 bg-white text-navy"
           >
-            <span className="sr-only">{isOpen ? "Close main menu" : "Open main menu"}</span>
+            <span className="sr-only">{isOpen ? "Close Main Menu" : "Open Main Menu"}</span>
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -96,7 +96,7 @@ export default function Navbar() {
           ))}
           <div className="mt-5 flex flex-col gap-3 md:hidden">
             <Link href="/contact" onClick={() => setIsOpen(false)} className="rounded-full bg-primary py-3.5 text-center font-semibold text-white">
-              Start a project
+              Start A Project
             </Link>
             {user ? (
               <>
@@ -110,7 +110,7 @@ export default function Navbar() {
               </>
             ) : (
               <Link href="/login" onClick={() => setIsOpen(false)} className="rounded-full border border-navy/25 bg-white py-3.5 text-center font-semibold text-navy">
-                Sign in
+                Sign In
               </Link>
             )}
           </div>

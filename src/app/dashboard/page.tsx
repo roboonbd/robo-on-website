@@ -117,7 +117,7 @@ export default function Dashboard() {
             </div>
             {role === 'admin' && (
               <Link href="/admin" className="px-6 py-2.5 bg-primary text-white font-bold rounded-full hover:bg-navy transition-all">
-                Go to Admin Panel
+                Go To Admin Panel
               </Link>
             )}
           </div>

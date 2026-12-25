@@ -6,7 +6,7 @@ import { SmartIcon } from "@/components/ui/SmartIcon";
 import { services } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Engineering services | Robo On",
+  title: "Engineering Services | Robo On",
   description: "Embedded systems, robotics, PCB design, 3D design and printing, app and web development, and IoT projects.",
 };
 
@@ -14,16 +14,16 @@ export default function Services() {
   return (
     <div className="w-full">
       <header className={`${wrap} pt-14 pb-10 lg:pt-20`}>
-        <h1 className={`${pageTitle} max-w-4xl`}>Engineering services</h1>
+        <h1 className={`${pageTitle} max-w-4xl`}>Engineering Services</h1>
         <p className="mt-6 max-w-2xl text-lg text-ink lg:text-xl">Pick one service, or combine them. Hardware, mechanics and software can all come from the same team.</p>
       </header>
 
       <nav aria-label="Jump to a service" className="border-y border-rule bg-cream lg:sticky lg:top-20 lg:z-30">
-        <div className={`${wrap} flex gap-7 overflow-x-auto no-scrollbar`}>
+        <div className={`${wrap} flex gap-7 overflow-x-auto no-scrollbar lg:gap-5`}>
           {services.map((service) => (
             <a key={service.id} href={`#${service.id}`} className="flex min-h-14 shrink-0 items-center gap-2 font-medium text-navy hover:text-primary"><SmartIcon name={service.id} className="h-6 w-6 text-primary" />{service.title}</a>
           ))}
-          <Link href="/project-services" className="flex min-h-14 shrink-0 items-center font-medium text-navy hover:text-primary">Project services</Link>
+          <Link href="/project-services" className="flex min-h-14 shrink-0 items-center font-medium text-navy hover:text-primary">Project Services</Link>
         </div>
       </nav>
 
@@ -40,7 +40,7 @@ export default function Services() {
                   <li key={feature} className="flex items-center gap-2.5 text-navy"><Check size={18} strokeWidth={3} className="shrink-0 text-primary" />{feature}</li>
                 ))}
               </ul>
-              <Link href={`/contact?service=${service.id}`} className={`${btnQuiet} mt-8`}>Request a quote</Link>
+              <Link href={`/contact?service=${service.id}`} className={`${btnQuiet} mt-8`}>Request A Quote</Link>
             </div>
           </section>
         ))}
@@ -49,13 +49,13 @@ export default function Services() {
       <section id="students" className="scroll-mt-20 bg-navy text-white">
         <div className={`${wrap} flex flex-wrap items-center justify-between gap-8 py-16 lg:py-20`}>
           <div className="max-w-2xl">
-            <h2 className={sectionTitle}>Working on a university or science project?</h2>
+            <h2 className={sectionTitle}>Working On A University Or Science Project?</h2>
             <p className="mt-4 text-lg text-[#c9d8f2]">Project services cover the build, the report and the slides.</p>
           </div>
-          <Link href="/project-services" className={btnLight}>See project services</Link>
+          <Link href="/project-services" className={btnLight}>See Project Services</Link>
         </div>
       </section>
-      <div className="pt-20 lg:pt-28"><StartProject title="Not sure which service you need?" text="Describe the result you want. We will tell you what it takes to get there." /></div>
+      <div className="pt-20 lg:pt-28"><StartProject title="Not Sure Which Service You Need?" text="Describe the result you want. We will tell you what it takes to get there." /></div>
     </div>
   );
 }

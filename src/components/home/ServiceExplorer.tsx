@@ -33,7 +33,7 @@ export default function ServiceExplorer() {
                       <li key={feature} className="flex items-center gap-2.5 text-navy"><Check size={18} strokeWidth={3} className="shrink-0 text-primary" />{feature}</li>
                     ))}
                   </ul>
-                  <div className="mt-4"><TextLink href={`/services#${service.id}`}>See full service</TextLink></div>
+                  <div className="mt-4"><TextLink href={`/services#${service.id}`}>See Full Service</TextLink></div>
                 </div>
               </div>
             </div>
