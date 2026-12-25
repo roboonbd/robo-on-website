@@ -19,6 +19,7 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
 export const PROJECT_ID = firebaseConfig.projectId;
-export const ADMIN_EMAILS = ["admin@roboonbd.com", "roboonbd@gmail.com"];
+// Keep in step with firestore.rules, which is what protects the data
+export const ADMIN_EMAILS = ["majedulnaeem@gmail.com", "nihaldas007@gmail.com", "admin@roboonbd.com", "roboonbd@gmail.com"];
 
 export default app;

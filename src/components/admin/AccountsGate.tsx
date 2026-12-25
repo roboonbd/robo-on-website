@@ -4,8 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { collection, onSnapshot, type FirestoreError } from "firebase/firestore";
 import { Loader2, Lock } from "lucide-react";
 import { db } from "@/lib/firebase";
+import { sendEmailVerification } from "firebase/auth";
 import { useAuth } from "@/lib/AuthContext";
 import { FINANCE_ENTRIES, FINANCE_PROJECTS, projectTotals, type Account, type FinanceEntry, type FinanceProject } from "@/lib/finance";
+import { primaryButton } from "./FinanceUI";
 import ProjectLedger from "./ProjectLedger";
 
 function Notice({ title, children }: { title: string; children: React.ReactNode }) {
@@ -13,7 +15,7 @@ function Notice({ title, children }: { title: string; children: React.ReactNode 
     <div className="card rounded-2xl p-8 max-w-xl mx-auto text-center">
       <Lock size={28} className="mx-auto text-primary mb-4" />
       <h1 className="text-xl font-bold text-navy mb-2">{title}</h1>
-      <p className="text-sm text-grey">{children}</p>
+      <div className="text-sm text-grey">{children}</div>
     </div>
   );
 }
@@ -23,7 +25,8 @@ export default function AccountsGate({ backLabel, children }: {
   backLabel: string;
   children: (data: { accounts: Account[]; entries: FinanceEntry[]; open: (id: string) => void }) => React.ReactNode;
 }) {
-  const { role } = useAuth();
+  const { user, role } = useAuth();
+  const [linkSent, setLinkSent] = useState(false);
   const isAdmin = role === "admin";
   const [projects, setProjects] = useState<FinanceProject[]>();
   const [entries, setEntries] = useState<FinanceEntry[]>();
@@ -66,10 +69,29 @@ export default function AccountsGate({ backLabel, children }: {
   }, [projects, entries]);
 
   if (!isAdmin) return <Notice title="Admins only">Project records are private. Ask an admin if you need something from here.</Notice>;
+  if (error?.code === "permission-denied" && user && !user.emailVerified) {
+    const sendLink = async () => {
+      try {
+        await sendEmailVerification(user);
+        setLinkSent(true);
+      } catch (err) {
+        console.error("Error sending verification email:", err);
+        alert("The email was not sent. Wait a few minutes and try again.");
+      }
+    };
+    return (
+      <Notice title="Verify your email first">
+        {linkSent
+          ? `A link was sent to ${user.email}. Open it, then sign out and sign in again.`
+          : `Project records open only after ${user.email} is verified.`}
+        {!linkSent && <button onClick={sendLink} className={`${primaryButton} mx-auto mt-5`}>Send verification email</button>}
+      </Notice>
+    );
+  }
   if (error?.code === "permission-denied") {
     return (
       <Notice title="The database blocked this account">
-        These records open only for the owner emails in the Firestore rules, and that email must be verified. Check that the finance rules are published and that you are signed in with an owner email.
+        These records open only for the admin emails in the Firestore rules. Check that the latest rules are published and that you are signed in with an admin email.
       </Notice>
     );
   }

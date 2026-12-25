@@ -28,7 +28,8 @@ function LoginContent() {
   const { user, role, loading: authLoading } = useAuth();
 
   useEffect(() => {
-    if (!authLoading && user) {
+    // Signing up signs the user in for a moment, so wait until the form is done
+    if (!authLoading && !loading && user) {
       const isEmailAdmin = ADMIN_EMAILS.includes(user.email || "");
       if (isEmailAdmin || role === 'admin') {
         router.push("/admin");
@@ -38,7 +39,7 @@ function LoginContent() {
         router.push("/dashboard");
       }
     }
-  }, [user, role, authLoading, router, redirectPath]);
+  }, [user, role, authLoading, loading, router, redirectPath]);
 
   const handleForgotPassword = async () => {
     if (!email) {
@@ -112,6 +113,9 @@ function LoginContent() {
         // Update profile display name
         await updateProfile(user, { displayName: `${firstName} ${lastName}` });
 
+        // Send Email Verification
+        await sendEmailVerification(user);
+
         // Save extra user details to Firestore
         await setDoc(doc(db, "users", user.uid), {
           uid: user.uid,
@@ -120,13 +124,10 @@ function LoginContent() {
           email,
           whatsapp,
           address,
-          role: ADMIN_EMAILS.includes(user.email || "") ? "admin" : "customer",
+          role: "customer", // admins are recognised by email
           createdAt: new Date().toISOString()
         });
 
-        // Send Email Verification
-        await sendEmailVerification(user);
-        
         // Force sign out after registration
         await signOut(auth);
         

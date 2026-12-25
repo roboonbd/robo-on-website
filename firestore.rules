@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// Copy of the live rules. After a change here, publish it in
+// Firebase console > Firestore Database > Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Keep in step with ADMIN_EMAILS in src/lib/firebase.ts.
+    // Anyone can sign up with any address, so an admin must have verified it.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'majedulnaeem@gmail.com',
+          'nihaldas007@gmail.com',
+          'admin@roboonbd.com',
+          'roboonbd@gmail.com'
+        ];
+    }
+
+    // The first two accounts could always manage the site without verifying.
+    // They still can, except for the finance and tracker records.
+    function isSiteOwner() {
+      return request.auth != null
+        && request.auth.token.email in ['admin@roboonbd.com', 'roboonbd@gmail.com'];
+    }
+
+    // Everyone can see the portfolio
+    match /projects/{project} {
+      allow read: if true;
+    }
+    match /categories/{category} {
+      allow read: if true;
+    }
+
+    // People can open and edit their own profile, but not their role
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.role == 'customer';
+      allow update: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'uid', 'email']);
+    }
+
+    // Private project records, used by the tracker and finances
+    match /financeProjects/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.agreedAmount is number && request.resource.data.agreedAmount >= 0
+        && request.resource.data.stage in ['Planning', 'Buying parts', 'Building', 'Testing', 'Ready to deliver', 'Delivered', 'On hold', 'Cancelled']
+        && request.resource.data.deadline is string
+        && request.resource.data.history is list
+        && request.resource.data.tasks is list;
+    }
+    match /financeEntries/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        // An empty projectId marks a business cost, such as boosting
+        && request.resource.data.projectId is string
+        && request.resource.data.category is string && request.resource.data.category.size() > 0
+        && request.resource.data.type in ['income', 'expense']
+        && request.resource.data.amount is number && request.resource.data.amount > 0
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // Admins manage everything else; the finance collections follow only their own rules above
+    match /{collection}/{document=**} {
+      allow read, write: if (isAdmin() || isSiteOwner())
+        && !(collection in ['financeProjects', 'financeEntries']);
+    }
+  }
+}
