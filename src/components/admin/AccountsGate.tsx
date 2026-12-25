@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { collection, onSnapshot, type FirestoreError } from "firebase/firestore";
 import { Loader2, Lock } from "lucide-react";
-import { db } from "@/lib/firebase";
+import { ADMIN_EMAILS, db } from "@/lib/firebase";
 import { sendEmailVerification } from "firebase/auth";
 import { useAuth } from "@/lib/AuthContext";
 import { FINANCE_ENTRIES, FINANCE_PROJECTS, projectTotals, type Account, type FinanceEntry, type FinanceProject } from "@/lib/finance";
@@ -91,7 +91,9 @@ export default function AccountsGate({ backLabel, children }: {
   if (error?.code === "permission-denied") {
     return (
       <Notice title="The database blocked this account">
-        These records open only for the admin emails in the Firestore rules. Check that the latest rules are published and that you are signed in with an admin email.
+        {ADMIN_EMAILS.includes(user?.email?.toLowerCase() ?? "")
+          ? `${user?.email} is a verified admin, so the latest Firestore rules are probably not published yet. Publish them in the Firebase console, then reload this page.`
+          : `You are signed in as ${user?.email}, which is not an admin email. Sign out and sign in with an admin email.`}
       </Notice>
     );
   }

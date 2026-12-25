@@ -28,6 +28,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       console.log("Auth State Changed. User:", currentUser?.email);
       
+      // The saved sign-in token can still say "unverified" for up to an hour after the
+      // email link was clicked, and the database would refuse it, so fetch a new one
+      if (currentUser?.emailVerified) {
+        try {
+          const { claims } = await currentUser.getIdTokenResult();
+          if (!claims.email_verified) await currentUser.getIdToken(true);
+        } catch (err) {
+          console.error("Could not refresh the sign-in token:", err);
+        }
+      }
+
       const userEmail = currentUser?.email?.toLowerCase() || "";
       const isEmailAdmin = ADMIN_EMAILS.some(email => email.toLowerCase() === userEmail);
 
