@@ -9,8 +9,9 @@ import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 
 const links = [
-  { name: "Services", href: "/services" },
-  { name: "Projects", href: "/projects" },
+  { name: "Project services", href: "/project-services" },
+  { name: "Engineering", href: "/services" },
+  { name: "Our work", href: "/projects" },
   { name: "Robotics course", href: "/course" },
   { name: "About", href: "/about" },
 ];
@@ -20,7 +21,7 @@ export default function Navbar() {
   const { user, role } = useAuth();
   const pathname = usePathname();
 
-  const isActive = (href: string) => pathname?.startsWith(href);
+  const isActive = (href: string) => pathname?.replace(/\/$/, "") === href || pathname?.startsWith(`${href}/`);
   const accountHref = role === "admin" ? "/admin" : "/dashboard";
   const accountLabel = role === "admin" ? "Admin Panel" : "My Dashboard";
   const displayName = role === "admin" ? "System Admin" : user?.displayName || user?.email?.split("@")[0];

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { contact, services } from "@/lib/content";
+import { contact, projectServices, services } from "@/lib/content";
 
 const company = [
-  ["Projects", "/projects"],
+  ["Our work", "/projects"],
   ["Robotics course", "/course"],
   ["About", "/about"],
   ["Contact", "/contact"],
@@ -15,15 +15,21 @@ export default function Footer() {
   return (
     <footer className="relative z-10 bg-navy text-[#c9d8f2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block">
               <img src="/robo-on-website/logo.png" alt="Robo On home" className="h-20 w-auto brightness-0 invert" />
             </Link>
-            <p className="mt-5 max-w-xs">Robots, IoT devices, circuit boards and the software that runs them.</p>
+            <p className="mt-5 max-w-xs">Student projects, robots, IoT devices, circuit boards and the software that runs them.</p>
           </div>
-          <nav aria-label="Services">
-            <h2 className="font-sans font-semibold text-white">Services</h2>
+          <nav aria-label="Project services">
+            <h2 className="font-sans font-semibold text-white">Project services</h2>
+            <ul className="mt-3 space-y-1">
+              {projectServices.flatMap((group) => group.items).map((item) => <li key={item.topic}><Link href={`/project-services#${item.topic}`} className={link}>{item.title}</Link></li>)}
+            </ul>
+          </nav>
+          <nav aria-label="Engineering">
+            <h2 className="font-sans font-semibold text-white">Engineering</h2>
             <ul className="mt-3 space-y-1">
               {services.map((service) => <li key={service.id}><Link href={`/services#${service.id}`} className={link}>{service.title}</Link></li>)}
             </ul>

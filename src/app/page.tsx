@@ -1,60 +1,29 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { db } from "@/lib/firebase";
-import { collection, getDocs, query, limit, orderBy } from "firebase/firestore";
+import { ArrowRight } from "lucide-react";
 import HeroScene from "@/components/home/HeroScene";
 import CourseRover from "@/components/course/CourseRover";
 import ServiceExplorer from "@/components/home/ServiceExplorer";
-import ProjectCard from "@/components/projects/ProjectCard";
-import { StartProject, TextLink, btnLight, btnPrimary, btnQuiet, pageTitle, sectionTitle, wrap } from "@/components/ui/Brand";
-import { LcdLoader } from "@/components/ui/Lcd";
+import FeaturedProjects from "@/components/projects/FeaturedProjects";
+import { StartProject, TextLink, btnPrimary, btnQuiet, pageTitle, sectionTitle, wrap } from "@/components/ui/Brand";
 import { SmartIcon, type IconName } from "@/components/ui/SmartIcon";
-import { steps, studentServices } from "@/lib/content";
+import { projectServices, steps } from "@/lib/content";
 
-const groupIcons: IconName[] = ["rover", "bolt", "write"];
 const stepIcons: IconName[] = ["chat", "plan", "build", "handover"];
 const courseFacts: [IconName, string, string][] = [["write", "১৬টি", "ক্লাস"], ["calendar", "২ মাস", "কোর্স"], ["rover", "৭টি", "মডিউল"]];
 const tools = ["Arduino", "ESP32", "ROS 2", "MQTT", "SolidWorks", "Fusion 360", "React", "Next.js"];
 
 export default function Home() {
-  const [featuredProjects, setFeaturedProjects] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const projectQuery = query(collection(db, "projects"), limit(3), orderBy("createdAt", "desc"));
-
-        const projectSnap = await getDocs(projectQuery);
-        const projects = projectSnap.docs.map(doc => {
-          const d = doc.data();
-          const images = d.images || (d.image ? [d.image] : []);
-          return { id: doc.id, ...d, image: images[0] };
-        });
-
-        setFeaturedProjects(projects);
-      } catch (err) {
-        console.error("Error fetching homepage data:", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchData();
-  }, []);
-
   return (
     <div className="w-full">
       <section className={`${wrap} grid items-center gap-10 pt-10 pb-14 lg:grid-cols-2 lg:gap-14 lg:pt-14 lg:pb-20`}>
         <div>
           <h1 className={pageTitle}>Your idea, built and switched on.</h1>
           <p className="mt-6 max-w-xl text-lg text-ink lg:text-xl lg:leading-relaxed">
-            Robo On designs and builds robots, IoT devices, circuit boards and the software that runs them, for students and businesses.
+            University, capstone and science fair projects, plus robots, IoT devices, circuit boards and software. Robo On builds it with you, from the first idea to the final slide.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className={btnPrimary}>Start a project</Link>
-            <Link href="/projects" className={btnQuiet}>See our work</Link>
+            <Link href="/project-services" className={btnQuiet}>See project services</Link>
           </div>
         </div>
         <HeroScene />
@@ -66,6 +35,36 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="bg-navy text-white">
+        <div className={`${wrap} py-20 lg:py-28`}>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <div className="max-w-2xl">
+              <h2 className={sectionTitle}>Project services</h2>
+              <p className="mt-4 text-lg text-[#c9d8f2]">The build, the report and the slides, from one team. Pick what you need help with.</p>
+            </div>
+            <TextLink href="/project-services" className="text-white hover:text-sun">See all project services</TextLink>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {projectServices.map((group) => (
+              <div key={group.id} className="rounded-[24px] bg-[#152c5b] p-3 pt-6 sm:p-5 sm:pt-7">
+                <h3 className="px-3 font-sans text-lg font-medium text-[#aac3eb]">{group.title}</h3>
+                <ul className="mt-2">
+                  {group.items.map((item) => (
+                    <li key={item.topic}>
+                      <Link href={`/project-services#${item.topic}`} className="group flex items-center gap-4 rounded-2xl px-3 py-3 text-xl font-semibold transition-colors hover:bg-primary sm:text-2xl">
+                        <SmartIcon name={item.icon} className="h-10 w-10" />
+                        {item.title}
+                        <ArrowRight size={22} className="ml-auto shrink-0 opacity-60 transition-transform group-hover:translate-x-1 group-hover:opacity-100" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-white">
         <div className={`${wrap} py-20 lg:py-28`}>
           <h2 className={`${sectionTitle} max-w-3xl text-navy`}>One team for the board, the body and the app</h2>
@@ -74,42 +73,7 @@ export default function Home() {
         </div>
       </section>
 
-      {(loading || featuredProjects.length > 0) && (
-        <section aria-busy={loading} className={`${wrap} py-20 lg:py-28`}>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <h2 className={`${sectionTitle} text-navy`}>Recent work</h2>
-            <TextLink href="/projects">All projects</TextLink>
-          </div>
-          {loading ? (
-            <LcdLoader label="Loading work" className="items-center py-28" />
-          ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
-            </div>
-          )}
-        </section>
-      )}
-
-      <section className="bg-navy text-white">
-        <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20 lg:py-28`}>
-          <div>
-            <h2 className={sectionTitle}>Studying? We help with academic projects too</h2>
-            <p className="mt-5 max-w-lg text-lg text-[#c9d8f2]">
-              University, capstone or science fair: get help with the build, the report and the slides from the same team.
-            </p>
-            <Link href="/contact?service=student" className={`${btnLight} mt-8`}>Discuss your project</Link>
-          </div>
-          <dl className="divide-y divide-white/20 border-y border-white/20">
-            {studentServices.map((group, i) => (
-              <div key={group.title} className="grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-5 py-7 sm:gap-x-7">
-                <SmartIcon name={groupIcons[i]} className="row-span-2 h-14 w-14" />
-                <dt className="font-medium text-[#aac3eb]">{group.title}</dt>
-                <dd className="col-start-2 text-xl font-semibold leading-relaxed">{group.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <FeaturedProjects title="Recent work" />
 
       <section className="bg-white">
         <div className={`${wrap} py-20 lg:py-28`}>

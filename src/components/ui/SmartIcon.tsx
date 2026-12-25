@@ -134,6 +134,32 @@ const icons = {
       <path d="M4 23L24 6L44 23M10 19V42H38V19" /><path className="a-blink" stroke={HI} d="M24 25H24.100" strokeWidth={5} /><path d="M18 42V35Q18 31 24 31T30 35V42" />
     </>
   ),
+  cap: (
+    <>
+      <path d="M24 9L45 19L24 29L3 19ZM12 24V34Q24 42 36 34V24" />
+      <g className="a-swing" style={from(41, 21)}><path stroke={HI} d="M41 21V33" /><circle cx={41} cy={36} r={2.500} fill={HI} stroke={HI} /></g>
+    </>
+  ),
+  flask: (
+    <>
+      <path d="M17 5H31M20 5V18L8 38Q6 43 11 43H37Q42 43 40 38L28 18V5" /><path stroke={HI} d="M14 31H34" />
+      <g fill={HI} stroke="none"><circle className="a-blink" cx={20} cy={37} r={2.500} /><circle className="a-bounce" cx={27} cy={26} r={2} /><circle className="a-blink" style={at(0.6)} cx={29} cy={37} r={2} /></g>
+    </>
+  ),
+  neural: (
+    <>
+      <path strokeWidth={1.8} d="M10 13L24 9L38 24M10 13L24 24L38 24M10 13L24 39M10 35L24 9M10 35L24 24M10 35L24 39L38 24" />
+      <g fill="currentColor"><circle cx={10} cy={13} r={3} /><circle cx={10} cy={35} r={3} /></g>
+      <g fill={HI} stroke={HI}><circle className="a-blink" cx={24} cy={9} r={3} /><circle className="a-blink" style={at(0.4)} cx={24} cy={24} r={3} /><circle className="a-blink" style={at(0.8)} cx={24} cy={39} r={3} /></g>
+      <circle className="a-pop" style={from(38, 24)} cx={38} cy={24} r={5} fill="currentColor" />
+    </>
+  ),
+  slides: (
+    <>
+      <path d="M4 7H44M7 7V32H41V7M24 32V37M24 37L16 44M24 37L32 44" />
+      <g stroke={HI} strokeWidth={4} strokeLinecap="butt"><path className="a-bar" style={from(16, 27)} d="M16 27V20" /><path className="a-bar" style={from(24, 27, 0.3)} d="M24 27V14" /><path className="a-bar" style={from(32, 27, 0.6)} d="M32 27V17" /></g>
+    </>
+  ),
   calendar: (
     <>
       <rect x={6} y={9} width={36} height={33} rx={5} /><path d="M6 19H42M15 5V13M33 5V13" />

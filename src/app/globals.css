@@ -285,6 +285,10 @@ html {
 @keyframes art-cursor { 0%, 100% { transform: translate(26px, 24px); } 30%, 38% { transform: translate(0, 0); } 42% { transform: translate(0, 0) scale(0.96); } 50%, 60% { transform: translate(0, 0); } }
 @keyframes art-gauge { from { stroke-dashoffset: 62; } to { stroke-dashoffset: 18; } }
 
+.deck-slide { opacity: 0; animation: deck-slide 9s infinite; }
+.deck-slide:first-of-type { opacity: 1; }
+@keyframes deck-slide { 0%, 31% { opacity: 1; } 33.3%, 98% { opacity: 0; } 100% { opacity: 1; } }
+
 /* Course rover */
 .rover-part { transform-box: view-box; animation: rover-build 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
 .rover-road { stroke-dasharray: 34 30; animation: rover-road 0.9s linear infinite; }

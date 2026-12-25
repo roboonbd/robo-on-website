@@ -3,12 +3,18 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, Facebook, Mail, MessageCircle } from "lucide-react";
 import { btnPrimary, pageTitle, wrap } from "@/components/ui/Brand";
-import { contact, services } from "@/lib/content";
+import { contact, projectServices, services } from "@/lib/content";
 
 const field = "mt-2 w-full rounded-xl border border-navy/40 bg-white p-3.5 font-normal text-ink placeholder-[#757c8b]";
 const label = "block font-semibold text-navy";
 
-const topics = [...services.map((s) => ({ id: s.id as string, title: s.title })), { id: "student", title: "Student project" }, { id: "other", title: "Something else" }];
+const engineering = services.map((s) => ({ id: s.id as string, title: s.title }));
+const topicGroups = [
+  // 3D and software are listed once, under engineering
+  { title: "Project services", topics: projectServices.flatMap((g) => g.items).map((s) => ({ id: s.topic, title: s.title })).filter((t) => !engineering.some((e) => e.id === t.id)) },
+  { title: "Engineering", topics: [...engineering, { id: "other", title: "Something else" }] },
+];
+const topics = topicGroups.flatMap((g) => g.topics);
 
 const channels = [
   { icon: MessageCircle, name: "WhatsApp or call", value: contact.phone, href: contact.whatsapp },
@@ -86,14 +92,19 @@ export default function ContactPage() {
       <form onSubmit={handleSubmit} className="card space-y-6 self-start rounded-[24px] p-6 sm:p-10">
         <fieldset>
           <legend className={label}>What do you need?</legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {topics.map((t) => (
+          {topicGroups.map((group) => (
+            <div key={group.title} className="mt-4">
+              <p className="text-grey">{group.title}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {group.topics.map((t) => (
               <label key={t.id} className="flex min-h-11 cursor-pointer items-center rounded-full border border-navy/30 px-4 text-navy transition-colors hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary">
                 <input type="radio" name="service" value={t.title} checked={topic === t.title} onChange={() => setTopic(t.title)} className="sr-only" />
                 {t.title}
               </label>
             ))}
           </div>
+            </div>
+          ))}
         </fieldset>
         <label className={label}>
           Your name
