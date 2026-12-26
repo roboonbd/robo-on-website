@@ -25,7 +25,7 @@ RoboON is a specialized engineering platform showcasing expertise in Embedded Sy
 - [x] **Contact:** Lead generation via a functional inquiry form integrated with `formsubmit.co`.
 
 ### Administration (`/admin`)
-- [x] **Admin Dashboard:** Daily sheet of expenses and income with the available balance, month totals and each project's income and expenses for the chosen day or month. Rows are `financeEntries`; they are added in a project or in Business Costs, and the dashboard lists them and can correct or delete them.
+- [x] **Admin Dashboard:** Daily sheet of expenses and income with the available balance, the total due and what each client owes, month totals and each project's income and expenses for the chosen day or month. Rows are `financeEntries`; they are added in a project or in Business Costs, and the dashboard lists them and can correct or delete them.
 - [x] **Project Management:** 
   - [x] CRUD operations for projects.
   - [x] **Category Management:** Create, edit, and delete project categories dynamically.

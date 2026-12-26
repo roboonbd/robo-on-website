@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { partnerOf, partners, periodTotals, phaseOf, roundTaka, sumOf, taka, today, type Account, type EntryType, type FinanceEntry } from "@/lib/finance";
+import { addTotals, partnerOf, partners, periodTotals, phaseOf, roundTaka, sumOf, taka, today, type Account, type EntryType, type FinanceEntry } from "@/lib/finance";
 import AccountForm from "@/components/admin/AccountForm";
 import AccountsGate from "@/components/admin/AccountsGate";
+import ClientDue from "@/components/admin/ClientDue";
 import DailySheet from "@/components/admin/DailySheet";
 import { Chips, primaryButton, profitColour } from "@/components/admin/FinanceUI";
 import PhaseToggle from "@/components/admin/PhaseToggle";
@@ -32,6 +33,7 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
   const shown = periodTotals(entries, period);
   const total = periodTotals(entries, "");
   const available = roundTaka(total.profit - total.taken);
+  const due = addTotals(accounts.map((a) => a.totals)).due;
   // The partners share all profit so far equally, so what is left for them adds up to the available money
   const share = roundTaka(total.profit / partners.length);
   const rows = entries.filter((e) => e.date.startsWith(period));
@@ -53,7 +55,7 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
       </div>
       {adding && <AccountForm onDone={() => setAdding(false)} />}
 
-      <dl className="card rounded-2xl grid grid-cols-2 lg:grid-cols-3 text-center overflow-hidden tabular-nums">
+      <dl className="card rounded-2xl grid grid-cols-2 lg:grid-cols-4 text-center overflow-hidden tabular-nums">
         <div className="p-4 lg:p-5">
           <dt className="text-sm text-grey">Total Expenses</dt>
           <dd className="text-xl lg:text-2xl font-bold text-navy">{taka(shown.expense)}</dd>
@@ -65,6 +67,10 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
         <div className="p-4 lg:p-5">
           <dt className="text-sm text-grey">Total Income</dt>
           <dd className="text-xl lg:text-2xl font-bold text-navy">{taka(shown.income)}</dd>
+        </div>
+        <div className="p-4 lg:p-5 col-span-2 lg:col-span-1 border-t lg:border-t-0 lg:border-l border-rule">
+          <dt className="text-sm text-grey">Total Client Due</dt>
+          <dd className="text-xl lg:text-2xl font-bold text-red-700">{taka(due)}</dd>
         </div>
       </dl>
 
@@ -132,27 +138,30 @@ function Overview({ accounts, entries, open }: { accounts: Account[]; entries: F
           </section>
         </div>
 
-        <section aria-label="Projects" className="card rounded-2xl p-4 md:p-5">
-          <h2 className="text-lg font-bold text-navy mb-2">Projects: {periodLabel}</h2>
-          {projects.length === 0 && <p className="text-sm text-grey">No working project yet. Add one with New Project.</p>}
-          <ul className="divide-y divide-rule">
-            {projects.map(({ project: p, income, expense }) => (
-              <li key={p.id} className="py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <button onClick={() => open(p.id)} className="min-w-0 break-words text-left font-semibold text-navy hover:text-primary">{p.name}</button>
-                  <PhaseToggle project={p} />
-                </div>
-                <p className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-1.5 text-sm text-grey tabular-nums">
-                  {phaseOf(p.stage) === "Working" && <PrioritySelect project={p} />}
-                  <span className="flex gap-x-5">
-                    <span>Income <b className="text-ink">{taka(income)}</b></span>
-                    <span>Expenses <b className="text-ink">{taka(expense)}</b></span>
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="space-y-5">
+          <ClientDue accounts={accounts} open={open} />
+          <section aria-label="Projects" className="card rounded-2xl p-4 md:p-5">
+            <h2 className="text-lg font-bold text-navy mb-2">Projects: {periodLabel}</h2>
+            {projects.length === 0 && <p className="text-sm text-grey">No working project yet. Add one with New Project.</p>}
+            <ul className="divide-y divide-rule">
+              {projects.map(({ project: p, income, expense }) => (
+                <li key={p.id} className="py-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <button onClick={() => open(p.id)} className="min-w-0 break-words text-left font-semibold text-navy hover:text-primary">{p.name}</button>
+                    <PhaseToggle project={p} />
+                  </div>
+                  <p className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-1.5 text-sm text-grey tabular-nums">
+                    {phaseOf(p.stage) === "Working" && <PrioritySelect project={p} />}
+                    <span className="flex gap-x-5">
+                      <span>Income <b className="text-ink">{taka(income)}</b></span>
+                      <span>Expenses <b className="text-ink">{taka(expense)}</b></span>
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </div>
     </div>
   );
