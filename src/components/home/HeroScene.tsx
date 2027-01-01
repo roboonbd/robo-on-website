@@ -14,22 +14,21 @@ export default function HeroScene() {
       <div className="relative h-[46svh] max-h-[560px] min-h-[340px] lg:absolute lg:inset-0 lg:h-full lg:max-h-none">
         <p aria-hidden="true" className="absolute inset-x-0 top-[6%] whitespace-nowrap text-center font-head text-[26.5vw] font-bold leading-none tracking-tight text-white/[0.17] lg:top-[3%] lg:text-[min(27vw,58svh)]">ROBO ON</p>
         <Scene3D scene="hero" on={on} className="hero-stage h-full w-full lg:!absolute lg:inset-0"><RobotStill name="hero" /></Scene3D>
-
-        <div className="glass absolute bottom-3 left-4 w-[42%] max-w-[210px] rounded-[18px] p-2.5 lg:bottom-[9%] lg:left-[33.5%] lg:w-[200px] lg:p-3">
-          <LcdTyping className="w-full rounded-md" />
-        </div>
-        <div className="glass absolute bottom-3 right-4 flex items-center gap-3 rounded-[18px] p-3 lg:bottom-[15%] lg:right-[31.5%] lg:p-4">
-          <span className="hidden font-head text-lg font-semibold sm:inline">Power</span>
-          <button type="button" role="switch" aria-checked={on} aria-label="Robot power" onClick={() => setOn(!on)}
-            className="hero-switch relative flex h-14 w-28 shrink-0 items-center rounded-full border-[3px] border-navy bg-white font-head text-xl font-bold text-navy">
-            <span data-label className="absolute">{on ? "ON" : "OFF"}</span>
-            <span className="hero-knob absolute h-10 w-10 rounded-full border-[3px] border-navy" />
-          </button>
-        </div>
       </div>
 
       <div className="pointer-events-none relative mx-auto flex h-full max-w-[1500px] flex-col justify-end gap-5 px-4 pb-12 pt-5 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:pb-[4.5%] lg:pt-0 [&_a]:pointer-events-auto">
-        <h1 className="font-head text-[2.75rem] font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:w-[31%] lg:self-end lg:text-[clamp(2.75rem,4.3vw,4.25rem)]">Your Idea, Built And Switched On.</h1>
+        <h1 className="sr-only">Robo On: Your Idea, Built And Switched On.</h1>
+        <div className="glass pointer-events-auto w-full max-w-[420px] rounded-[22px] p-3 lg:w-[29%]">
+          <LcdTyping className="w-full rounded-md" />
+          <div className="flex items-center justify-between gap-3 px-1 pt-3">
+            <span className="font-head text-2xl font-semibold">Power</span>
+            <button type="button" role="switch" aria-checked={on} aria-label="Robot power" onClick={() => setOn(!on)}
+              className="hero-switch relative flex h-14 w-28 shrink-0 items-center rounded-full border-[3px] border-navy bg-white font-head text-xl font-bold text-navy">
+              <span data-label className="absolute">{on ? "ON" : "OFF"}</span>
+              <span className="hero-knob absolute h-10 w-10 rounded-full border-[3px] border-navy" />
+            </button>
+          </div>
+        </div>
         <div className="lg:w-[27%]">
           <p className="text-lg">University, capstone and science fair projects, plus robots, IoT devices, circuit boards and software. We build it with you.</p>
           <div className="mt-6 flex flex-wrap gap-3">
