@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Cpu, AlertCircle, Loader2, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { Suspense, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
+import { sitePath } from "@/lib/utils";
 
 function LoginContent() {
   const [isLogin, setIsLogin] = useState(true);
@@ -24,7 +25,7 @@ function LoginContent() {
   const [resetLoading, setResetLoading] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectPath = searchParams.get("redirect") || "";
+  const redirectPath = sitePath(searchParams.get("redirect") || "");
   const { user, role, loading: authLoading } = useAuth();
 
   useEffect(() => {

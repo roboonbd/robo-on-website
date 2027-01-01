@@ -93,7 +93,8 @@ export default function Dashboard() {
     }
   };
 
-  if (loading) {
+  // Without a user nothing loads, and ProtectedRoute below sends the visitor to sign in
+  if (user && loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream">
         <Loader2 className="animate-spin text-primary" size={48} />

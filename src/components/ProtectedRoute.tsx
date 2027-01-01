@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import { LcdLoader } from "@/components/ui/Lcd";
 import { ADMIN_EMAILS } from "@/lib/firebase";
@@ -9,11 +9,13 @@ import { ADMIN_EMAILS } from "@/lib/firebase";
 export default function ProtectedRoute({ children, requireAdmin = false }: { children: React.ReactNode, requireAdmin?: boolean }) {
   const { user, role, loading } = useAuth();
   const router = useRouter();
+  // Unlike window.location, this leaves out the base path, which the router adds again after sign in
+  const pathname = usePathname();
   
   useEffect(() => {
     if (!loading) {
       console.log("--- ProtectedRoute Debug ---");
-      console.log("Path:", window.location.pathname);
+      console.log("Path:", pathname);
       console.log("User:", user?.email);
       console.log("Role:", role);
       console.log("RequireAdmin:", requireAdmin);
@@ -23,8 +25,7 @@ export default function ProtectedRoute({ children, requireAdmin = false }: { chi
 
       if (!user) {
         console.log("Redirecting to login: No user");
-        const currentPath = window.location.pathname;
-        router.push(`/login?redirect=${encodeURIComponent(currentPath)}`);
+        router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
       } else if (!user.emailVerified && !isEmailAdmin) {
         // If the user's email is not verified and they are not an admin, redirect back to login
         console.log("Redirecting to login: Email not verified and not admin");
@@ -39,7 +40,7 @@ export default function ProtectedRoute({ children, requireAdmin = false }: { chi
       }
       console.log("----------------------------");
     }
-  }, [user, role, loading, router, requireAdmin]);
+  }, [user, role, loading, router, requireAdmin, pathname]);
 
   if (loading) {
     return (
