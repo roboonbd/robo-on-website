@@ -12,6 +12,13 @@ import { projectServices } from "@/lib/content";
 
 const courseFacts: [IconName, string, string][] = [["write", "১৬টি", "ক্লাস"], ["calendar", "২ মাস", "কোর্স"], ["rover", "৭টি", "মডিউল"]];
 const tools = ["Arduino", "ESP32", "ROS 2", "MQTT", "SolidWorks", "Fusion 360", "React", "Next.js"];
+/** Each service group has its own colour, so the four are easy to tell apart. `--hi` is the moving part of an icon. */
+const groupColor: Record<string, { band: string; icon: string }> = {
+  academic: { band: "bg-primary text-white", icon: "bg-primary text-white" },
+  engineering: { band: "bg-sun", icon: "bg-sun [--hi:#1262dc]" },
+  tech: { band: "bg-navy text-white", icon: "bg-navy text-white" },
+  writing: { band: "bg-sky", icon: "bg-sky [--hi:#fff]" },
+};
 
 export default function Home() {
   return (
@@ -24,26 +31,32 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="bg-navy text-white">
+      <section className="bg-[#dbe7fb] text-navy">
         <div className={`${wrap} py-20 lg:py-28`}>
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <div className="max-w-2xl">
               <h2 className={sectionTitle}>Project Services</h2>
-              <p className="mt-4 text-lg text-[#c9d8f2]">The build, the report and the slides, from one team. Pick what you need help with.</p>
+              <p className="mt-4 text-lg text-ink">The build, the report and the slides, from one team. Pick what you need help with.</p>
             </div>
-            <TextLink href="/project-services" className="text-white hover:text-sun">See All Project Services</TextLink>
+            <TextLink href="/project-services">See All Project Services</TextLink>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {projectServices.map((group) => (
-              <div key={group.id} className="rise rounded-[24px] bg-[#152c5b] p-3 pt-6 sm:p-5 sm:pt-7">
-                <h3 className="px-3 font-sans text-lg font-medium text-[#aac3eb]">{group.title}</h3>
-                <ul className="mt-2">
+              <div key={group.id} className="rise flex flex-col overflow-hidden rounded-[28px] bg-white">
+                <div className={`px-6 py-6 sm:px-8 sm:py-7 ${groupColor[group.id].band}`}>
+                  <h3 className="font-head text-3xl font-semibold leading-tight sm:text-4xl">{group.title}</h3>
+                  <p className="mt-2 leading-snug">{group.text}</p>
+                </div>
+                <ul className="flex grow flex-col divide-y divide-[#dbe7fb] px-2 py-2 sm:px-4">
                   {group.items.map((item) => (
-                    <li key={item.topic}>
-                      <Link href={`/project-services#${item.topic}`} className="group flex items-center gap-4 rounded-2xl px-3 py-3 text-xl font-semibold transition-colors hover:bg-primary sm:text-2xl">
-                        <SmartIcon name={item.icon} className="h-10 w-10" />
-                        {item.title}
-                        <ArrowRight size={22} className="ml-auto shrink-0 opacity-60 transition-transform group-hover:translate-x-1 group-hover:opacity-100" />
+                    <li key={item.topic} className="flex grow">
+                      <Link href={`/project-services#${item.topic}`} className="group flex w-full items-center gap-4 rounded-2xl px-2 py-4 transition-colors hover:bg-[#edf3fd] sm:gap-5 sm:px-4">
+                        <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16 ${groupColor[group.id].icon}`}><SmartIcon name={item.icon} className="h-9 w-9 sm:h-10 sm:w-10" /></span>
+                        <span>
+                          <span className="block text-xl font-semibold leading-snug">{item.title}</span>
+                          <span className="mt-1 block leading-snug text-grey">{item.text}</span>
+                        </span>
+                        <ArrowRight size={22} className="ml-auto shrink-0 text-primary transition-transform group-hover:translate-x-1" />
                       </Link>
                     </li>
                   ))}
